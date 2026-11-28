@@ -100,7 +100,7 @@ export default function PagaOraria({ lang = 'it' }: { lang?: Lang }) {
       {/* Mode Selector */}
       <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-          Scegli la modalita di calcolo
+          Scegli la modalità di calcolo
         </h2>
 
         <div className="flex gap-4 mb-6">
@@ -285,7 +285,7 @@ export default function PagaOraria({ lang = 'it' }: { lang?: Lang }) {
             <p className="mt-1 text-sm text-blue-700 dark:text-blue-400">
               La paga oraria lorda si ottiene dividendo la RAL per le ore lavorate nell'anno.
               Il netto orario è una stima che tiene conto di INPS, IRPEF e addizionali (riferimento: Lombardia).
-              Il valore effettivo puo variare in base alla regione, alle detrazioni e ad altri fattori.
+              Il valore effettivo può variare in base alla regione, alle detrazioni e ad altri fattori.
             </p>
           </div>
         </div>

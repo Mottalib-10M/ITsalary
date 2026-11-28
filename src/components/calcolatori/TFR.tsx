@@ -280,7 +280,7 @@ export default function TFR({ lang = 'it' }: { lang?: Lang }) {
               <div className="mt-4 rounded-lg bg-green-50 dark:bg-green-900/20 p-4">
                 <p className="text-sm font-medium text-green-700 dark:text-green-400">
                   Con il fondo pensione guadagneresti circa{' '}
-                  <strong>{formatCurrency(risultato.nettoFP - risultato.tfrNetto)}</strong> in piu
+                  <strong>{formatCurrency(risultato.nettoFP - risultato.tfrNetto)}</strong> in più
                   dopo {anni} ann{anni === 1 ? 'o' : 'i'}, grazie al maggiore rendimento e alla tassazione agevolata.
                 </p>
               </div>

@@ -192,9 +192,9 @@ const calcolatoriFinanza = [
         trattenute: contributi previdenziali, IRPEF per scaglioni, detrazioni, addizionali
         regionale e comunale. I secondi partono da un capitale o da un flusso di versamenti e
         proiettano un risultato nel tempo, con un rendimento e un orizzonte come ipotesi
-        dichiarate. Confondere le due famiglie e l'errore piu comune: chiedere a un
-        calcolatore di stipendio quanto rendera un investimento non ha senso, e chiedere a un
-        calcolatore di interesse composto quale sara il netto in busta paga nemmeno.
+        dichiarate. Confondere le due famiglie è l'errore più comune: chiedere a un
+        calcolatore di stipendio quanto renderà un investimento non ha senso, e chiedere a un
+        calcolatore di interesse composto quale sarà il netto in busta paga nemmeno.
       </p>
 
       <h3>Se parti da un importo contrattuale</h3>
@@ -202,11 +202,11 @@ const calcolatoriFinanza = [
       <p>
         Il calcolatore principale converte la retribuzione annua lorda in netto mensile. Quello
         inverso parte dal netto desiderato e trova il lordo corrispondente per iterazione, che
-        e il senso in cui la domanda si pone in una trattativa. Il calcolatore della busta paga
-        ricostruisce le quattro sezioni del documento, cosi ogni riga si puo confrontare con
+        è il senso in cui la domanda si pone in una trattativa. Il calcolatore della busta paga
+        ricostruisce le quattro sezioni del documento, così ogni riga si può confrontare con
         quella ricevuta. I calcolatori di tredicesima e quattordicesima applicano la tassazione
-        autonoma che le distingue da una mensilita ordinaria, ed e la ragione per cui il loro
-        netto e piu basso di quanto il lordo faccia supporre. Il calcolatore del TFR applica
+        autonoma che le distingue da una mensilità ordinaria, ed è la ragione per cui il loro
+        netto è più basso di quanto il lordo faccia supporre. Il calcolatore del TFR applica
         invece la tassazione separata, con l'aliquota media dei cinque anni precedenti.
       </p>
 
@@ -215,21 +215,21 @@ const calcolatoriFinanza = [
       <p>
         Il calcolatore IRPEF isola l'imposta nazionale e mostra scaglioni, imposta lorda,
         detrazioni e imposta netta su righe distinte. Il comparatore di regioni isola invece le
-        addizionali, che sono l'unica voce dipendente dal comune di residenza e che a parita di
+        addizionali, che sono l'unica voce dipendente dal comune di residenza e che a parità di
         lordo valgono diverse centinaia di euro l'anno. Il calcolatore delle detrazioni per
-        familiari mostra quanto resta della detrazione al crescere del reddito, poiche tutte
+        familiari mostra quanto resta della detrazione al crescere del reddito, poiché tutte
         decrescono fino ad annullarsi. Il calcolatore del costo aziendale guarda dall'altro
         lato del rapporto e mostra quanto spende il datore, cifra che serve in una trattativa
-        molto piu del lordo.
+        molto più del lordo.
       </p>
 
       <h3>Se lavori in proprio o stai per iniziare</h3>
 
       <p>
-        Il calcolatore del regime forfettario applica il coefficiente di redditivita del codice
-        ATECO indicato e mostra imposta e contributi separatamente, poiche soltanto i secondi
+        Il calcolatore del regime forfettario applica il coefficiente di redditività del codice
+        ATECO indicato e mostra imposta e contributi separatamente, poiché soltanto i secondi
         sono deducibili. Il confronto tra lavoro dipendente e partita IVA mette le due
-        posizioni a parita di costo per il committente, che e l'unico modo di renderle davvero
+        posizioni a parità di costo per il committente, che è l'unico modo di renderle davvero
         comparabili: un compenso lordo identico non comprende le stesse cose. Il calcolatore
         del regime per impatriati applica i parametri vigenti dopo la riforma, che ha ridotto
         l'abbattimento, accorciato la durata e introdotto un tetto di reddito agevolabile.
@@ -239,7 +239,7 @@ const calcolatoriFinanza = [
 
       <p>
         Il calcolatore della pensione ricostruisce il montante contributivo e lo trasforma in
-        rendita con il coefficiente dell'eta di uscita scelta, cosi il costo di anticipare
+        rendita con il coefficiente dell'età di uscita scelta, così il costo di anticipare
         diventa leggibile. I calcolatori di interesse composto, inflazione, FIRE e tassazione
         degli investimenti lavorano su ipotesi dichiarate e vanno usati con un rendimento al
         netto dei costi e dell'imposta, altrimenti la proiezione sovrastima il risultato in
@@ -251,12 +251,12 @@ const calcolatoriFinanza = [
 
       <p>
         Nessun calcolatore di questo sito tiene conto di oneri deducibili personali, di spese
-        sanitarie, di interessi passivi su mutuo prima casa o di erogazioni liberali, perche
+        sanitarie, di interessi passivi su mutuo prima casa o di erogazioni liberali, perché
         dipendono dalla singola posizione e non da una tabella. Nessuno sostituisce una
-        dichiarazione dei redditi ne un avviso dell'amministrazione finanziaria. Nessuno
+        dichiarazione dei redditi né un avviso dell'amministrazione finanziaria. Nessuno
         conserva i dati inseriti: il calcolo avviene nel browser e nulla lascia il dispositivo.
-        E ciascuno indica l'anno d'imposta a cui si riferisce, perche su una materia i cui
-        importi cambiano ogni anno un risultato senza data non e verificabile.
+        E ciascuno indica l'anno d'imposta a cui si riferisce, perché su una materia i cui
+        importi cambiano ogni anno un risultato senza data non è verificabile.
       </p>
     </section>
 
@@ -264,40 +264,40 @@ const calcolatoriFinanza = [
       <h2>Le ipotesi che cambiano il risultato</h2>
 
       <p>
-        Tre parametri spostano il risultato di un calcolo di retribuzione piu di qualunque
+        Tre parametri spostano il risultato di un calcolo di retribuzione più di qualunque
         altro, e vale la pena impostarli con attenzione prima di leggere qualsiasi cifra. Il
-        primo e il comune di residenza al primo gennaio, perche le addizionali regionale e
+        primo è il comune di residenza al primo gennaio, perché le addizionali regionale e
         comunale si sommano alle aliquote nazionali e variano di oltre due punti tra un comune
-        e l'altro: a parita di lordo la differenza supera spesso le cinquecento euro l'anno, e
-        non dipende in alcun modo dalla sede di lavoro. Il secondo e il numero di mensilita,
-        perche tredicesima e quattordicesima hanno una tassazione propria e spostano il
+        e l'altro: a parità di lordo la differenza supera spesso le cinquecento euro l'anno, e
+        non dipende in alcun modo dalla sede di lavoro. Il secondo è il numero di mensilità,
+        perché tredicesima e quattordicesima hanno una tassazione propria e spostano il
         rapporto tra netto mensile e lordo annuo: lo stesso importo annuo diviso per dodici o
         per quattordici non produce lo stesso netto mensile. Il terzo sono i carichi di
         famiglia, che riducono l'imposta e non il reddito, e che dopo l'introduzione
-        dell'assegno unico non funzionano piu come prima per i figli sotto i ventuno anni.
+        dell'assegno unico non funzionano più come prima per i figli sotto i ventuno anni.
       </p>
 
-      <h3>Perche due colleghi con lo stesso lordo ricevono importi diversi</h3>
+      <h3>Perché due colleghi con lo stesso lordo ricevono importi diversi</h3>
 
       <p>
-        La domanda ricorre piu di ogni altra, e le ragioni sono quattro e sempre le stesse. La
+        La domanda ricorre più di ogni altra, e le ragioni sono quattro e sempre le stesse. La
         residenza, per le addizionali. I carichi di famiglia, per le detrazioni. Le trattenute a
         saldo dell'anno precedente, che compaiono su alcune buste paga e non su altre e che non
         sono un errore. E le trattenute sindacali o di previdenza complementare, che riducono il
         netto senza avere nulla a che vedere con il fisco. Un calcolatore che mostra una sola
-        cifra finale non permette di distinguerle, ed e il motivo per cui ogni strumento di
+        cifra finale non permette di distinguerle, ed è il motivo per cui ogni strumento di
         questo sito espone le voci separatamente.
       </p>
 
-      <h3>Quando un risultato non e utilizzabile</h3>
+      <h3>Quando un risultato non è utilizzabile</h3>
 
       <p>
-        Un risultato va trattato con cautela in tre situazioni. Quando l'anno e iniziato da
-        poco e i massimali contributivi non sono ancora stati raggiunti, perche il netto dei
-        primi mesi non e quello degli ultimi. Quando nel periodo cadono somme una tantum, premi
+        Un risultato va trattato con cautela in tre situazioni. Quando l'anno è iniziato da
+        poco e i massimali contributivi non sono ancora stati raggiunti, perché il netto dei
+        primi mesi non è quello degli ultimi. Quando nel periodo cadono somme una tantum, premi
         o arretrati, che seguono una tassazione propria e alzano la trattenuta del mese senza
         alzare l'imposta dell'anno. E quando la posizione comprende redditi diversi dal lavoro
-        dipendente, perche l'IRPEF si applica al reddito complessivo e non a ciascuna fonte
+        dipendente, perché l'IRPEF si applica al reddito complessivo e non a ciascuna fonte
         separatamente: in quel caso il calcolo per singola fonte sottostima sempre l'imposta
         dovuta.
       </p>
@@ -309,9 +309,9 @@ const calcolatoriFinanza = [
         anno d'imposta, e che un aggiornamento si propaga su tutte le pagine nello stesso
         momento. Gli scaglioni IRPEF, le detrazioni e le aliquote contributive vengono dalle
         pubblicazioni dell'Agenzia delle Entrate e dell'INPS; le addizionali dalle delibere di
-        regioni e comuni, che seguono un calendario proprio e arrivano piu tardi. Per questo una
-        pagina regionale puo portare una data di verifica diversa da una nazionale, e la data
-        compare su ciascuna pagina anziche una sola volta nel piede del sito.
+        regioni e comuni, che seguono un calendario proprio e arrivano più tardi. Per questo una
+        pagina regionale può portare una data di verifica diversa da una nazionale, e la data
+        compare su ciascuna pagina anziché una sola volta nel piede del sito.
       </p>
     </section>
 

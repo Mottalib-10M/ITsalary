@@ -15,7 +15,7 @@ const COEFFICIENTI_IT = [
   { label: 'Costruzioni e immobiliare (86%)', value: 0.86, codice: '41, 42, 43, 68' },
   { label: 'Intermediari del commercio (62%)', value: 0.62, codice: '46.1' },
   { label: 'Alloggio e ristorazione (40%)', value: 0.40, codice: '55, 56' },
-  { label: 'Attivita dei servizi (67%)', value: 0.67, codice: '64-66, 77, 78, 79, 80, 81, 82' },
+  { label: 'Attività dei servizi (67%)', value: 0.67, codice: '64-66, 77, 78, 79, 80, 81, 82' },
   { label: 'Industrie alimentari e bevande (40%)', value: 0.40, codice: '10, 11' },
 ];
 
@@ -101,7 +101,7 @@ export default function Forfettari({ lang = 'it' }: Props) {
             />
             <div className="flex flex-col gap-1.5">
               <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                {lang === 'en' ? 'First 5 years of activity?' : 'Primi 5 anni di attivita?'}
+                {lang === 'en' ? 'First 5 years of activity?' : 'Primi 5 anni di attività?'}
               </label>
               <button
                 type="button"
@@ -131,7 +131,7 @@ export default function Forfettari({ lang = 'it' }: Props) {
 
           <div className="flex flex-col gap-1.5">
             <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              {lang === 'en' ? 'Profitability coefficient (ATECO code)' : 'Coefficiente di redditivita (codice ATECO)'}
+              {lang === 'en' ? 'Profitability coefficient (ATECO code)' : 'Coefficiente di redditività (codice ATECO)'}
             </label>
             <div className="relative">
               <select
@@ -201,7 +201,7 @@ export default function Forfettari({ lang = 'it' }: Props) {
                 {lang === 'en' ? 'Substitute tax:' : 'Imposta sostitutiva:'} {primiCinqueAnni ? '5%' : '15%'}
               </span>
               <span className="inline-flex items-center rounded-full bg-blue-100 dark:bg-blue-900/30 px-3 py-1 text-sm font-semibold text-blue-700 dark:text-blue-400">
-                {lang === 'en' ? 'Profitability:' : 'Redditivita:'} {formatRate(coefficiente.value)}
+                {lang === 'en' ? 'Profitability:' : 'Redditività:'} {formatRate(coefficiente.value)}
               </span>
             </div>
           </div>
@@ -274,7 +274,7 @@ export default function Forfettari({ lang = 'it' }: Props) {
             <p className="mt-1 text-sm text-blue-700 dark:text-blue-400">
               {lang === 'en'
                 ? 'In the flat-rate regime, you cannot deduct actual expenses (rent, equipment, etc.), because the deduction is already flat-rated into the profitability coefficient. The actual net will depend on your non-deductible expenses.'
-                : 'Nel regime forfettario non puoi dedurre le spese effettive (affitto, attrezzature, ecc.), perche la deduzione è gia forfettizzata nel coefficiente di redditivita. Il netto reale dipendera dalle tue spese vive non deducibili.'}
+                : 'Nel regime forfettario non puoi dedurre le spese effettive (affitto, attrezzature, ecc.), perché la deduzione è già forfettizzata nel coefficiente di redditività. Il netto reale dipenderà dalle tue spese vive non deducibili.'}
             </p>
           </div>
         </div>

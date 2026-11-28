@@ -179,11 +179,11 @@ export default function Tredicesima({ lang = 'it' }: { lang?: Lang }) {
               </svg>
               <div>
                 <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
-                  Perche la tredicesima è tassata di piu?
+                  Perché la tredicesima è tassata di più?
                 </p>
                 <p className="mt-1 text-sm text-amber-700 dark:text-amber-400">
-                  Sulla tredicesima non si applicano le detrazioni da lavoro dipendente ne il trattamento integrativo.
-                  Viene tassata all'aliquota IRPEF marginale, risultando in una tassazione effettiva piu alta rispetto allo stipendio mensile ordinario.
+                  Sulla tredicesima non si applicano le detrazioni da lavoro dipendente né il trattamento integrativo.
+                  Viene tassata all'aliquota IRPEF marginale, risultando in una tassazione effettiva più alta rispetto allo stipendio mensile ordinario.
                 </p>
               </div>
             </div>

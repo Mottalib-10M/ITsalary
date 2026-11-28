@@ -18,9 +18,9 @@ const faqs = [
   { question: 'Cosa include il piano di ammortamento?', answer: 'Il piano di ammortamento mostra per ogni rata la suddivisione tra quota capitale (la parte che riduce il debito) e quota interessi. Include anche il debito residuo dopo ogni pagamento. Con l\'ammortamento alla francese, le prime rate sono composte prevalentemente da interessi, mentre verso la fine del mutuo la quota capitale diventa predominante.' },
   { question: 'Posso detrarre gli interessi del mutuo?', answer: 'Si, per il mutuo prima casa puoi detrarre il 19% degli interessi passivi e degli oneri accessori fino a un massimo di 4.000 euro annui, per un risparmio fiscale massimo di 760 euro all\'anno. La detrazione spetta solo per l\'abitazione principale e va riportata nella dichiarazione dei redditi.' },
   { question: 'Come influisce l\'anticipo sull\'importo del mutuo?', answer: 'Le banche generalmente finanziano fino all\'80% del valore dell\'immobile (LTV - Loan to Value). Un anticipo più consistente riduce l\'importo del mutuo necessario, abbassando sia la rata mensile che il totale degli interessi pagati. Inoltre, un LTV più basso può consentirti di ottenere tassi di interesse migliori.' },
-  { question: 'Cos\'e la surroga del mutuo e quando conviene?', answer: 'La surroga (o portabilità) è il trasferimento del mutuo da una banca a un\'altra per ottenere condizioni migliori, senza alcun costo per il mutuatario. La legge Bersani del 2007 garantisce che la banca originaria non possa opporsi ne addebitare penali. Conviene valutare la surroga quando i tassi di mercato scendono significativamente rispetto al tasso del proprio mutuo: in generale, una differenza di almeno 0,5-1 punto percentuale rende l\'operazione vantaggiosa, soprattutto se si è ancora nella prima metà della durata del mutuo (quando la quota interessi è più alta). È possibile anche passare da tasso variabile a fisso o viceversa. La surroga può essere richiesta più volte durante la vita del mutuo, senza limiti, e non comporta spese notarili, di perizia o di istruttoria a carico del cliente.' },
+  { question: 'Cos\'e la surroga del mutuo e quando conviene?', answer: 'La surroga (o portabilità) è il trasferimento del mutuo da una banca a un\'altra per ottenere condizioni migliori, senza alcun costo per il mutuatario. La legge Bersani del 2007 garantisce che la banca originaria non possa opporsi né addebitare penali. Conviene valutare la surroga quando i tassi di mercato scendono significativamente rispetto al tasso del proprio mutuo: in generale, una differenza di almeno 0,5-1 punto percentuale rende l\'operazione vantaggiosa, soprattutto se si è ancora nella prima metà della durata del mutuo (quando la quota interessi è più alta). È possibile anche passare da tasso variabile a fisso o viceversa. La surroga può essere richiesta più volte durante la vita del mutuo, senza limiti, e non comporta spese notarili, di perizia o di istruttoria a carico del cliente.' },
   { question: 'Quanto posso detrarre degli interessi del mutuo nella dichiarazione?', answer: 'La detrazione IRPEF sugli interessi passivi del mutuo prima casa è pari al 19% degli interessi pagati nell\'anno, fino a un tetto massimo di 4.000 euro di interessi (corrispondente a un risparmio massimo di 760 euro annui). La detrazione va indicata nel quadro E del modello 730 o nel quadro RP del modello Redditi PF, al rigo dedicato agli interessi per mutui ipotecari per l\'acquisto dell\'abitazione principale. Sono detraibili anche gli oneri accessori del mutuo sostenuti al momento della stipula: le spese di perizia, le spese notarili per il contratto di mutuo, le commissioni bancarie e l\'imposta sostitutiva. Attenzione: se l\'immobile cessa di essere abitazione principale (ad esempio perché viene affittato o perché si trasferisce la residenza altrove), il diritto alla detrazione decade, salvo eccezioni come il ricovero permanente in strutture sanitarie o il trasferimento per motivi di lavoro.' },
-  { question: 'Cosa succede se non riesco a pagare le rate del mutuo?', answer: 'Il mancato pagamento delle rate del mutuo attiva una serie di conseguenze progressive. Dopo il primo ritardo (generalmente oltre 30 giorni), la banca invia un sollecito e applica interessi di mora. Se il ritardo supera i 90 giorni, il mutuatario viene segnalato alla Centrale Rischi della Banca d\'Italia e ai sistemi di informazione creditizia (CRIF, CTC), compromettendo gravemente la possibilità di ottenere futuri finanziamenti. Dopo il mancato pagamento di almeno 7 rate (anche non consecutive) o di un importo equivalente, la banca può avviare la procedura di escussione dell\'ipoteca, cioe la vendita forzata dell\'immobile all\'asta giudiziaria. Prima di arrivare a questa situazione estrema, esistono strumenti di tutela: il Fondo Gasparrini consente la sospensione del pagamento delle rate fino a 18 mesi in caso di perdita del lavoro, cassa integrazione, morte o handicap grave di un mutuatario. È anche possibile richiedere alla banca una rinegoziazione delle condizioni del mutuo (allungamento della durata, riduzione temporanea della rata) per superare un periodo di difficoltà economica.' },
+  { question: 'Cosa succede se non riesco a pagare le rate del mutuo?', answer: 'Il mancato pagamento delle rate del mutuo attiva una serie di conseguenze progressive. Dopo il primo ritardo (generalmente oltre 30 giorni), la banca invia un sollecito e applica interessi di mora. Se il ritardo supera i 90 giorni, il mutuatario viene segnalato alla Centrale Rischi della Banca d\'Italia e ai sistemi di informazione creditizia (CRIF, CTC), compromettendo gravemente la possibilità di ottenere futuri finanziamenti. Dopo il mancato pagamento di almeno 7 rate (anche non consecutive) o di un importo equivalente, la banca può avviare la procedura di escussione dell\'ipoteca, cioè la vendita forzata dell\'immobile all\'asta giudiziaria. Prima di arrivare a questa situazione estrema, esistono strumenti di tutela: il Fondo Gasparrini consente la sospensione del pagamento delle rate fino a 18 mesi in caso di perdita del lavoro, cassa integrazione, morte o handicap grave di un mutuatario. È anche possibile richiedere alla banca una rinegoziazione delle condizioni del mutuo (allungamento della durata, riduzione temporanea della rata) per superare un periodo di difficoltà economica.' },
 ];
 ---
 
@@ -90,7 +90,7 @@ const faqs = [
         restituisce pochissimo debito e si pagano soprattutto interessi. Ad esempio, su un mutuo di 200.000
         euro a 25 anni al 3%, la prima rata di 948 euro è composta da circa 500 euro di interessi e solo 448
         euro di capitale. Alla rata numero 150 (dopo 12,5 anni), la proporzione si inverte. Questo meccanismo
-        ha un'implicazione importante: in caso di estinzione anticipata nei primi anni, si saranno gia pagati
+        ha un'implicazione importante: in caso di estinzione anticipata nei primi anni, si saranno già pagati
         gran parte degli interessi totali.
       </p>
       <p>
@@ -336,7 +336,7 @@ const faqs = [
 
       <details class="group rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
         <summary class="flex cursor-pointer items-center justify-between font-medium text-gray-900 dark:text-white">
-          Cos'e la surroga del mutuo e quando conviene?
+          Cos'è la surroga del mutuo e quando conviene?
           <svg class="h-5 w-5 shrink-0 text-gray-500 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
           </svg>
@@ -344,7 +344,7 @@ const faqs = [
         <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
           La surroga (o portabilità) è il trasferimento del mutuo da una banca a un'altra per ottenere
           condizioni migliori, senza alcun costo per il mutuatario. La legge Bersani del 2007 garantisce
-          che la banca originaria non possa opporsi ne addebitare penali. Conviene valutare la surroga
+          che la banca originaria non possa opporsi né addebitare penali. Conviene valutare la surroga
           quando i tassi di mercato scendono significativamente rispetto al tasso del proprio mutuo: in
           generale, una differenza di almeno 0,5-1 punto percentuale rende l'operazione vantaggiosa,
           soprattutto se si è ancora nella prima metà della durata del mutuo (quando la quota interessi
@@ -389,7 +389,7 @@ const faqs = [
           Centrale Rischi della Banca d'Italia e ai sistemi di informazione creditizia (CRIF, CTC),
           compromettendo gravemente la possibilità di ottenere futuri finanziamenti. Dopo il mancato
           pagamento di almeno 7 rate (anche non consecutive) o di un importo equivalente, la banca può
-          avviare la procedura di escussione dell'ipoteca, cioe la vendita forzata dell'immobile
+          avviare la procedura di escussione dell'ipoteca, cioè la vendita forzata dell'immobile
           all'asta giudiziaria. Prima di arrivare a questa situazione estrema, esistono strumenti di
           tutela: il Fondo Gasparrini consente la sospensione del pagamento delle rate fino a 18 mesi
           in caso di perdita del lavoro, cassa integrazione, morte o handicap grave di un mutuatario.

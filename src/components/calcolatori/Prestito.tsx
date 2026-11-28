@@ -135,7 +135,7 @@ export default function Prestito({ lang = 'it' }: { lang?: Lang }) {
 
           {risultato.taeg > tanPercent / 100 + 0.001 && (
             <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">
-              Il TAEG e superiore al TAN perche include le spese di istruttoria
+              Il TAEG è superiore al TAN perché include le spese di istruttoria
               distribuite sulla durata del prestito.
             </p>
           )}

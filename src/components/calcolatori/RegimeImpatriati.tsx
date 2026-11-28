@@ -223,7 +223,7 @@ export default function RegimeImpatriati({ lang = 'it' }: Props) {
                 <ul className="mt-2 text-sm text-amber-700 dark:text-amber-400 space-y-1 list-disc list-inside">
                   <li>{lang === 'en' ? 'Must not have been a tax resident in Italy for the 3 preceding tax periods' : 'Non essere stato residente fiscalmente in Italia nei 3 periodi d\'imposta precedenti'}</li>
                   <li>{lang === 'en' ? 'Commitment to maintain tax residence in Italy for at least 4 years' : 'Impegno a mantenere la residenza fiscale in Italia per almeno 4 anni'}</li>
-                  <li>{lang === 'en' ? 'Work activity predominantly carried out in Italy' : 'Attivita lavorativa prevalentemente svolta in Italia'}</li>
+                  <li>{lang === 'en' ? 'Work activity predominantly carried out in Italy' : 'Attività lavorativa prevalentemente svolta in Italia'}</li>
                   <li>{lang === 'en' ? 'Must possess highly qualified or specialized skills (from 2024)' : 'Possesso di requisiti di elevata qualificazione o specializzazione (dal 2024)'}</li>
                   <li>{lang === 'en' ? 'Employment, assimilated, or self-employment income' : 'Reddito da lavoro dipendente, assimilato o autonomo'}</li>
                   <li>{lang === 'en' ? 'Maximum eligible income: €600,000 per year (from 2024)' : 'Limite massimo di reddito agevolabile: 600.000 euro annui (dal 2024)'}</li>

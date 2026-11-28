@@ -18,16 +18,16 @@ const faqs = [
     answer: 'Si, il beneficio del cuneo fiscale 2026 viene applicato automaticamente dal datore di lavoro in busta paga, senza che il lavoratore debba presentare alcuna richiesta. Per i redditi fino a 20.000 euro, il bonus viene erogato mensilmente come somma aggiuntiva allo stipendio netto. Per i redditi da 20.001 a 40.000 euro, la detrazione aggiuntiva viene applicata direttamente nel calcolo dell\'IRPEF mensile, riducendo la trattenuta fiscale.',
   },
   {
-    question: 'Qual e la differenza tra il vecchio esonero contributivo e il nuovo meccanismo?',
-    answer: 'Il vecchio esonero contributivo (in vigore fino al 2024) riduceva direttamente i contributi INPS a carico del lavoratore del 6% o 7%. Il nuovo meccanismo, in vigore dal 2025, non tocca i contributi previdenziali (che tornano al 9,19% pieno) ma introduce un beneficio fiscale: una somma esente per i redditi fino a 20.000 euro e una detrazione IRPEF aggiuntiva per i redditi da 20.001 a 40.000 euro. Il risultato netto in busta paga e simile, ma il vantaggio del nuovo sistema e che non penalizza la futura pensione del lavoratore, perche i contributi previdenziali vengono versati per intero.',
+    question: 'Qual è la differenza tra il vecchio esonero contributivo e il nuovo meccanismo?',
+    answer: 'Il vecchio esonero contributivo (in vigore fino al 2024) riduceva direttamente i contributi INPS a carico del lavoratore del 6% o 7%. Il nuovo meccanismo, in vigore dal 2025, non tocca i contributi previdenziali (che tornano al 9,19% pieno) ma introduce un beneficio fiscale: una somma esente per i redditi fino a 20.000 euro e una detrazione IRPEF aggiuntiva per i redditi da 20.001 a 40.000 euro. Il risultato netto in busta paga è simile, ma il vantaggio del nuovo sistema è che non penalizza la futura pensione del lavoratore, perché i contributi previdenziali vengono versati per intero.',
   },
   {
     question: 'Il bonus per redditi fino a 20.000 euro si cumula con il trattamento integrativo?',
-    answer: 'Il bonus del cuneo fiscale 2026 (somma esente) e il trattamento integrativo (ex bonus Renzi) sono due misure distinte. Per i redditi piu bassi possono coesistere, ma le regole di cumulo dipendono dalla specifica fascia di reddito e dalle condizioni previste dalla normativa. In generale, il trattamento integrativo di 1.200 euro spetta integralmente fino a 15.000 euro di reddito (con capienza fiscale), mentre il bonus del cuneo fiscale si applica fino a 20.000 euro. Per i redditi tra 15.001 e 20.000 euro le due misure possono sovrapporsi parzialmente.',
+    answer: 'Il bonus del cuneo fiscale 2026 (somma esente) e il trattamento integrativo (ex bonus Renzi) sono due misure distinte. Per i redditi più bassi possono coesistere, ma le regole di cumulo dipendono dalla specifica fascia di reddito e dalle condizioni previste dalla normativa. In generale, il trattamento integrativo di 1.200 euro spetta integralmente fino a 15.000 euro di reddito (con capienza fiscale), mentre il bonus del cuneo fiscale si applica fino a 20.000 euro. Per i redditi tra 15.001 e 20.000 euro le due misure possono sovrapporsi parzialmente.',
   },
   {
     question: 'Cosa succede se il mio reddito supera i 40.000 euro?',
-    answer: 'Se il reddito complessivo supera i 40.000 euro, non si ha diritto ad alcun beneficio dal meccanismo del cuneo fiscale 2026. Non spetta ne la somma esente (riservata ai redditi fino a 20.000 euro) ne la detrazione aggiuntiva (che si azzera a 40.000 euro). Tuttavia, i contribuenti con redditi piu alti beneficiano comunque della riduzione dell\'aliquota IRPEF del secondo scaglione dal 35% al 33%, introdotta dalla stessa Legge di Bilancio 2026.',
+    answer: 'Se il reddito complessivo supera i 40.000 euro, non si ha diritto ad alcun beneficio dal meccanismo del cuneo fiscale 2026. Non spetta né la somma esente (riservata ai redditi fino a 20.000 euro) né la detrazione aggiuntiva (che si azzera a 40.000 euro). Tuttavia, i contribuenti con redditi più alti beneficiano comunque della riduzione dell\'aliquota IRPEF del secondo scaglione dal 35% al 33%, introdotta dalla stessa Legge di Bilancio 2026.',
   },
   {
     question: 'Il reddito di riferimento per il cuneo fiscale include solo il lavoro dipendente?',
@@ -48,7 +48,7 @@ const faqs = [
   <!-- Table of Contents -->
   <Fragment slot="toc">
     <ul class="space-y-2 text-sm">
-      <li><a href="#che-cose-il-cuneo-fiscale" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">Che Cos'e il Cuneo Fiscale?</a></li>
+      <li><a href="#che-cose-il-cuneo-fiscale" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">Che Cos'è il Cuneo Fiscale?</a></li>
       <li><a href="#il-vecchio-sistema-2024-2025" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">Il Vecchio Sistema (fino al 2024)</a></li>
       <li><a href="#il-nuovo-meccanismo-2026" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">Il Nuovo Meccanismo 2026</a></li>
       <li><a href="#tier-1-somma-esente" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">Tier 1: Somma Esente</a></li>
@@ -64,13 +64,13 @@ const faqs = [
 
   <!-- Article content -->
 
-  <h2 id="che-cose-il-cuneo-fiscale">Che Cos'e il Cuneo Fiscale?</h2>
+  <h2 id="che-cose-il-cuneo-fiscale">Che Cos'è il Cuneo Fiscale?</h2>
 
   <p>
-    Il cuneo fiscale e la differenza tra il costo totale che il datore di lavoro sostiene per un dipendente e lo stipendio netto che il lavoratore effettivamente percepisce. Questa differenza e composta da contributi previdenziali (a carico sia del datore sia del lavoratore), imposte sul reddito (IRPEF) e addizionali locali. In Italia, il cuneo fiscale e storicamente tra i piu alti d'Europa, e la sua riduzione e un obiettivo ricorrente della politica fiscale degli ultimi governi.
+    Il cuneo fiscale è la differenza tra il costo totale che il datore di lavoro sostiene per un dipendente e lo stipendio netto che il lavoratore effettivamente percepisce. Questa differenza è composta da contributi previdenziali (a carico sia del datore sia del lavoratore), imposte sul reddito (IRPEF) e addizionali locali. In Italia, il cuneo fiscale è storicamente tra i più alti d'Europa, e la sua riduzione è un obiettivo ricorrente della politica fiscale degli ultimi governi.
   </p>
   <p>
-    Ridurre il cuneo fiscale significa, in sostanza, aumentare lo stipendio netto del lavoratore senza incrementare il costo per l'azienda, oppure ridurre il costo aziendale a parita di netto percepito. Le misure di riduzione del cuneo possono agire su tre leve: riduzione dei contributi previdenziali, riduzione delle imposte sul reddito, oppure introduzione di bonus e detrazioni aggiuntive.
+    Ridurre il cuneo fiscale significa, in sostanza, aumentare lo stipendio netto del lavoratore senza incrementare il costo per l'azienda, oppure ridurre il costo aziendale a parità di netto percepito. Le misure di riduzione del cuneo possono agire su tre leve: riduzione dei contributi previdenziali, riduzione delle imposte sul reddito, oppure introduzione di bonus e detrazioni aggiuntive.
   </p>
   <p>
     Fino al 2024 il governo ha utilizzato la leva contributiva, con un esonero parziale dei contributi INPS a carico del lavoratore. Dal 2025 la Legge di Bilancio (L. 207/2024) ha radicalmente cambiato approccio, sostituendo l'esonero contributivo con un meccanismo fiscale strutturale. Questa guida spiega nel dettaglio come funziona il nuovo sistema e quanto vale concretamente in busta paga.
@@ -79,7 +79,7 @@ const faqs = [
   <h2 id="il-vecchio-sistema-2024-2025">Il Vecchio Sistema (fino al 2024): Esonero Contributivo</h2>
 
   <p>
-    Per comprendere il cambiamento introdotto nel 2025 e confermato nel 2026, e necessario ricordare come funzionava il sistema precedente. Fino al 2024, la riduzione del cuneo fiscale era attuata attraverso un <strong>esonero parziale dei contributi INPS</strong> a carico del lavoratore:
+    Per comprendere il cambiamento introdotto nel 2025 e confermato nel 2026, è necessario ricordare come funzionava il sistema precedente. Fino al 2024, la riduzione del cuneo fiscale era attuata attraverso un <strong>esonero parziale dei contributi INPS</strong> a carico del lavoratore:
   </p>
   <ul>
     <li><strong>Retribuzione imponibile fino a 25.000 euro:</strong> esonero del 7% (i contributi INPS scendevano dal 9,19% al 2,19%)</li>
@@ -87,7 +87,7 @@ const faqs = [
     <li><strong>Retribuzione imponibile oltre 35.000 euro:</strong> nessun esonero (contributi al 9,19% pieno)</li>
   </ul>
   <p>
-    Questo meccanismo aveva il vantaggio della semplicita: il lavoratore vedeva direttamente meno contributi trattenuti in busta paga. Tuttavia, presentava un problema significativo: riducendo i contributi effettivamente versati, penalizzava l'accumulo pensionistico del lavoratore. La quota di contributi non versata, infatti, non concorreva al calcolo della futura pensione contributiva.
+    Questo meccanismo aveva il vantaggio della semplicità: il lavoratore vedeva direttamente meno contributi trattenuti in busta paga. Tuttavia, presentava un problema significativo: riducendo i contributi effettivamente versati, penalizzava l'accumulo pensionistico del lavoratore. La quota di contributi non versata, infatti, non concorreva al calcolo della futura pensione contributiva.
   </p>
   <p>
     Inoltre, l'esonero era una misura temporanea, finanziata anno per anno e soggetta a conferma nella Legge di Bilancio. Questa incertezza rendeva difficile per i lavoratori pianificare il proprio reddito a lungo termine.
@@ -96,7 +96,7 @@ const faqs = [
   <h2 id="il-nuovo-meccanismo-2026">Il Nuovo Meccanismo 2026</h2>
 
   <p>
-    La Legge di Bilancio 2025 (Legge 30 dicembre 2024, n. 207) ha introdotto un sistema completamente nuovo per la riduzione del cuneo fiscale, con carattere <strong>strutturale</strong> (non piu temporaneo). Il principio fondamentale e il seguente: i contributi INPS a carico del lavoratore tornano al 9,19% pieno (tutelando cosi la futura pensione), ma viene introdotto un beneficio fiscale compensativo che mantiene (o migliora) il netto in busta paga.
+    La Legge di Bilancio 2025 (Legge 30 dicembre 2024, n. 207) ha introdotto un sistema completamente nuovo per la riduzione del cuneo fiscale, con carattere <strong>strutturale</strong> (non più temporaneo). Il principio fondamentale è il seguente: i contributi INPS a carico del lavoratore tornano al 9,19% pieno (tutelando così la futura pensione), ma viene introdotto un beneficio fiscale compensativo che mantiene (o migliora) il netto in busta paga.
   </p>
   <p>
     Il nuovo meccanismo si articola in due livelli, che dipendono dal <strong>reddito complessivo</strong> del contribuente:
@@ -155,10 +155,10 @@ const faqs = [
   </div>
 
   <p>
-    Il meccanismo e progressivo: il bonus viene calcolato applicando ciascuna percentuale alla porzione di reddito che ricade nella rispettiva sotto fascia. Cosi come per gli scaglioni IRPEF, non e vero che superando una soglia si applica la percentuale inferiore all'intero reddito.
+    Il meccanismo è progressivo: il bonus viene calcolato applicando ciascuna percentuale alla porzione di reddito che ricade nella rispettiva sotto fascia. Così come per gli scaglioni IRPEF, non è vero che superando una soglia si applica la percentuale inferiore all'intero reddito.
   </p>
   <p>
-    Essendo una "somma esente", questo importo non viene tassato. Il lavoratore lo riceve interamente, al netto, come maggiorazione dello stipendio. Per i lavoratori con redditi molto bassi (fino a 8.500 euro), il bonus puo arrivare a 603,50 euro annui, pari a circa 46 euro al mese su 13 mensilita.
+    Essendo una "somma esente", questo importo non viene tassato. Il lavoratore lo riceve interamente, al netto, come maggiorazione dello stipendio. Per i lavoratori con redditi molto bassi (fino a 8.500 euro), il bonus può arrivare a 603,50 euro annui, pari a circa 46 euro al mese su 13 mensilità.
   </p>
 
   <h2 id="tier-2-detrazione-aggiuntiva">Tier 2: Detrazione IRPEF Aggiuntiva (Redditi da 20.001 a 40.000 &euro;)</h2>
@@ -196,13 +196,13 @@ const faqs = [
   </div>
 
   <p>
-    Per i redditi compresi tra 20.001 e 32.000 euro, la detrazione e fissa e pari a <strong>1.000 euro annui</strong>. Si tratta del beneficio massimo ottenibile in questo Tier, equivalente a circa 77 euro al mese su 13 mensilita.
+    Per i redditi compresi tra 20.001 e 32.000 euro, la detrazione è fissa e pari a <strong>1.000 euro annui</strong>. Si tratta del beneficio massimo ottenibile in questo Tier, equivalente a circa 77 euro al mese su 13 mensilità.
   </p>
   <p>
-    Per i redditi compresi tra 32.001 e 40.000 euro, la detrazione decresce linearmente (meccanismo di <em>phase out</em>) fino ad azzerarsi a 40.000 euro. Ad esempio, con un reddito di 36.000 euro la detrazione sara: 1.000 &times; (40.000 &minus; 36.000) / 8.000 = 1.000 &times; 4.000 / 8.000 = <strong>500 euro</strong>.
+    Per i redditi compresi tra 32.001 e 40.000 euro, la detrazione decresce linearmente (meccanismo di <em>phase out</em>) fino ad azzerarsi a 40.000 euro. Ad esempio, con un reddito di 36.000 euro la detrazione sarà: 1.000 &times; (40.000 &minus; 36.000) / 8.000 = 1.000 &times; 4.000 / 8.000 = <strong>500 euro</strong>.
   </p>
   <p>
-    Questa detrazione si somma alle altre detrazioni IRPEF gia esistenti (lavoro dipendente, familiari a carico, ecc.) e contribuisce a ridurre l'IRPEF netta effettivamente trattenuta in busta paga.
+    Questa detrazione si somma alle altre detrazioni IRPEF già esistenti (lavoro dipendente, familiari a carico, ecc.) e contribuisce a ridurre l'IRPEF netta effettivamente trattenuta in busta paga.
   </p>
 
   <h2 id="esempi-pratici-di-calcolo">Esempi Pratici di Calcolo</h2>
@@ -259,7 +259,7 @@ const faqs = [
   </div>
 
   <p>
-    Il lavoratore con RAL di 18.000 euro riceve un bonus di circa <strong>1.013 euro annui</strong>, pari a circa <strong>78 euro al mese</strong> su 13 mensilita. Questo importo viene erogato come somma esente, non soggetta a tassazione.
+    Il lavoratore con RAL di 18.000 euro riceve un bonus di circa <strong>1.013 euro annui</strong>, pari a circa <strong>78 euro al mese</strong> su 13 mensilità. Questo importo viene erogato come somma esente, non soggetta a tassazione.
   </p>
 
   <h3>Esempio 2: RAL 25.000 &euro; (Tier 2)</h3>
@@ -273,10 +273,10 @@ const faqs = [
     <li><strong>Reddito da lavoro dipendente (imponibile):</strong> 25.000 &minus; 2.297,50 = 22.702,50 &euro;</li>
   </ul>
   <p>
-    Con un reddito complessivo di 22.702,50 euro, il lavoratore ricade nel <strong>Tier 2</strong> (reddito da 20.001 a 32.000 euro). La detrazione aggiuntiva e fissa e pari a <strong>1.000 euro annui</strong>.
+    Con un reddito complessivo di 22.702,50 euro, il lavoratore ricade nel <strong>Tier 2</strong> (reddito da 20.001 a 32.000 euro). La detrazione aggiuntiva è fissa e pari a <strong>1.000 euro annui</strong>.
   </p>
   <p>
-    In termini mensili, su 13 mensilita, il beneficio equivale a circa <strong>77 euro al mese</strong>. Questa detrazione si aggiunge alle normali detrazioni per lavoro dipendente e riduce l'IRPEF netta trattenuta in busta paga.
+    In termini mensili, su 13 mensilità, il beneficio equivale a circa <strong>77 euro al mese</strong>. Questa detrazione si aggiunge alle normali detrazioni per lavoro dipendente e riduce l'IRPEF netta trattenuta in busta paga.
   </p>
 
   <h3>Esempio 3: RAL 35.000 &euro; (Tier 2)</h3>
@@ -290,7 +290,7 @@ const faqs = [
     <li><strong>Reddito da lavoro dipendente (imponibile):</strong> 35.000 &minus; 3.216,50 = 31.783,50 &euro;</li>
   </ul>
   <p>
-    Con un reddito di 31.783,50 euro, il lavoratore ricade ancora nel <strong>Tier 2</strong>, nella fascia tra 20.001 e 32.000 euro. La detrazione aggiuntiva e quindi piena: <strong>1.000 euro annui</strong>, equivalenti a circa <strong>77 euro al mese</strong> su 13 mensilita.
+    Con un reddito di 31.783,50 euro, il lavoratore ricade ancora nel <strong>Tier 2</strong>, nella fascia tra 20.001 e 32.000 euro. La detrazione aggiuntiva è quindi piena: <strong>1.000 euro annui</strong>, equivalenti a circa <strong>77 euro al mese</strong> su 13 mensilità.
   </p>
   <p>
     Se la RAL fosse stata leggermente superiore (ad esempio 36.000 euro, con imponibile di circa 32.692 euro), il lavoratore sarebbe ricaduto nella fascia di phase out (32.001-40.000 euro) e la detrazione sarebbe stata: 1.000 &times; (40.000 &minus; 32.692) / 8.000 = <strong>913,50 euro</strong>.
@@ -354,42 +354,42 @@ const faqs = [
   </div>
 
   <p>
-    Come si evince dalla tabella, per la maggior parte delle fasce di reddito il beneficio netto immediato in busta paga nel 2026 e <strong>inferiore</strong> rispetto al 2025. Questo e particolarmente evidente per i redditi tra 25.000 e 35.000 euro, dove la differenza puo superare i 500 euro annui.
+    Come si evince dalla tabella, per la maggior parte delle fasce di reddito il beneficio netto immediato in busta paga nel 2026 è <strong>inferiore</strong> rispetto al 2025. Questo è particolarmente evidente per i redditi tra 25.000 e 35.000 euro, dove la differenza può superare i 500 euro annui.
   </p>
   <p>
-    Tuttavia, questo confronto e parziale e non tiene conto di due fattori cruciali. Il primo: la riduzione dell'aliquota IRPEF del secondo scaglione dal 35% al 33%, che compensa parzialmente la perdita per i redditi superiori a 28.000 euro (fino a 440 euro di risparmio IRPEF). Il secondo: l'impatto positivo sulla futura pensione, perche nel 2026 i contributi previdenziali vengono versati per intero.
+    Tuttavia, questo confronto è parziale e non tiene conto di due fattori cruciali. Il primo: la riduzione dell'aliquota IRPEF del secondo scaglione dal 35% al 33%, che compensa parzialmente la perdita per i redditi superiori a 28.000 euro (fino a 440 euro di risparmio IRPEF). Il secondo: l'impatto positivo sulla futura pensione, perché nel 2026 i contributi previdenziali vengono versati per intero.
   </p>
   <p>
-    Per i redditi intorno a 40.000 euro, il nuovo sistema e leggermente piu vantaggioso perche il vecchio esonero contributivo non si applicava oltre i 35.000 euro, mentre la detrazione aggiuntiva del 2026 si estende (in fase di uscita) fino a 40.000 euro.
+    Per i redditi intorno a 40.000 euro, il nuovo sistema è leggermente più vantaggioso perché il vecchio esonero contributivo non si applicava oltre i 35.000 euro, mentre la detrazione aggiuntiva del 2026 si estende (in fase di uscita) fino a 40.000 euro.
   </p>
 
   <h2 id="impatto-sulla-pensione">Impatto sulla Pensione</h2>
 
   <p>
-    Uno degli aspetti piu rilevanti (e spesso sottovalutati) del cambiamento introdotto nel 2026 e l'impatto sulla pensione futura del lavoratore. Con il vecchio esonero contributivo, la quota di contributi INPS non versata non veniva accreditata ai fini pensionistici. In altre parole, il lavoratore beneficiava di uno stipendio netto piu alto, ma accumulava meno contributi per la pensione.
+    Uno degli aspetti più rilevanti (e spesso sottovalutati) del cambiamento introdotto nel 2026 è l'impatto sulla pensione futura del lavoratore. Con il vecchio esonero contributivo, la quota di contributi INPS non versata non veniva accreditata ai fini pensionistici. In altre parole, il lavoratore beneficiava di uno stipendio netto più alto, ma accumulava meno contributi per la pensione.
   </p>
   <p>
-    Con il nuovo sistema, i contributi INPS vengono versati per intero al 9,19%. Questo significa che tutto il reddito da lavoro dipendente viene regolarmente accreditato ai fini pensionistici, senza penalizzazioni. Il beneficio netto in busta paga, invece di derivare da una riduzione dei contributi, e generato da un meccanismo fiscale (somma esente o detrazione) che non incide sulla previdenza.
+    Con il nuovo sistema, i contributi INPS vengono versati per intero al 9,19%. Questo significa che tutto il reddito da lavoro dipendente viene regolarmente accreditato ai fini pensionistici, senza penalizzazioni. Il beneficio netto in busta paga, invece di derivare da una riduzione dei contributi, è generato da un meccanismo fiscale (somma esente o detrazione) che non incide sulla previdenza.
   </p>
   <p>
-    Per dare un'idea concreta dell'impatto: un lavoratore con RAL di 30.000 euro che nel 2024 beneficiava dell'esonero contributivo del 6% "perdeva" circa 1.638 euro di contributi pensionistici all'anno. Su un'intera carriera lavorativa, questa differenza potrebbe tradursi in una pensione mensile inferiore di alcune decine di euro. Con il nuovo sistema 2026, questo problema e completamente risolto.
+    Per dare un'idea concreta dell'impatto: un lavoratore con RAL di 30.000 euro che nel 2024 beneficiava dell'esonero contributivo del 6% "perdeva" circa 1.638 euro di contributi pensionistici all'anno. Su un'intera carriera lavorativa, questa differenza potrebbe tradursi in una pensione mensile inferiore di alcune decine di euro. Con il nuovo sistema 2026, questo problema è completamente risolto.
   </p>
   <p>
-    Questo aspetto rende il nuovo meccanismo complessivamente piu equilibrato dal punto di vista previdenziale, anche se il beneficio immediato in busta paga puo risultare leggermente inferiore in alcune fasce di reddito.
+    Questo aspetto rende il nuovo meccanismo complessivamente più equilibrato dal punto di vista previdenziale, anche se il beneficio immediato in busta paga può risultare leggermente inferiore in alcune fasce di reddito.
   </p>
 
   <h2 id="come-si-integra-con-le-altre-misure">Come Si Integra con le Altre Misure Fiscali</h2>
 
   <p>
-    Il cuneo fiscale 2026 non agisce in isolamento, ma si inserisce in un quadro fiscale piu ampio che include diverse misure a favore dei lavoratori dipendenti. E utile comprendere come queste misure interagiscono:
+    Il cuneo fiscale 2026 non agisce in isolamento, ma si inserisce in un quadro fiscale più ampio che include diverse misure a favore dei lavoratori dipendenti. E utile comprendere come queste misure interagiscono:
   </p>
   <ul>
     <li><strong>Scaglioni IRPEF 2026:</strong> la riduzione del secondo scaglione dal 35% al 33% produce un risparmio aggiuntivo fino a 440 euro per i redditi superiori a 28.000 euro. Per approfondire, consulta la nostra <a href="/guide/scaglioni-irpef-2026/">guida agli scaglioni IRPEF 2026</a>.</li>
-    <li><strong>Trattamento integrativo:</strong> il bonus di 1.200 euro annui (ex bonus Renzi) resta in vigore per i redditi fino a 15.000 euro (con capienza fiscale) e in misura ridotta per redditi fino a 28.000 euro. Per i redditi piu bassi, questo beneficio si cumula con la somma esente del cuneo fiscale.</li>
+    <li><strong>Trattamento integrativo:</strong> il bonus di 1.200 euro annui (ex bonus Renzi) resta in vigore per i redditi fino a 15.000 euro (con capienza fiscale) e in misura ridotta per redditi fino a 28.000 euro. Per i redditi più bassi, questo beneficio si cumula con la somma esente del cuneo fiscale.</li>
     <li><strong>Detrazioni per lavoro dipendente:</strong> le detrazioni previste dall'art. 13 TUIR restano invariate e si aggiungono alla detrazione aggiuntiva del cuneo fiscale per chi rientra nel Tier 2.</li>
   </ul>
   <p>
-    L'effetto combinato di tutte queste misure determina il beneficio netto complessivo per il lavoratore. Per questo motivo, calcolare l'impatto del solo cuneo fiscale senza considerare il quadro completo puo portare a conclusioni incomplete. Il nostro <a href="/">calcolatore stipendio netto</a> tiene conto di tutte queste variabili e fornisce un risultato preciso.
+    L'effetto combinato di tutte queste misure determina il beneficio netto complessivo per il lavoratore. Per questo motivo, calcolare l'impatto del solo cuneo fiscale senza considerare il quadro completo può portare a conclusioni incomplete. Il nostro <a href="/">calcolatore stipendio netto</a> tiene conto di tutte queste variabili e fornisce un risultato preciso.
   </p>
 
   <h2 id="fonti-normative">Fonti Normative e Riferimenti</h2>
@@ -405,7 +405,7 @@ const faqs = [
     <li><strong>Circolari dell'Agenzia delle Entrate:</strong> forniscono le istruzioni operative per l'applicazione del nuovo meccanismo da parte dei sostituti d'imposta (datori di lavoro).</li>
   </ul>
   <p>
-    Queste informazioni hanno carattere divulgativo e informativo. La normativa fiscale e soggetta a frequenti aggiornamenti e interpretazioni. Per la tua situazione specifica, si consiglia di consultare un professionista abilitato (commercialista o consulente del lavoro) o di verificare direttamente sul sito dell'<a href="https://www.agenziaentrate.gov.it" target="_blank" rel="noopener noreferrer">Agenzia delle Entrate</a>.
+    Queste informazioni hanno carattere divulgativo e informativo. La normativa fiscale è soggetta a frequenti aggiornamenti e interpretazioni. Per la tua situazione specifica, si consiglia di consultare un professionista abilitato (commercialista o consulente del lavoro) o di verificare direttamente sul sito dell'<a href="https://www.agenziaentrate.gov.it" target="_blank" rel="noopener noreferrer">Agenzia delle Entrate</a>.
   </p>
 
   <!-- FAQ Section -->

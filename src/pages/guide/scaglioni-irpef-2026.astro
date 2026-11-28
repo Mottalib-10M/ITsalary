@@ -15,19 +15,19 @@ const breadcrumbs = [
 const faqs = [
   {
     question: 'Quanti sono gli scaglioni IRPEF nel 2026?',
-    answer: 'Nel 2026 gli scaglioni IRPEF sono tre: il primo fino a 28.000 euro con aliquota al 23%, il secondo da 28.001 a 50.000 euro con aliquota al 33%, e il terzo oltre 50.000 euro con aliquota al 43%. Questa struttura a tre scaglioni e stata introdotta nel 2024 (riducendo i precedenti quattro scaglioni) e confermata strutturalmente dalla Legge di Bilancio 2026 con l\'ulteriore riduzione del secondo scaglione dal 35% al 33%.',
+    answer: 'Nel 2026 gli scaglioni IRPEF sono tre: il primo fino a 28.000 euro con aliquota al 23%, il secondo da 28.001 a 50.000 euro con aliquota al 33%, e il terzo oltre 50.000 euro con aliquota al 43%. Questa struttura a tre scaglioni è stata introdotta nel 2024 (riducendo i precedenti quattro scaglioni) e confermata strutturalmente dalla Legge di Bilancio 2026 con l\'ulteriore riduzione del secondo scaglione dal 35% al 33%.',
   },
   {
     question: 'L\'IRPEF si calcola su tutta la RAL?',
-    answer: 'No. L\'IRPEF non si calcola direttamente sulla RAL, ma sull\'imponibile fiscale, che si ottiene sottraendo dalla RAL i contributi INPS a carico del lavoratore (9,19%). Inoltre, il sistema e progressivo: ogni aliquota si applica solo alla porzione di reddito che ricade nel rispettivo scaglione. Ad esempio, se il tuo imponibile e di 35.000 euro, paghi il 23% solo sui primi 28.000 euro e il 33% solo sui 7.000 euro rimanenti.',
+    answer: 'No. L\'IRPEF non si calcola direttamente sulla RAL, ma sull\'imponibile fiscale, che si ottiene sottraendo dalla RAL i contributi INPS a carico del lavoratore (9,19%). Inoltre, il sistema è progressivo: ogni aliquota si applica solo alla porzione di reddito che ricade nel rispettivo scaglione. Ad esempio, se il tuo imponibile è di 35.000 euro, paghi il 23% solo sui primi 28.000 euro e il 33% solo sui 7.000 euro rimanenti.',
   },
   {
     question: 'Cosa significa \"no tax area\"?',
-    answer: 'La no tax area e la soglia di reddito sotto la quale non si paga IRPEF grazie alle detrazioni per lavoro dipendente. Nel 2026, questa soglia e di 8.500 euro: se il tuo reddito complessivo non supera questo importo, la detrazione per lavoro dipendente (1.955 euro) azzera completamente l\'IRPEF lorda (8.500 × 23% = 1.955 euro). In pratica, fino a 8.500 euro di reddito l\'imposta netta e zero.',
+    answer: 'La no tax area è la soglia di reddito sotto la quale non si paga IRPEF grazie alle detrazioni per lavoro dipendente. Nel 2026, questa soglia è di 8.500 euro: se il tuo reddito complessivo non supera questo importo, la detrazione per lavoro dipendente (1.955 euro) azzera completamente l\'IRPEF lorda (8.500 × 23% = 1.955 euro). In pratica, fino a 8.500 euro di reddito l\'imposta netta è zero.',
   },
   {
     question: 'Quanto risparmio rispetto al 2025 con i nuovi scaglioni?',
-    answer: 'Il risparmio dipende dal tuo livello di reddito. La novita principale del 2026 e la riduzione dell\'aliquota del secondo scaglione dal 35% al 33%, che produce un risparmio per chi ha un imponibile superiore a 28.000 euro. Per un imponibile di 35.000 euro il risparmio e di 140 euro annui, per 50.000 euro e di 440 euro annui. Chi ha un reddito inferiore a 28.000 euro non beneficia di questa specifica modifica, in quanto gia rientra interamente nel primo scaglione al 23%.',
+    answer: 'Il risparmio dipende dal tuo livello di reddito. La novità principale del 2026 è la riduzione dell\'aliquota del secondo scaglione dal 35% al 33%, che produce un risparmio per chi ha un imponibile superiore a 28.000 euro. Per un imponibile di 35.000 euro il risparmio è di 140 euro annui, per 50.000 euro è di 440 euro annui. Chi ha un reddito inferiore a 28.000 euro non beneficia di questa specifica modifica, in quanto già rientra interamente nel primo scaglione al 23%.',
   },
   {
     question: 'Le addizionali regionali seguono gli stessi scaglioni?',
@@ -50,7 +50,7 @@ const faqs = [
     <ul class="space-y-2 text-sm">
       <li><a href="#cosa-sono-gli-scaglioni-irpef" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">Cosa Sono gli Scaglioni IRPEF?</a></li>
       <li><a href="#i-tre-scaglioni-irpef-2026" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">I Tre Scaglioni IRPEF 2026</a></li>
-      <li><a href="#le-novita-del-2026" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">Le Novita del 2026</a></li>
+      <li><a href="#le-novita-del-2026" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">Le Novità del 2026</a></li>
       <li><a href="#come-si-calcola-lirpef-esempio-pratico" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">Esempio di Calcolo</a></li>
       <li><a href="#le-detrazioni-da-lavoro-dipendente" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">Detrazioni da Lavoro Dipendente</a></li>
       <li><a href="#no-tax-area" class="text-gray-600 dark:text-gray-400 hover:text-brand transition-colors">No Tax Area</a></li>
@@ -65,13 +65,13 @@ const faqs = [
   <h2 id="cosa-sono-gli-scaglioni-irpef">Cosa Sono gli Scaglioni IRPEF?</h2>
 
   <p>
-    L'IRPEF (Imposta sul Reddito delle Persone Fisiche) e la principale imposta che colpisce i redditi dei cittadini italiani. La sua caratteristica fondamentale e la <strong>progressivita</strong>: chi guadagna di piu paga un'aliquota piu alta, ma solo sulla porzione di reddito che supera determinate soglie.
+    L'IRPEF (Imposta sul Reddito delle Persone Fisiche) è la principale imposta che colpisce i redditi dei cittadini italiani. La sua caratteristica fondamentale è la <strong>progressività</strong>: chi guadagna di più paga un'aliquota più alta, ma solo sulla porzione di reddito che supera determinate soglie.
   </p>
   <p>
-    Queste soglie si chiamano <strong>scaglioni</strong>. Il sistema funziona come una scala: il tuo reddito imponibile viene suddiviso in "fette" e ciascuna fetta viene tassata con l'aliquota corrispondente al proprio scaglione. Questo principio, sancito dall'art. 53 della Costituzione e disciplinato dal Testo Unico delle Imposte sui Redditi (TUIR, artt. 11-13), garantisce che il prelievo fiscale sia proporzionato alla capacita contributiva di ciascun cittadino.
+    Queste soglie si chiamano <strong>scaglioni</strong>. Il sistema funziona come una scala: il tuo reddito imponibile viene suddiviso in "fette" e ciascuna fetta viene tassata con l'aliquota corrispondente al proprio scaglione. Questo principio, sancito dall'art. 53 della Costituzione e disciplinato dal Testo Unico delle Imposte sui Redditi (TUIR, artt. 11-13), garantisce che il prelievo fiscale sia proporzionato alla capacità contributiva di ciascun cittadino.
   </p>
   <p>
-    Un errore molto diffuso e pensare che, superata una soglia, l'intera retribuzione venga tassata con l'aliquota piu alta. Non e cosi: se guadagni 30.000 euro, non paghi il 33% su tutto il reddito. Paghi il 23% sui primi 28.000 euro e solo il 33% sui 2.000 euro rimanenti. Questa distinzione e cruciale per capire il reale impatto delle tasse sul tuo stipendio.
+    Un errore molto diffuso è pensare che, superata una soglia, l'intera retribuzione venga tassata con l'aliquota più alta. Non è così: se guadagni 30.000 euro, non paghi il 33% su tutto il reddito. Paghi il 23% sui primi 28.000 euro e solo il 33% sui 2.000 euro rimanenti. Questa distinzione è cruciale per capire il reale impatto delle tasse sul tuo stipendio.
   </p>
 
   <h2 id="i-tre-scaglioni-irpef-2026">I Tre Scaglioni IRPEF 2026</h2>
@@ -118,13 +118,13 @@ const faqs = [
   </div>
 
   <p>
-    In concreto, l'IRPEF lorda si calcola sommando le imposte di ciascuno scaglione. Se il tuo reddito imponibile ricade interamente nel primo scaglione (fino a 28.000 euro), il calcolo e immediato: basta moltiplicare per il 23%. Se supera le soglie, devi calcolare l'imposta per ogni fascia e sommare i risultati.
+    In concreto, l'IRPEF lorda si calcola sommando le imposte di ciascuno scaglione. Se il tuo reddito imponibile ricade interamente nel primo scaglione (fino a 28.000 euro), il calcolo è immediato: basta moltiplicare per il 23%. Se supera le soglie, devi calcolare l'imposta per ogni fascia e sommare i risultati.
   </p>
 
-  <h2 id="le-novita-del-2026">Le Novita del 2026</h2>
+  <h2 id="le-novita-del-2026">Le Novità del 2026</h2>
 
   <p>
-    La principale novita introdotta dalla Legge di Bilancio 2026 in materia di IRPEF e la <strong>riduzione dell'aliquota del secondo scaglione dal 35% al 33%</strong>. Questa modifica si inserisce nel percorso di riforma fiscale avviato con la Legge Delega n. 111/2023 e proseguito con il D.Lgs. 216/2023.
+    La principale novità introdotta dalla Legge di Bilancio 2026 in materia di IRPEF è la <strong>riduzione dell'aliquota del secondo scaglione dal 35% al 33%</strong>. Questa modifica si inserisce nel percorso di riforma fiscale avviato con la Legge Delega n. 111/2023 e proseguito con il D.Lgs. 216/2023.
   </p>
   <p>
     Ecco l'evoluzione recente del sistema IRPEF:
@@ -135,10 +135,10 @@ const faqs = [
     <li><strong>Dal 2026:</strong> tre scaglioni (23%, 33%, 43%): riduzione dell'aliquota intermedia</li>
   </ul>
   <p>
-    La riduzione di 2 punti percentuali del secondo scaglione produce un risparmio tangibile per tutti i contribuenti con reddito imponibile superiore a 28.000 euro. Il risparmio massimo si raggiunge a 50.000 euro di imponibile ed e pari a <strong>440 euro annui</strong> (22.000 &times; 2%).
+    La riduzione di 2 punti percentuali del secondo scaglione produce un risparmio tangibile per tutti i contribuenti con reddito imponibile superiore a 28.000 euro. Il risparmio massimo si raggiunge a 50.000 euro di imponibile ed è pari a <strong>440 euro annui</strong> (22.000 &times; 2%).
   </p>
   <p>
-    Altra conferma importante: la <strong>strutturalizzazione</strong> del sistema a tre scaglioni, che nel 2024 era stato introdotto inizialmente come misura temporanea per un solo anno. Dal 2026 la riforma e a regime.
+    Altra conferma importante: la <strong>strutturalizzazione</strong> del sistema a tre scaglioni, che nel 2024 era stato introdotto inizialmente come misura temporanea per un solo anno. Dal 2026 la riforma è a regime.
   </p>
 
   <h2 id="come-si-calcola-lirpef-esempio-pratico">Come Si Calcola l'IRPEF: Esempio Pratico</h2>
@@ -179,7 +179,7 @@ const faqs = [
   </div>
 
   <p>
-    L'IRPEF lorda su 35.000 euro di imponibile e quindi <strong>8.750 euro</strong>. L'aliquota media effettiva e 8.750 / 35.000 = <strong>25%</strong>, ben inferiore al 33% del secondo scaglione. Questo dimostra come la progressivita attenui l'impatto delle aliquote piu alte.
+    L'IRPEF lorda su 35.000 euro di imponibile è quindi <strong>8.750 euro</strong>. L'aliquota media effettiva è 8.750 / 35.000 = <strong>25%</strong>, ben inferiore al 33% del secondo scaglione. Questo dimostra come la progressività attenui l'impatto delle aliquote più alte.
   </p>
   <p>
     Da questa IRPEF lorda vanno poi sottratte le detrazioni (per lavoro dipendente, familiari a carico, ecc.) per ottenere l'IRPEF netta effettivamente dovuta. Puoi effettuare questo calcolo con il nostro <a href="/calcolo-irpef/">calcolatore IRPEF</a>.
@@ -188,10 +188,10 @@ const faqs = [
   <h2 id="le-detrazioni-da-lavoro-dipendente">Le Detrazioni da Lavoro Dipendente</h2>
 
   <p>
-    Le detrazioni per redditi da lavoro dipendente (art. 13 TUIR) sono il principale meccanismo che riduce l'IRPEF netta. Sono inversamente proporzionali al reddito: piu guadagni, meno detrai.
+    Le detrazioni per redditi da lavoro dipendente (art. 13 TUIR) sono il principale meccanismo che riduce l'IRPEF netta. Sono inversamente proporzionali al reddito: più guadagni, meno detrai.
   </p>
   <p>
-    Per il 2026, le detrazioni funzionano cosi:
+    Per il 2026, le detrazioni funzionano così:
   </p>
 
   <div class="overflow-x-auto not-prose">
@@ -233,10 +233,10 @@ const faqs = [
   <h2 id="no-tax-area">No Tax Area</h2>
 
   <p>
-    La <strong>no tax area</strong> e la soglia di reddito sotto la quale l'IRPEF netta e pari a zero, grazie all'effetto combinato dell'aliquota del primo scaglione e della detrazione per lavoro dipendente.
+    La <strong>no tax area</strong> è la soglia di reddito sotto la quale l'IRPEF netta è pari a zero, grazie all'effetto combinato dell'aliquota del primo scaglione e della detrazione per lavoro dipendente.
   </p>
   <p>
-    Nel 2026, la no tax area per i lavoratori dipendenti e fissata a <strong>8.500 euro</strong>. Ecco come si arriva a questo valore:
+    Nel 2026, la no tax area per i lavoratori dipendenti è fissata a <strong>8.500 euro</strong>. Ecco come si arriva a questo valore:
   </p>
   <ul>
     <li>IRPEF lorda su 8.500 euro: 8.500 &times; 23% = <strong>1.955 euro</strong></li>
@@ -244,7 +244,7 @@ const faqs = [
     <li>IRPEF netta: 1.955 &minus; 1.955 = <strong>0 euro</strong></li>
   </ul>
   <p>
-    In pratica, se il tuo reddito complessivo annuo non supera gli 8.500 euro, non paghi alcuna IRPEF. La no tax area del 2026 e stata equiparata a quella dei pensionati (anch'essi a 8.500 euro), eliminando la disparita che esisteva fino al 2023 quando il limite per i dipendenti era di 8.174 euro.
+    In pratica, se il tuo reddito complessivo annuo non supera gli 8.500 euro, non paghi alcuna IRPEF. La no tax area del 2026 è stata equiparata a quella dei pensionati (anch'essi a 8.500 euro), eliminando la disparità che esisteva fino al 2023 quando il limite per i dipendenti era di 8.174 euro.
   </p>
   <p>
     Attenzione: la no tax area riguarda soltanto l'IRPEF nazionale. Le addizionali regionali e comunali possono comunque essere dovute anche sotto questa soglia, a seconda delle regole previste da ciascun ente locale. Alcune regioni prevedono esenzioni per redditi fino a una certa soglia, altre no.
@@ -298,7 +298,7 @@ const faqs = [
   </div>
 
   <p>
-    Come si vede dalla tabella, il percorso di semplificazione e alleggerimento fiscale e stato graduale. Nel 2024 si e passati da quattro a tre scaglioni accorpando le prime due fasce al 23%. Nel 2026 si e intervenuti sul secondo scaglione, riducendo l'aliquota di 2 punti percentuali. La fascia piu alta (43% oltre 50.000 euro) e rimasta invariata dal 2007.
+    Come si vede dalla tabella, il percorso di semplificazione e alleggerimento fiscale è stato graduale. Nel 2024 si è passati da quattro a tre scaglioni accorpando le prime due fasce al 23%. Nel 2026 si è intervenuti sul secondo scaglione, riducendo l'aliquota di 2 punti percentuali. La fascia più alta (43% oltre 50.000 euro) è rimasta invariata dal 2007.
   </p>
 
   <h2 id="quanto-risparmio-con-i-nuovi-scaglioni">Quanto Risparmio con i Nuovi Scaglioni?</h2>
@@ -371,10 +371,10 @@ const faqs = [
   </div>
 
   <p>
-    Come puoi notare, il risparmio e nullo per redditi fino a 28.000 euro (che rientrano interamente nel primo scaglione) e cresce linearmente fino a raggiungere il massimo di <strong>440 euro annui</strong> a partire da 50.000 euro di imponibile. Oltre questa soglia, il risparmio resta fisso a 440 euro perche il terzo scaglione (43%) non e stato modificato.
+    Come puoi notare, il risparmio è nullo per redditi fino a 28.000 euro (che rientrano interamente nel primo scaglione) e cresce linearmente fino a raggiungere il massimo di <strong>440 euro annui</strong> a partire da 50.000 euro di imponibile. Oltre questa soglia, il risparmio resta fisso a 440 euro perché il terzo scaglione (43%) non è stato modificato.
   </p>
   <p>
-    In termini mensili, per chi percepisce 13 mensilita, il risparmio massimo corrisponde a circa <strong>34 euro al mese</strong>. Non si tratta di una cifra rivoluzionaria, ma contribuisce ad alleggerire il carico fiscale sulla classe media.
+    In termini mensili, per chi percepisce 13 mensilità, il risparmio massimo corrisponde a circa <strong>34 euro al mese</strong>. Non si tratta di una cifra rivoluzionaria, ma contribuisce ad alleggerire il carico fiscale sulla classe media.
   </p>
   <p>
     Vuoi verificare l'impatto sulla tua situazione specifica? Usa il nostro <a href="/">calcolatore stipendio netto</a> per ottenere un risultato preciso con tutte le variabili (regione, comune, situazione familiare). Puoi anche esplorare le differenze tra regioni con il <a href="/comparatore-regioni/">comparatore regionale</a>.

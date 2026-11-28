@@ -15,14 +15,14 @@ const breadcrumbs = [
 ];
 
 const faqs = [
-  { question: 'Per avere 2.000 euro netti al mese, quale RAL devo chiedere?', answer: 'Dipende dalla regione di residenza e dal numero di mensilita. Indicativamente, per ottenere circa 2.000 euro netti al mese su 13 mensilita serve una RAL intorno ai 35.000-37.000 euro. Usa il calcolatore qui sopra con la tua regione per ottenere il valore preciso.' },
-  { question: 'Cosa cambia tra 12, 13 e 14 mensilita?', answer: 'Il numero di mensilita determina come viene suddiviso il netto annuo. Con 13 mensilita (il caso più comune in Italia), ricevi 12 stipendi ordinari più la tredicesima a dicembre. Con 14 mensilita ricevi anche la quattordicesima, tipica di alcuni CCNL come il commercio e il turismo. Il netto annuo resta lo stesso, ma il netto mensile è più basso perché diviso per un numero maggiore di pagamenti.' },
+  { question: 'Per avere 2.000 euro netti al mese, quale RAL devo chiedere?', answer: 'Dipende dalla regione di residenza e dal numero di mensilità. Indicativamente, per ottenere circa 2.000 euro netti al mese su 13 mensilità serve una RAL intorno ai 35.000-37.000 euro. Usa il calcolatore qui sopra con la tua regione per ottenere il valore preciso.' },
+  { question: 'Cosa cambia tra 12, 13 e 14 mensilità?', answer: 'Il numero di mensilità determina come viene suddiviso il netto annuo. Con 13 mensilità (il caso più comune in Italia), ricevi 12 stipendi ordinari più la tredicesima a dicembre. Con 14 mensilità ricevi anche la quattordicesima, tipica di alcuni CCNL come il commercio e il turismo. Il netto annuo resta lo stesso, ma il netto mensile è più basso perché diviso per un numero maggiore di pagamenti.' },
   { question: 'La RAL include i contributi a carico del datore di lavoro?', answer: 'No. La RAL (Retribuzione Annua Lorda) è il tuo stipendio lordo prima delle trattenute a tuo carico (INPS dipendente e IRPEF). Il costo azienda è più alto perché include anche i contributi INPS a carico del datore (circa 23,81%) e il TFR (circa 6,91%). Il calcolatore mostra anche il costo azienda nella sezione di dettaglio.' },
-  { question: 'perché il netto effettivo potrebbe differire dal target?', answer: 'Il calcolatore arrotonda la RAL ai 100 euro più vicini per proporre una cifra realistica e negoziabile. Questo arrotondamento può causare una differenza di pochi euro nel netto mensile risultante. In pratica, in sede di trattativa si ragiona sempre in termini di RAL arrotondata.' },
+  { question: 'Perché il netto effettivo potrebbe differire dal target?', answer: 'Il calcolatore arrotonda la RAL ai 100 euro più vicini per proporre una cifra realistica e negoziabile. Questo arrotondamento può causare una differenza di pochi euro nel netto mensile risultante. In pratica, in sede di trattativa si ragiona sempre in termini di RAL arrotondata.' },
   { question: 'Posso usare questo calcolo per valutare un\'offerta di lavoro?', answer: 'Assolutamente sì. Se sai quanto ti serve al mese per le tue spese, puoi calcolare la RAL minima da accettare. Tieni presente che nella valutazione complessiva dovresti considerare anche benefit aziendali (buoni pasto, auto aziendale, welfare), il TFR che maturi ogni anno, e le prospettive di crescita.' },
   { question: 'Come influisce il cuneo fiscale 2026 sul calcolo inverso?', answer: 'In fase di negoziazione salariale, il cuneo fiscale 2026 gioca a tuo favore se il netto desiderato corrisponde a una RAL sotto i 40.000 euro: la detrazione aggiuntiva e la somma esente riducono la RAL necessaria. Sopra i 40.000 euro il beneficio scompare e serve un lordo sensibilmente più alto. Il calcolatore ne tiene conto automaticamente. Approfondisci nella <a href="/guide/cuneo-fiscale-2026/">guida al cuneo fiscale 2026</a>.' },
   { question: 'Qual è la differenza tra costo azienda e RAL?', answer: 'La RAL (Retribuzione Annua Lorda) è lo stipendio lordo del dipendente, cioè l\'importo su cui vengono calcolate le trattenute a carico del lavoratore (contributi INPS dipendente, IRPEF, addizionali). Il costo azienda, invece, è la spesa complessiva che il datore di lavoro sostiene per quel dipendente: include la RAL, i contributi INPS a carico del datore (circa il 23,81% della RAL), il TFR maturato (circa il 6,91%), l\'INAIL e altri oneri accessori. In pratica, il costo azienda è mediamente superiore del 30-35% rispetto alla RAL. Ad esempio, una RAL di 30.000 euro corrisponde a un costo azienda di circa 39.000-40.000 euro. Questa distinzione è importante nella negoziazione: l\'azienda ragiona in termini di costo azienda, mentre il candidato ragiona in termini di RAL o di netto mensile.' },
-  { question: 'Come negoziare lo stipendio usando il calcolo inverso?', answer: 'Il calcolo inverso è uno strumento prezioso per prepararsi alla negoziazione salariale. Ecco come usarlo al meglio: innanzitutto, calcola le tue spese mensili fisse (affitto, bollette, alimentari, trasporti, risparmio) per determinare il netto minimo di cui hai bisogno. Poi, usa il calcolatore per tradurre quel netto nella RAL corrispondente, selezionando la tua regione di residenza e il numero di mensilita previsto dal CCNL dell\'azienda. Aggiungi un margine del 5-10% alla RAL risultante per avere spazio di trattativa. In sede di colloquio, presenta la tua richiesta in termini di RAL (non di netto), perché è il linguaggio che le aziende utilizzano. Infine, ricorda di valutare anche i benefit: se l\'azienda offre buoni pasto da 8 euro al giorno, questo equivale a circa 1.760 euro netti in più all\'anno, che potresti sottrarre dal tuo fabbisogno di netto mensile prima di calcolare la RAL necessaria.' },
+  { question: 'Come negoziare lo stipendio usando il calcolo inverso?', answer: 'Il calcolo inverso è uno strumento prezioso per prepararsi alla negoziazione salariale. Ecco come usarlo al meglio: innanzitutto, calcola le tue spese mensili fisse (affitto, bollette, alimentari, trasporti, risparmio) per determinare il netto minimo di cui hai bisogno. Poi, usa il calcolatore per tradurre quel netto nella RAL corrispondente, selezionando la tua regione di residenza e il numero di mensilità previsto dal CCNL dell\'azienda. Aggiungi un margine del 5-10% alla RAL risultante per avere spazio di trattativa. In sede di colloquio, presenta la tua richiesta in termini di RAL (non di netto), perché è il linguaggio che le aziende utilizzano. Infine, ricorda di valutare anche i benefit: se l\'azienda offre buoni pasto da 8 euro al giorno, questo equivale a circa 1.760 euro netti in più all\'anno, che potresti sottrarre dal tuo fabbisogno di netto mensile prima di calcolare la RAL necessaria.' },
 ];
 ---
 
@@ -70,7 +70,7 @@ const faqs = [
           variare di oltre 2 punti percentuali tra una regione e l'altra
         </li>
         <li>
-          <strong>Numero di mensilita:</strong> su 14 mensilita il netto mensile
+          <strong>Numero di mensilità:</strong> su 14 mensilità il netto mensile
           è più basso rispetto a 13, perché lo stesso netto annuo viene
           diviso per un numero maggiore
         </li>
@@ -137,13 +137,13 @@ const faqs = [
           tieni conto anche di questo fattore.
         </li>
         <li>
-          <strong>Non considerare il numero di mensilita:</strong> il CCNL
+          <strong>Non considerare il numero di mensilità:</strong> il CCNL
           (Contratto Collettivo Nazionale di Lavoro) applicato dall'azienda
-          determina se riceverai 13 o 14 mensilita. La RAL resta la stessa, ma
-          il netto mensile cambia sensibilmente: con 14 mensilita ogni singolo
+          determina se riceverai 13 o 14 mensilità. La RAL resta la stessa, ma
+          il netto mensile cambia sensibilmente: con 14 mensilità ogni singolo
           stipendio mensile sarà più basso, anche se il totale annuo rimane
           invariato. Nella negoziazione, assicurati di specificare sempre se il
-          netto che hai in mente è riferito a 13 o 14 mensilita.
+          netto che hai in mente è riferito a 13 o 14 mensilità.
         </li>
         <li>
           <strong>Trascurare i benefit non monetari:</strong> quando confronti
@@ -240,7 +240,7 @@ const faqs = [
         Lombardia con addizionale comunale media. Il netto effettivo può
         variare di 30-80 euro al mese a seconda della regione: ad esempio,
         risiedere nel Lazio anziché in Lombardia riduce il netto mensile di circa
-        7 euro fino a 30.000 euro di RAL e di circa 28-56 euro tra 35.000 e
+        7 euro fino a 30.000 euro di RAL è di circa 28-56 euro tra 35.000 e
         60.000 euro di RAL, a causa della maggiore addizionale regionale. Usa sempre il calcolatore qui sopra per ottenere un risultato
         personalizzato sulla base della tua regione e del tuo comune di
         residenza.
@@ -261,19 +261,19 @@ const faqs = [
           </svg>
         </summary>
         <div class="px-6 pb-4 text-sm text-gray-600 dark:text-gray-400">
-          Dipende dalla regione di residenza e dal numero di mensilita. Indicativamente, per ottenere circa 2.000 euro netti al mese su 13 mensilita serve una RAL intorno ai 35.000-37.000 euro. Usa il calcolatore qui sopra con la tua regione per ottenere il valore preciso.
+          Dipende dalla regione di residenza e dal numero di mensilità. Indicativamente, per ottenere circa 2.000 euro netti al mese su 13 mensilità serve una RAL intorno ai 35.000-37.000 euro. Usa il calcolatore qui sopra con la tua regione per ottenere il valore preciso.
         </div>
       </details>
 
       <details class="group rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
         <summary class="flex cursor-pointer items-center justify-between px-6 py-4 text-gray-900 dark:text-white font-medium">
-          Cosa cambia tra 12, 13 e 14 mensilita?
+          Cosa cambia tra 12, 13 e 14 mensilità?
           <svg class="h-5 w-5 shrink-0 text-gray-400 group-open:rotate-180 transition-transform" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0l-4.25-4.25a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
           </svg>
         </summary>
         <div class="px-6 pb-4 text-sm text-gray-600 dark:text-gray-400">
-          Il numero di mensilita determina come viene suddiviso il netto annuo. Con 13 mensilita (il caso più comune in Italia), ricevi 12 stipendi ordinari più la tredicesima a dicembre. Con 14 mensilita ricevi anche la quattordicesima, tipica di alcuni CCNL come il commercio e il turismo. Il netto annuo resta lo stesso, ma il netto mensile è più basso perché diviso per un numero maggiore di pagamenti.
+          Il numero di mensilità determina come viene suddiviso il netto annuo. Con 13 mensilità (il caso più comune in Italia), ricevi 12 stipendi ordinari più la tredicesima a dicembre. Con 14 mensilità ricevi anche la quattordicesima, tipica di alcuni CCNL come il commercio e il turismo. Il netto annuo resta lo stesso, ma il netto mensile è più basso perché diviso per un numero maggiore di pagamenti.
         </div>
       </details>
 
@@ -345,7 +345,7 @@ const faqs = [
           </svg>
         </summary>
         <div class="px-6 pb-4 text-sm text-gray-600 dark:text-gray-400">
-          Il calcolo inverso è uno strumento prezioso per prepararsi alla negoziazione salariale. Ecco come usarlo al meglio: innanzitutto, calcola le tue spese mensili fisse (affitto, bollette, alimentari, trasporti, risparmio) per determinare il netto minimo di cui hai bisogno. Poi, usa il calcolatore per tradurre quel netto nella RAL corrispondente, selezionando la tua regione di residenza e il numero di mensilita previsto dal CCNL dell'azienda. Aggiungi un margine del 5-10% alla RAL risultante per avere spazio di trattativa. In sede di colloquio, presenta la tua richiesta in termini di RAL (non di netto), perché è il linguaggio che le aziende utilizzano. Infine, ricorda di valutare anche i benefit: se l'azienda offre buoni pasto da 8 euro al giorno, questo equivale a circa 1.760 euro netti in più all'anno, che potresti sottrarre dal tuo fabbisogno di netto mensile prima di calcolare la RAL necessaria.
+          Il calcolo inverso è uno strumento prezioso per prepararsi alla negoziazione salariale. Ecco come usarlo al meglio: innanzitutto, calcola le tue spese mensili fisse (affitto, bollette, alimentari, trasporti, risparmio) per determinare il netto minimo di cui hai bisogno. Poi, usa il calcolatore per tradurre quel netto nella RAL corrispondente, selezionando la tua regione di residenza e il numero di mensilità previsto dal CCNL dell'azienda. Aggiungi un margine del 5-10% alla RAL risultante per avere spazio di trattativa. In sede di colloquio, presenta la tua richiesta in termini di RAL (non di netto), perché è il linguaggio che le aziende utilizzano. Infine, ricorda di valutare anche i benefit: se l'azienda offre buoni pasto da 8 euro al giorno, questo equivale a circa 1.760 euro netti in più all'anno, che potresti sottrarre dal tuo fabbisogno di netto mensile prima di calcolare la RAL necessaria.
         </div>
       </details>
     </div>

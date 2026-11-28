@@ -144,7 +144,7 @@ export default function StipendioLordo({ lang = 'it' }: { lang?: Lang }) {
               <span className="font-semibold text-gray-900 dark:text-white">
                 {formatCurrency(nettoTarget)}/mese
               </span>{' '}
-              netti su {mensilita} mensilita
+              netti su {mensilita} mensilità
             </p>
 
             {/* Accuracy note */}
@@ -220,7 +220,7 @@ export default function StipendioLordo({ lang = 'it' }: { lang?: Lang }) {
                 <BreakdownRow label="Netto annuo" value={r.nettoAnnuo} bold />
                 <div className="mt-2">
                   <BreakdownRow
-                    label={`Netto mensile (su ${mensilita} mensilita)`}
+                    label={`Netto mensile (su ${mensilita} mensilità)`}
                     value={r.nettoMensile}
                     bold
                   />

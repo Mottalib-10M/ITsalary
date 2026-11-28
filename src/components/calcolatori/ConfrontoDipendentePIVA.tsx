@@ -10,7 +10,7 @@ import type { Lang } from '../../i18n/types';
 const COEFFICIENTI_IT = [
   { label: 'IT, consulenza, ingegneria (86%)', value: 0.86 },
   { label: 'Professionisti (78%)', value: 0.78 },
-  { label: 'Attivita dei servizi (67%)', value: 0.67 },
+  { label: 'Attività dei servizi (67%)', value: 0.67 },
   { label: 'Intermediari del commercio (62%)', value: 0.62 },
   { label: 'Commercio ambulante non alimentari (54%)', value: 0.54 },
   { label: 'Commercio ingrosso e dettaglio (40%)', value: 0.40 },

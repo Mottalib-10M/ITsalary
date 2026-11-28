@@ -76,26 +76,26 @@ export function buildFaqs(ral: number, result: RisultatoStipendio, best: RegionR
   const faqs: FaqItem[] = [
     {
       question: `Quanto si guadagna netto al mese con una RAL di ${ralF} euro?`,
-      answer: `Con una RAL di ${ralF} euro e 13 mensilita, lo stipendio netto mensile e di circa ${nettoF} per un lavoratore single residente in Lombardia. L'importo varia in base alla regione di residenza, alla situazione familiare e all'aliquota comunale. Il netto dipende soprattutto da tre elementi: le addizionali regionale e comunale, che cambiano di centinaia di euro l'anno da un comune all'altro, il numero di mensilita previsto dal contratto e le eventuali detrazioni per familiari a carico.`,
+      answer: `Con una RAL di ${ralF} euro e 13 mensilità, lo stipendio netto mensile è di circa ${nettoF} per un lavoratore single residente in Lombardia. L'importo varia in base alla regione di residenza, alla situazione familiare e all'aliquota comunale. Il netto dipende soprattutto da tre elementi: le addizionali regionale e comunale, che cambiano di centinaia di euro l'anno da un comune all'altro, il numero di mensilità previsto dal contratto e le eventuali detrazioni per familiari a carico.`,
     },
     {
-      question: `Qual e la regione dove si guadagna di piu con RAL ${ralF} euro?`,
-      answer: `Con una RAL di ${ralF} euro, la regione dove il netto mensile e piu alto e ${best.nome} (${formatCurrency(best.nettoMensile)}), grazie ad addizionali regionali piu basse. La regione meno conveniente e ${worst.nome} (${formatCurrency(worst.nettoMensile)}), con una differenza di ${formatCurrency(best.nettoMensile - worst.nettoMensile)} al mese. La differenza nasce solo dalle addizionali locali, perche l'IRPEF nazionale e i contributi INPS sono identici in tutta Italia. Prima di trasferirsi conviene pero confrontare anche il costo della vita, che pesa molto piu dell'addizionale.`,
+      question: `Qual è la regione dove si guadagna di più con RAL ${ralF} euro?`,
+      answer: `Con una RAL di ${ralF} euro, la regione dove il netto mensile è più alto è ${best.nome} (${formatCurrency(best.nettoMensile)}), grazie ad addizionali regionali più basse. La regione meno conveniente è ${worst.nome} (${formatCurrency(worst.nettoMensile)}), con una differenza di ${formatCurrency(best.nettoMensile - worst.nettoMensile)} al mese. La differenza nasce solo dalle addizionali locali, perché l'IRPEF nazionale e i contributi INPS sono identici in tutta Italia. Prima di trasferirsi conviene però confrontare anche il costo della vita, che pesa molto più dell'addizionale.`,
     },
     {
       question: `Quante tasse si pagano su ${ralF} euro di RAL?`,
-      answer: `Su una RAL di ${ralF} euro si paga circa il ${formatRate(result.aliquotaMedia)} di tasse complessive (INPS + IRPEF + addizionali). L'aliquota marginale IRPEF e del ${formatRate(result.aliquotaMarginale)}. Il netto annuo e di circa ${formatCurrency(result.nettoAnnuo)}. Il carico si divide in tre voci distinte: i contributi INPS a carico del lavoratore, l'IRPEF nazionale a scaglioni e le addizionali regionale e comunale. A queste si sottraggono le detrazioni da lavoro dipendente e il trattamento integrativo, quando spettano.`,
+      answer: `Su una RAL di ${ralF} euro si paga circa il ${formatRate(result.aliquotaMedia)} di tasse complessive (INPS + IRPEF + addizionali). L'aliquota marginale IRPEF è del ${formatRate(result.aliquotaMarginale)}. Il netto annuo è di circa ${formatCurrency(result.nettoAnnuo)}. Il carico si divide in tre voci distinte: i contributi INPS a carico del lavoratore, l'IRPEF nazionale a scaglioni e le addizionali regionale e comunale. A queste si sottraggono le detrazioni da lavoro dipendente e il trattamento integrativo, quando spettano.`,
     },
   ];
 
   if (rangeKey === 'low') {
     faqs.push({
       question: `Con RAL ${ralF} euro si ha diritto al trattamento integrativo?`,
-      answer: `Si, con una RAL di ${ralF} euro il lavoratore ha generalmente diritto al trattamento integrativo (ex bonus Renzi) di 1.200 euro annui (100 euro al mese), che viene erogato direttamente in busta paga dal datore di lavoro. Questo bonus e previsto per redditi fino a 15.000 euro e, in forma ridotta, fino a 28.000 euro.`,
+      answer: `Si, con una RAL di ${ralF} euro il lavoratore ha generalmente diritto al trattamento integrativo (ex bonus Renzi) di 1.200 euro annui (100 euro al mese), che viene erogato direttamente in busta paga dal datore di lavoro. Questo bonus è previsto per redditi fino a 15.000 euro e, in forma ridotta, fino a 28.000 euro.`,
     });
     faqs.push({
       question: `Come verificare che la busta paga sia corretta con RAL ${ralF} euro?`,
-      answer: `Controlla che l'imponibile INPS corrisponda alla RAL, che i contributi siano calcolati al 9,19%, che il trattamento integrativo sia applicato, e che le detrazioni per lavoro dipendente siano presenti. Con stipendi bassi gli errori sono piu frequenti e l'impatto percentuale e maggiore.`,
+      answer: `Controlla che l'imponibile INPS corrisponda alla RAL, che i contributi siano calcolati al 9,19%, che il trattamento integrativo sia applicato, e che le detrazioni per lavoro dipendente siano presenti. Con stipendi bassi gli errori sono più frequenti e l'impatto percentuale è maggiore.`,
     });
   } else if (rangeKey === 'lower-middle') {
     faqs.push({
@@ -105,25 +105,25 @@ export function buildFaqs(ral: number, result: RisultatoStipendio, best: RegionR
   } else if (rangeKey === 'middle') {
     faqs.push({
       question: `Conviene un fondo pensione con RAL ${ralF} euro?`,
-      answer: `Si, con una RAL di ${ralF} euro i contributi al fondo pensione sono deducibili fino a 5.164,57 euro annui. Con un'aliquota marginale del ${formatRate(result.aliquotaMarginale)}, ogni 1.000 euro versati riducono le tasse di circa ${formatCurrency(1000 * result.aliquotaMarginale)}. E una delle strategie di ottimizzazione fiscale piu efficaci a questo livello di reddito.`,
+      answer: `Si, con una RAL di ${ralF} euro i contributi al fondo pensione sono deducibili fino a 5.164,57 euro annui. Con un'aliquota marginale del ${formatRate(result.aliquotaMarginale)}, ogni 1.000 euro versati riducono le tasse di circa ${formatCurrency(1000 * result.aliquotaMarginale)}. E una delle strategie di ottimizzazione fiscale più efficaci a questo livello di reddito.`,
     });
     faqs.push({
       question: `In quale scaglione IRPEF cade una RAL di ${ralF} euro?`,
-      answer: `Con una RAL di ${ralF} euro, al netto dei contributi INPS, l'imponibile fiscale ricade principalmente nel secondo scaglione IRPEF (23% fino a 28.000 euro e 33% da 28.001 a 50.000 euro). L'aliquota marginale effettiva e del ${formatRate(result.aliquotaMarginale)}. Lo scaglione si applica solo alla parte di reddito che vi rientra, non a tutto il reddito: e un errore comune pensare il contrario. Il reddito imponibile e inoltre inferiore alla RAL, perche i contributi previdenziali si deducono prima del calcolo dell'imposta.`,
+      answer: `Con una RAL di ${ralF} euro, al netto dei contributi INPS, l'imponibile fiscale ricade principalmente nel secondo scaglione IRPEF (23% fino a 28.000 euro e 33% da 28.001 a 50.000 euro). L'aliquota marginale effettiva è del ${formatRate(result.aliquotaMarginale)}. Lo scaglione si applica solo alla parte di reddito che vi rientra, non a tutto il reddito: è un errore comune pensare il contrario. Il reddito imponibile è inoltre inferiore alla RAL, perché i contributi previdenziali si deducono prima del calcolo dell'imposta.`,
     });
   } else if (rangeKey === 'upper-middle') {
     faqs.push({
       question: `A ${ralF} euro di RAL si paga il 43% di tasse?`,
-      answer: `Non su tutto lo stipendio. Con una RAL di ${ralF} euro, l'aliquota del 43% si applica solo alla parte di imponibile che supera i 50.000 euro. Le prime fasce sono tassate al 23% e al 33%. L'aliquota media effettiva e del ${formatRate(result.aliquotaMedia)}, sensibilmente inferiore al 43%.`,
+      answer: `Non su tutto lo stipendio. Con una RAL di ${ralF} euro, l'aliquota del 43% si applica solo alla parte di imponibile che supera i 50.000 euro. Le prime fasce sono tassate al 23% e al 33%. L'aliquota media effettiva è del ${formatRate(result.aliquotaMedia)}, sensibilmente inferiore al 43%.`,
     });
   } else {
     faqs.push({
       question: `Come funziona il regime impatriati con RAL ${ralF} euro?`,
-      answer: `Il regime impatriati prevede un'esenzione del 50% del reddito imponibile per lavoratori che trasferiscono la residenza fiscale in Italia. Con una RAL di ${ralF} euro, il risparmio fiscale annuo puo superare i ${formatCurrency(ral * 0.15)} grazie alla tassazione ridotta. Il regime e disponibile per 5 anni, estendibili in alcuni casi.`,
+      answer: `Il regime impatriati prevede un'esenzione del 50% del reddito imponibile per lavoratori che trasferiscono la residenza fiscale in Italia. Con una RAL di ${ralF} euro, il risparmio fiscale annuo può superare i ${formatCurrency(ral * 0.15)} grazie alla tassazione ridotta. Il regime è disponibile per 5 anni, estendibili in alcuni casi.`,
     });
     faqs.push({
       question: `Esiste un tetto contributivo INPS per RAL ${ralF} euro?`,
-      answer: `Si, per il 2026 il massimale contributivo INPS e di circa 122.295 euro. Oltre questa soglia non si versano ulteriori contributi previdenziali INPS. Con una RAL di ${ralF} euro, ${ral > 119_650 ? 'la parte eccedente non e soggetta a contributi INPS dipendente' : 'l\'intera RAL e soggetta a contributi INPS'}. Il massimale riguarda solo chi ha iniziato a versare dopo il 1996 ed e fissato ogni anno dall'INPS: oltre quella soglia i contributi pensionistici non si versano piu. Per le RAL sotto il massimale, l'aliquota si applica invece sull'intero imponibile.`,
+      answer: `Si, per il 2026 il massimale contributivo INPS è di circa 122.295 euro. Oltre questa soglia non si versano ulteriori contributi previdenziali INPS. Con una RAL di ${ralF} euro, ${ral > 119_650 ? 'la parte eccedente non è soggetta a contributi INPS dipendente' : 'l\'intera RAL è soggetta a contributi INPS'}. Il massimale riguarda solo chi ha iniziato a versare dopo il 1996 ed è fissato ogni anno dall'INPS: oltre quella soglia i contributi pensionistici non si versano più. Per le RAL sotto il massimale, l'aliquota si applica invece sull'intero imponibile.`,
     });
   }
 

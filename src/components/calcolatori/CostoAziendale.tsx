@@ -133,7 +133,7 @@ export default function CostoAziendale({ lang = 'it' }: { lang?: Lang }) {
               <span className="mx-2 text-gray-300 dark:text-gray-600">|</span>
               {formatCurrency(risultato.costoOrario)}/ora
               <span className="mx-2 text-gray-300 dark:text-gray-600">|</span>
-              {mensilita} mensilita
+              {mensilita} mensilità
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center rounded-full bg-brand/10 dark:bg-brand/20 px-3 py-1 text-sm font-semibold text-brand">

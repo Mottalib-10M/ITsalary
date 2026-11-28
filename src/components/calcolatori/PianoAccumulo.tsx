@@ -88,7 +88,7 @@ export default function PianoAccumulo({ lang = 'it' }: { lang?: Lang }) {
               max={5_000_000}
               step={1000}
               prefix="€"
-              helpText="Eventuale somma iniziale gia investita"
+              helpText="Eventuale somma iniziale già investita"
             />
 
             <CampoInput

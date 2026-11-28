@@ -227,7 +227,7 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 overflow-hidden">
             <div className="bg-amber-600 dark:bg-amber-700 px-6 py-4">
               <h2 className="text-white font-bold text-lg">
-                Tredicesima Mensilita
+                Tredicesima Mensilità
               </h2>
               <p className="text-amber-100 text-sm">
                 Erogata a dicembre, senza addizionali
@@ -283,7 +283,7 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
               <SummaryCard
                 label="Netto mensile medio"
                 value={formatCurrency(r.nettoMensile)}
-                sublabel="su 13 mensilita"
+                sublabel="su 13 mensilità"
               />
               <SummaryCard
                 label="TFR maturato"

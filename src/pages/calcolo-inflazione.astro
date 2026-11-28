@@ -19,7 +19,7 @@ const faqs = [
   { question: 'Cosa succede con la deflazione?', answer: 'La deflazione (inflazione negativa) è la diminuzione generalizzata dei prezzi. In teoria aumenta il potere d\'acquisto del denaro, ma in pratica è considerata pericolosa perché le persone tendono a rimandare gli acquisti aspettando prezzi ancora più bassi, rallentando l\'economia. In Italia si sono verificati brevi periodi di deflazione nel 2015-2016 e nel 2020.' },
   { question: 'Come interagiscono inflazione e stipendio?', answer: 'Se il tuo stipendio non aumenta almeno quanto l\'inflazione, il tuo potere d\'acquisto diminuisce. Con un\'inflazione del 2% annuo e uno stipendio fermo, dopo 10 anni perdi circa il 18% di potere d\'acquisto reale. È importante negoziare adeguamenti salariali che tengano almeno il passo con l\'inflazione. Usa il nostro calcolatore dello stipendio netto per capire il tuo reddito reale.' },
   { question: 'Qual è la differenza tra inflazione e aumento del costo della vita?', answer: 'Sebbene spesso usati come sinonimi, inflazione e aumento del costo della vita sono concetti distinti. L\'inflazione misura la variazione media dei prezzi di un paniere standardizzato di beni e servizi (calcolata dall\'ISTAT). L\'aumento del costo della vita, invece, è un concetto più ampio e soggettivo che tiene conto delle spese effettive sostenute da una persona o una famiglia specifica, incluse le variazioni nella qualità dei beni, nei modelli di consumo e nelle condizioni abitative. Ad esempio, l\'inflazione ufficiale potrebbe essere del 2%, ma il costo della vita di una famiglia con figli piccoli potrebbe crescere del 4-5% se le rette scolastiche e i prodotti per l\'infanzia aumentano più della media. Per questo motivo l\'inflazione percepita è spesso superiore a quella misurata dagli indici ufficiali.' },
-  { question: 'Come si rivalutano le pensioni in base all\'inflazione?', answer: 'Le pensioni in Italia sono soggette alla cosiddetta "perequazione automatica", un meccanismo che adegua gli importi all\'inflazione per proteggere il potere d\'acquisto dei pensionati. La rivalutazione si basa sull\'indice FOI (Famiglie di Operai e Impiegati) calcolato dall\'ISTAT e viene applicata ogni anno dal 1 gennaio. Tuttavia, la rivalutazione non e integrale per tutti: le pensioni fino a 4 volte il trattamento minimo INPS ricevono la rivalutazione al 100%, mentre per gli importi superiori la percentuale si riduce progressivamente (ad esempio, 90% per la fascia da 4 a 5 volte il minimo, 75% per la fascia successiva, e così via). Questo sistema a scaglioni significa che i pensionati con assegni più elevati subiscono una graduale erosione del potere d\'acquisto nel tempo, anche se nominalmente ricevono un adeguamento.' },
+  { question: 'Come si rivalutano le pensioni in base all\'inflazione?', answer: 'Le pensioni in Italia sono soggette alla cosiddetta "perequazione automatica", un meccanismo che adegua gli importi all\'inflazione per proteggere il potere d\'acquisto dei pensionati. La rivalutazione si basa sull\'indice FOI (Famiglie di Operai e Impiegati) calcolato dall\'ISTAT e viene applicata ogni anno dal 1 gennaio. Tuttavia, la rivalutazione non è integrale per tutti: le pensioni fino a 4 volte il trattamento minimo INPS ricevono la rivalutazione al 100%, mentre per gli importi superiori la percentuale si riduce progressivamente (ad esempio, 90% per la fascia da 4 a 5 volte il minimo, 75% per la fascia successiva, e così via). Questo sistema a scaglioni significa che i pensionati con assegni più elevati subiscono una graduale erosione del potere d\'acquisto nel tempo, anche se nominalmente ricevono un adeguamento.' },
   { question: 'L\'inflazione influisce sul TFR e sulle liquidazioni?', answer: 'Sì, il TFR (Trattamento di Fine Rapporto) è direttamente legato all\'inflazione. Il TFR accantonato in azienda viene rivalutato ogni anno con un tasso composto da una quota fissa dell\'1,5% più il 75% dell\'indice di inflazione FOI dell\'ISTAT. Ad esempio, con un\'inflazione del 2%, la rivalutazione del TFR sarebbe pari a 1,5% + (75% x 2%) = 3%. Questo meccanismo offre una protezione parziale contro l\'inflazione, ma non totale: in anni di inflazione elevata (come il 2022, con inflazione oltre l\'8%), il rendimento del TFR risulta inferiore all\'aumento dei prezzi, causando una perdita reale di valore. Chi ha destinato il TFR a un fondo pensione potrebbe ottenere rendimenti diversi, potenzialmente superiori nel lungo periodo, a seconda del comparto scelto (garantito, obbligazionario, bilanciato o azionario).' },
 ];
 ---
@@ -127,14 +127,14 @@ const faqs = [
         Italia. Il processo è complesso e si basa sul monitoraggio di un <strong>paniere di beni e servizi</strong>
         rappresentativo dei consumi medi delle famiglie italiane. Questo paniere comprende centinaia di prodotti
         e servizi, suddivisi in 12 categorie principali: alimentari e bevande, abbigliamento, abitazione e utenze,
-        trasporti, comunicazioni, istruzione, sanita, tempo libero, ristorazione e alloggio, e altri beni e servizi.
+        trasporti, comunicazioni, istruzione, sanità, tempo libero, ristorazione e alloggio, e altri beni e servizi.
       </p>
       <p>
-        L'ISTAT calcola tre diversi <strong>indici dei prezzi al consumo</strong>, ciascuno con una finalita specifica:
+        L'ISTAT calcola tre diversi <strong>indici dei prezzi al consumo</strong>, ciascuno con una finalità specifica:
       </p>
       <ul>
         <li>
-          <strong>NIC (Nazionale per l'Intera Collettivita)</strong>: misura l'inflazione per l'insieme dei
+          <strong>NIC (Nazionale per l'Intera Collettività)</strong>: misura l'inflazione per l'insieme dei
           consumatori presenti sul territorio italiano, inclusi gli stranieri. È l'indice più utilizzato per
           le analisi economiche generali e per la comunicazione mediatica sull'andamento dei prezzi.
         </li>
@@ -184,8 +184,8 @@ const faqs = [
         dei prezzi, offrendo una protezione diretta e trasparente.
       </p>
       <p>
-        L'<strong>investimento immobiliare</strong> e storicamente considerato una buona copertura contro
-        l'inflazione, poiche il valore degli immobili e gli affitti tendono a crescere con i prezzi generali
+        L'<strong>investimento immobiliare</strong> è storicamente considerato una buona copertura contro
+        l'inflazione, poiché il valore degli immobili e gli affitti tendono a crescere con i prezzi generali
         nel lungo periodo. Tuttavia, l'immobiliare comporta costi di gestione, tasse elevate (IMU, cedolare secca),
         scarsa liquidità e rischi di concentrazione geografica. È una strategia valida se integrata in un
         portafoglio più ampio, ma non deve rappresentare l'unica forma di investimento.
@@ -199,7 +199,7 @@ const faqs = [
         degli strumenti più efficaci per i risparmiatori a lungo termine.
       </p>
       <p>
-        Infine, l'<strong>adeguamento salariale</strong> e una componente cruciale ma spesso trascurata. Negoziare
+        Infine, l'<strong>adeguamento salariale</strong> è una componente cruciale ma spesso trascurata. Negoziare
         aumenti di stipendio almeno in linea con l'inflazione è fondamentale per mantenere il proprio tenore di
         vita. In Italia, i contratti collettivi nazionali di lavoro (CCNL) prevedono rinnovi periodici che
         tengono conto dell'inflazione programmata (indice IPCA), ma spesso questi adeguamenti arrivano in ritardo
@@ -288,7 +288,7 @@ const faqs = [
           </svg>
         </summary>
         <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">
-          L'obiettivo della BCE e mantenere l'inflazione intorno al 2% annuo nel medio
+          L'obiettivo della BCE è mantenere l'inflazione intorno al 2% annuo nel medio
           termine. In Italia, l'inflazione media degli ultimi 20 anni è stata di circa
           l'1,8% annuo, anche se negli anni 2022-2023 ha raggiunto picchi dell'8-12% a
           causa della crisi energetica. Per proiezioni a lungo termine, un tasso del 2%
@@ -391,7 +391,7 @@ const faqs = [
           Le pensioni in Italia sono soggette alla cosiddetta "perequazione automatica", un meccanismo
           che adegua gli importi all'inflazione per proteggere il potere d'acquisto dei pensionati.
           La rivalutazione si basa sull'indice FOI (Famiglie di Operai e Impiegati) calcolato dall'ISTAT
-          e viene applicata ogni anno dal 1 gennaio. Tuttavia, la rivalutazione non e integrale per
+          e viene applicata ogni anno dal 1 gennaio. Tuttavia, la rivalutazione non è integrale per
           tutti: le pensioni fino a 4 volte il trattamento minimo INPS ricevono la rivalutazione al 100%,
           mentre per gli importi superiori la percentuale si riduce progressivamente (ad esempio, 90% per
           la fascia da 4 a 5 volte il minimo, 75% per la fascia successiva, e così via). Questo sistema

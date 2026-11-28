@@ -133,7 +133,7 @@ const it = {
     municipalSurchargeAverage: 'Addizionale comunale (media {p}%, nessun comune scelto)',
     supplementaryBenefit: 'Trattamento integrativo',
     annualNet: 'NETTO ANNUO',
-    monthlyNet: 'Netto mensile (su {n} mensilita)',
+    monthlyNet: 'Netto mensile (su {n} mensilità)',
     employerCost: 'Costo azienda',
     employerCostDesc: 'Costo totale per il datore di lavoro',
     annualTfr: 'TFR annuo',
@@ -425,7 +425,7 @@ const it = {
   // ── Budget calculator ─────────────────────────────────────────────────────
   budget: {
     monthlyIncome: 'Reddito mensile netto',
-    needs: 'Necessita (50%)',
+    needs: 'Necessità (50%)',
     wants: 'Desideri (30%)',
     savings: 'Risparmio (20%)',
     detail: 'Piano budget 50/30/20',
