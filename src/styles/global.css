@@ -39,3 +39,8 @@ body {
 [data-indice-defilement] :is(th, td):not(:first-child) { white-space: nowrap; }
 /* Date de mise à jour (trust-kit) lisible quand le titre est sur un bandeau sombre */
 .from-gray-900 .trust-top { color: #d1d5db; }
+/* Colonne des paramètres collante seulement si l'écran est assez haut pour la montrer entière
+   (sinon ses derniers champs resteraient cachés sur un portable 1280×720) */
+@media (min-width: 1024px) and (min-height: 860px) {
+  .colonna-parametri { position: sticky; top: 6rem; align-self: start; }
+}

@@ -60,8 +60,8 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
     // contenu sans min-w-0 : a 390 px la colonne debordait de 22 px.
     <div className="grid gap-8 lg:grid-cols-2 [&>*]:min-w-0">
       {/* ── Left column: Inputs ── */}
-      {/* Colonna dei parametri fissa durante lo scorrimento dei risultati, più lunghi : niente vuoto accanto (§10) */}
-      <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+      {/* Colonna dei parametri fissa (se lo schermo è abbastanza alto, vedi global.css) : niente vuoto accanto ai risultati (§10) */}
+      <div className="space-y-6 colonna-parametri">
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
             Parametri del bonus
