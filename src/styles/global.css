@@ -21,3 +21,21 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Tableau plus large que l'écran : indice visible, collé à gauche pendant le défilement (MASTERFACTORY, 2026-11-28).
+   L'attribut est posé par le script de fin de Layout, seulement si le tableau déborde. */
+[data-indice-defilement]::before {
+  content: attr(data-indice-defilement);
+  display: block;
+  position: sticky;
+  left: 0;
+  width: max-content;
+  padding-bottom: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #6b7280;
+}
+/* Montants jamais coupés en deux lignes dans un tableau qui défile déjà */
+[data-indice-defilement] :is(th, td):not(:first-child) { white-space: nowrap; }
+/* Date de mise à jour (trust-kit) lisible quand le titre est sur un bandeau sombre */
+.from-gray-900 .trust-top { color: #d1d5db; }

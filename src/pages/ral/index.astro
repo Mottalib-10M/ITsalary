@@ -103,20 +103,16 @@ const schemaString = JSON.stringify(schemas);
       </ol>
     </nav>
 
-    <!-- Anno fiscale stamp -->
-    <div class="mb-6">
+    <!-- Anno fiscale e autore su una riga : l'anno una sola volta (la data di aggiornamento la pone trust-kit sopra il titolo) -->
+    <div class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2">
       <span class="inline-flex items-center gap-1.5 rounded-full bg-green-50 dark:bg-green-900/30 px-3 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-green-200 dark:ring-green-800">
         <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
         </svg>
         {t('calc.updatedFor', 'it')} {SITE.annoFiscale}
       </span>
-    </div>
-
-    <!-- Author byline -->
-    <div class="mb-6 flex items-center gap-3">
       <p class="text-xs text-gray-500 dark:text-gray-400">
-        {t('calc.by', 'it')} <a href={SITE.author.url} class="font-medium text-gray-700 dark:text-gray-300 hover:text-brand transition-colors">{SITE.author.name}</a> &middot; {SITE.author.titleIt} &middot; {t('calc.verifiedFor', 'it')} {SITE.annoFiscale}
+        {t('calc.by', 'it')} <a href={SITE.author.url} class="font-medium text-gray-700 dark:text-gray-300 hover:text-brand transition-colors">{SITE.author.name}</a> &middot; {SITE.author.titleIt}
       </p>
     </div>
 

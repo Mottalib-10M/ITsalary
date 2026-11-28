@@ -59,7 +59,7 @@ const en: Dictionary = {
 
   // ── Layout: CalcolatoreLayout ──────────────────────────────────────────────
   calc: {
-    updatedFor: 'Updated for fiscal year',
+    updatedFor: 'Tax rules',
     by: 'By',
     verifiedFor: 'Verified for',
     sources: 'Sources',

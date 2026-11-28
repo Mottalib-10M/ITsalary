@@ -60,7 +60,8 @@ export default function AffittoVsAcquisto({ lang = 'it' }: { lang?: Lang }) {
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       {/* ── Left column: Inputs ── */}
-      <div className="space-y-6">
+      {/* Colonna dei parametri fissa durante lo scorrimento dei risultati, più lunghi : niente vuoto accanto (§10) */}
+      <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
             Parametri dell'immobile

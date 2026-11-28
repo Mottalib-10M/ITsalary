@@ -6,15 +6,15 @@ import type { Lang } from '../../i18n/types';
 
 /** Bonus types with their deduction %, ceiling, and duration */
 const TIPI_BONUS = [
-  { id: '50_rist', label: 'Ristrutturazione edilizia 50% (prima casa)', aliquota: '50' as const, tetto: 96_000, anni: 10 },
-  { id: '36_rist', label: 'Ristrutturazione edilizia 36% (altri immobili)', aliquota: '36' as const, tetto: 96_000, anni: 10 },
-  { id: '50_eco', label: 'Ecobonus 50% (infissi, caldaie, schermature)', aliquota: '50' as const, tetto: 60_000, anni: 10 },
-  { id: '65_eco', label: 'Ecobonus 65% (cappotto, pompa di calore)', aliquota: '65' as const, tetto: 100_000, anni: 10 },
-  { id: '70_sisma', label: 'Sismabonus 70% (riduzione 1 classe rischio)', aliquota: '70' as const, tetto: 96_000, anni: 5 },
-  { id: '80_sisma', label: 'Sismabonus 80% (riduzione 2 classi rischio)', aliquota: '80' as const, tetto: 96_000, anni: 5 },
-  { id: '85_sisma', label: 'Sismabonus 85% (parti comuni, 2 classi)', aliquota: '85' as const, tetto: 96_000, anni: 5 },
-  { id: '50_mobili', label: 'Bonus mobili 50% (con ristrutturazione)', aliquota: '50' as const, tetto: 5_000, anni: 10 },
-  { id: '36_verde', label: 'Bonus verde 36% (giardini, terrazze)', aliquota: '36' as const, tetto: 5_000, anni: 10 },
+  { id: '50_rist', label: 'Ristrutturazione 50%', dettaglio: 'prima casa', aliquota: '50' as const, tetto: 96_000, anni: 10 },
+  { id: '36_rist', label: 'Ristrutturazione 36%', dettaglio: 'altri immobili', aliquota: '36' as const, tetto: 96_000, anni: 10 },
+  { id: '50_eco', label: 'Ecobonus 50%', dettaglio: 'infissi, caldaie, schermature', aliquota: '50' as const, tetto: 60_000, anni: 10 },
+  { id: '65_eco', label: 'Ecobonus 65%', dettaglio: 'cappotto, pompa di calore', aliquota: '65' as const, tetto: 100_000, anni: 10 },
+  { id: '70_sisma', label: 'Sismabonus 70%', dettaglio: 'riduzione di 1 classe di rischio', aliquota: '70' as const, tetto: 96_000, anni: 5 },
+  { id: '80_sisma', label: 'Sismabonus 80%', dettaglio: 'riduzione di 2 classi di rischio', aliquota: '80' as const, tetto: 96_000, anni: 5 },
+  { id: '85_sisma', label: 'Sismabonus 85%', dettaglio: 'parti comuni, 2 classi di rischio', aliquota: '85' as const, tetto: 96_000, anni: 5 },
+  { id: '50_mobili', label: 'Bonus mobili 50%', dettaglio: 'con ristrutturazione in corso', aliquota: '50' as const, tetto: 5_000, anni: 10 },
+  { id: '36_verde', label: 'Bonus verde 36%', dettaglio: 'giardini, terrazze', aliquota: '36' as const, tetto: 5_000, anni: 10 },
 ];
 
 /** Estimate gross IRPEF from RAL using 2026 brackets */
@@ -60,7 +60,8 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
     // contenu sans min-w-0 : a 390 px la colonne debordait de 22 px.
     <div className="grid gap-8 lg:grid-cols-2 [&>*]:min-w-0">
       {/* ── Left column: Inputs ── */}
-      <div className="space-y-6">
+      {/* Colonna dei parametri fissa durante lo scorrimento dei risultati, più lunghi : niente vuoto accanto (§10) */}
+      <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
             Parametri del bonus
@@ -79,7 +80,7 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
                 id="tipo-bonus"
                 value={tipoBonusIdx}
                 onChange={(e) => setTipoBonusIdx(Number(e.target.value))}
-                className="rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 py-2.5 px-3 text-sm font-medium text-gray-900 dark:text-gray-100 outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20"
+                className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 py-2.5 px-3 text-sm font-medium text-gray-900 dark:text-gray-100 outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20"
               >
                 {TIPI_BONUS.map((b, i) => (
                   <option key={b.id} value={i}>
@@ -87,6 +88,10 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
                   </option>
                 ))}
               </select>
+              {/* Libellé court dans la liste (entier même à 320 px), détail sous la liste */}
+              <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                {tipoSelezionato.dettaglio}
+              </p>
             </div>
 
             <CampoInput

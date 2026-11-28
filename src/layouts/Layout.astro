@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { RESUMES } from '../data/resumes';
+import { inserisciDopoTitolo } from '../lib/inserisci-dopo-titolo';
 import { SITE } from '../config';
 import type { Lang } from '../i18n/types';
 import { getAlternatePath } from '../i18n/routes';
@@ -36,6 +37,15 @@ const {
 // I gabarit interni (Calcolatore, Guida, RalImporto) lo mostrano loro e passano resume="" : mai due volte.
 const resumeAffiche = resume ?? RESUMES[Astro.url.pathname]
   ?? RESUMES[Astro.url.pathname.replace(/\/$/, '') + '/'];
+
+// §5 e §21 : titolo prima, paragrafo subito dopo l'intestazione della pagina (non sopra il titolo).
+const escHtml = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+let corpo: string | null = null;
+if (resumeAffiche) {
+  const html = await Astro.slots.render('default');
+  corpo = inserisciDopoTitolo(html, `<p class="mb-8 leading-relaxed text-gray-700 dark:text-gray-300">${escHtml(resumeAffiche)}</p>`);
+  if (corpo === null) corpo = `<p class="mx-auto mb-8 max-w-7xl px-4 sm:px-6 lg:px-8 leading-relaxed text-gray-700">${escHtml(resumeAffiche)}</p>` + html;
+}
 
 const canonicalHref = canonical || Astro.url.href;
 const locale = lang === 'en' ? SITE.localeEn : SITE.locale;
@@ -120,10 +130,7 @@ const enPath = lang === 'en' ? currentPath : alternatePath;
     </a>
     <Header lang={lang} />
     <main id="main-content" class="flex-1">
-      {resumeAffiche && (
-        <p class="mx-auto mb-8 max-w-7xl px-4 sm:px-6 lg:px-8 leading-relaxed text-gray-700">{resumeAffiche}</p>
-      )}
-      <slot />
+      {corpo !== null ? <Fragment set:html={corpo} /> : <slot />}
     </main>
     <Footer lang={lang} />
 
@@ -142,6 +149,24 @@ const enPath = lang === 'en' ? currentPath : alternatePath;
             document.documentElement.classList.toggle('dark', e.matches);
           }
         });
+      })();
+    </script>
+    <script is:inline>
+      // Indice « Scorri la tabella → » sur les tableaux qui débordent (y compris dans les simulateurs, après hydratation)
+      (function () {
+        var testo = document.documentElement.lang.indexOf('en') === 0 ? 'Scroll the table →' : 'Scorri la tabella →';
+        var attesa;
+        function marca() {
+          document.querySelectorAll('table').forEach(function (t) {
+            var c = t.parentElement;
+            if (!c || !/auto|scroll/.test(getComputedStyle(c).overflowX)) return;
+            if (t.scrollWidth > c.clientWidth + 8) { if (c.getAttribute('data-indice-defilement') !== testo) c.setAttribute('data-indice-defilement', testo); }
+            else if (c.hasAttribute('data-indice-defilement')) c.removeAttribute('data-indice-defilement');
+          });
+        }
+        function presto() { clearTimeout(attesa); attesa = setTimeout(marca, 150); }
+        addEventListener('load', function () { marca(); new MutationObserver(presto).observe(document.body, { childList: true, subtree: true }); });
+        addEventListener('resize', presto);
       })();
     </script>
   </body>

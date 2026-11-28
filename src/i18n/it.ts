@@ -57,7 +57,7 @@ const it = {
 
   // ── Layout: CalcolatoreLayout ──────────────────────────────────────────────
   calc: {
-    updatedFor: "Aggiornato per l'anno fiscale",
+    updatedFor: 'Regole fiscali',
     by: 'Di',
     verifiedFor: 'Verificato per il',
     sources: 'Fonti',
