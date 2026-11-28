@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import CampoInput from '../ui/CampoInput';
 import { calcolaPlusvalenzaImmobiliare } from '../../lib/finanz-engine';
 import { formatCurrency, formatPercent } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import type { Lang } from '../../i18n/types';
 
 /** IRPEF 2026 marginal rates for the dropdown */
@@ -12,6 +13,8 @@ const ALIQUOTE_IRPEF = [
 ];
 
 export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatPercent } = formatters(lang);
   const [prezzoVendita, setPrezzoVendita] = useState(280_000);
   const [prezzoAcquisto, setPrezzoAcquisto] = useState(200_000);
   const [costiAcquisto, setCostiAcquisto] = useState(15_000);
@@ -43,13 +46,13 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
       <div className="space-y-6">
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
-            Dati della compravendita
+            {tr("Dati della compravendita", "The sale")}
           </h2>
 
           <div className="space-y-4">
             <CampoInput
               lang={lang}
-              label="Prezzo di vendita"
+              label={tr("Prezzo di vendita", "Sale price")}
               value={prezzoVendita}
               onChange={setPrezzoVendita}
               min={0}
@@ -60,7 +63,7 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
 
             <CampoInput
               lang={lang}
-              label="Prezzo di acquisto originale"
+              label={tr("Prezzo di acquisto originale", "Original purchase price")}
               value={prezzoAcquisto}
               onChange={setPrezzoAcquisto}
               min={0}
@@ -71,37 +74,37 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
 
             <CampoInput
               lang={lang}
-              label="Costi di acquisto documentati"
+              label={tr("Costi di acquisto documentati", "Documented buying costs")}
               value={costiAcquisto}
               onChange={setCostiAcquisto}
               min={0}
               max={500_000}
               step={500}
               prefix="€"
-              helpText="Notaio, agenzia, imposte di registro, IVA"
+              helpText={tr("Notaio, agenzia, imposte di registro, IVA", "Notary, agent, registration tax, VAT")}
             />
 
             <CampoInput
               lang={lang}
-              label="Costi di ristrutturazione documentati"
+              label={tr("Costi di ristrutturazione documentati", "Documented renovation costs")}
               value={costiRistrutturazione}
               onChange={setCostiRistrutturazione}
               min={0}
               max={1_000_000}
               step={500}
               prefix="€"
-              helpText="Solo interventi con fattura e pagamento tracciabile"
+              helpText={tr("Solo interventi con fattura e pagamento tracciabile", "Only work with an invoice and a traceable payment")}
             />
 
             <CampoInput
               lang={lang}
-              label="Anni di possesso"
+              label={tr("Anni di possesso", "Years owned")}
               value={anniPossesso}
               onChange={(v) => setAnniPossesso(Math.round(v))}
               min={0}
               max={50}
               step={1}
-              suffix="anni"
+              suffix={tr("anni", "years")}
             />
 
             {/* Aliquota IRPEF marginale dropdown */}
@@ -110,7 +113,7 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
                 htmlFor="aliquota-irpef"
                 className="text-sm font-medium text-gray-700 dark:text-gray-300"
               >
-                Aliquota IRPEF marginale
+                {tr("Aliquota IRPEF marginale", "Marginal IRPEF rate")}
               </label>
               <select
                 id="aliquota-irpef"
@@ -120,12 +123,12 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
               >
                 {ALIQUOTE_IRPEF.map((a, i) => (
                   <option key={a.value} value={i}>
-                    {a.label}
+                    {tr(a.label, a.label.replace('reddito fino a 28.000 €', 'income up to €28,000').replace('reddito 28.001 - 50.000 €', 'income €28,001-€50,000').replace('reddito oltre 50.000 €', 'income over €50,000'))}
                   </option>
                 ))}
               </select>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                Per confrontare la tassazione ordinaria con l'imposta sostitutiva
+                {tr("Per confrontare la tassazione ordinaria con l'imposta sostitutiva", "Used to compare ordinary taxation with the flat substitute tax")}
               </p>
             </div>
           </div>
@@ -143,12 +146,16 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
               </svg>
               <div>
                 <p className="font-semibold text-green-800 dark:text-green-300 text-sm">
-                  Plusvalenza ESENTE da imposte
+                  {tr("Plusvalenza ESENTE da imposte", "Capital gain is TAX-FREE")}
                 </p>
                 <p className="mt-1 text-sm text-green-700 dark:text-green-400">
-                  Hai posseduto l'immobile per più di 5 anni ({anniPossesso} anni).
+                  {lang === 'en' ? (
+                    <>You have owned the property for more than 5 years ({anniPossesso} years). Under art. 67(1)(b) of the TUIR the gain is fully tax-free, so there is no tax to pay on the sale.</>
+                  ) : (
+                    <>Hai posseduto l'immobile per più di 5 anni ({anniPossesso} anni).
                   La plusvalenza è completamente esente da imposte ai sensi dell'art. 67,
-                  comma 1, lett. b) del TUIR. Non devi pagare nessuna imposta sulla vendita.
+                  comma 1, lett. b) del TUIR. Non devi pagare nessuna imposta sulla vendita.</>
+                  )}
                 </p>
               </div>
             </div>
@@ -158,7 +165,7 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
         {/* Plusvalenza prominente */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
           <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-            Plusvalenza imponibile
+            {tr("Plusvalenza imponibile", "Taxable capital gain")}
           </p>
           <p className="text-4xl sm:text-5xl font-bold text-brand tracking-tight leading-tight">
             {formatCurrency(risultato.plusvalenza)}
@@ -166,14 +173,14 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
 
           {risultato.plusvalenza === 0 && !risultato.esentePer5Anni && (
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-              Nessuna plusvalenza: il prezzo di vendita non supera il costo complessivo di acquisto.
+              {tr("Nessuna plusvalenza: il prezzo di vendita non supera il costo complessivo di acquisto.", "No capital gain: the sale price doesn't exceed what the property cost you in total.")}
             </p>
           )}
 
           {!risultato.esentePer5Anni && risultato.plusvalenza > 0 && (
             <div className="mt-6 grid grid-cols-2 gap-4 border-t border-gray-200 dark:border-gray-700 pt-5">
               <div>
-                <p className="text-xs text-gray-500 dark:text-gray-400">Imposta sostitutiva (26%)</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">{tr("Imposta sostitutiva (26%)", "Substitute tax (26%)")}</p>
                 <p className="text-lg font-semibold text-gray-900 dark:text-white">
                   {formatCurrency(risultato.impostaSostitutiva)}
                 </p>
@@ -192,7 +199,7 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
         {!risultato.esentePer5Anni && risultato.plusvalenza > 0 && (
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
             <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-              Confronto opzioni di tassazione
+              {tr("Confronto opzioni di tassazione", "Your tax options side by side")}
             </h3>
             <div className="space-y-3">
               {/* Opzione sostitutiva */}
@@ -204,20 +211,20 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
               ].join(' ')}>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-semibold text-gray-900 dark:text-white">
-                    Imposta sostitutiva 26%
+                    {tr("Imposta sostitutiva 26%", "26% substitute tax")}
                   </span>
                   {convieneSostitutiva && (
                     <span className="text-xs font-medium text-green-700 dark:text-green-400 bg-green-100 dark:bg-green-900/40 px-2 py-0.5 rounded-full">
-                      più conveniente
+                      {tr("più conveniente", "better option")}
                     </span>
                   )}
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600 dark:text-gray-400">Imposta da pagare</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Imposta da pagare", "Tax to pay")}</span>
                   <span className="font-medium text-gray-900 dark:text-white">{formatCurrency(risultato.impostaSostitutiva)}</span>
                 </div>
                 <div className="flex justify-between text-sm mt-1">
-                  <span className="text-gray-600 dark:text-gray-400">Netto dopo imposte</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Netto dopo imposte", "Net after tax")}</span>
                   <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(risultato.nettoDopoImpostaSostitutiva)}</span>
                 </div>
               </div>
@@ -231,20 +238,20 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
               ].join(' ')}>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm font-semibold text-gray-900 dark:text-white">
-                    Tassazione ordinaria IRPEF ({formatPercent(aliquotaIRPEF)})
+                    {tr('Tassazione ordinaria IRPEF', 'Ordinary IRPEF taxation')} ({formatPercent(aliquotaIRPEF)})
                   </span>
                   {!convieneSostitutiva && (
                     <span className="text-xs font-medium text-green-700 dark:text-green-400 bg-green-100 dark:bg-green-900/40 px-2 py-0.5 rounded-full">
-                      più conveniente
+                      {tr("più conveniente", "better option")}
                     </span>
                   )}
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600 dark:text-gray-400">Imposta da pagare</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Imposta da pagare", "Tax to pay")}</span>
                   <span className="font-medium text-gray-900 dark:text-white">{formatCurrency(risultato.impostaOrdinaria)}</span>
                 </div>
                 <div className="flex justify-between text-sm mt-1">
-                  <span className="text-gray-600 dark:text-gray-400">Netto dopo imposte</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Netto dopo imposte", "Net after tax")}</span>
                   <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(risultato.nettoDopoImpostaOrdinaria)}</span>
                 </div>
               </div>
@@ -253,7 +260,7 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
               {risultato.risparmioSostitutiva !== 0 && (
                 <div className="text-center pt-2">
                   <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Scegliendo l'opzione {convieneSostitutiva ? 'sostitutiva' : 'ordinaria'} risparmi
+                    {lang === 'en' ? <>Choosing {convieneSostitutiva ? 'the substitute tax' : 'ordinary taxation'} saves you</> : <>Scegliendo l'opzione {convieneSostitutiva ? 'sostitutiva' : 'ordinaria'} risparmi</>}
                   </p>
                   <p className="text-lg font-bold text-green-600 dark:text-green-400">
                     {formatCurrency(Math.abs(risultato.risparmioSostitutiva))}
@@ -267,33 +274,33 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
         {/* Riepilogo dettagliato */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-            Dettaglio calcolo plusvalenza
+            {tr("Dettaglio calcolo plusvalenza", "How the gain is worked out")}
           </h3>
           <div className="space-y-3 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Prezzo di vendita</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("Prezzo di vendita", "Sale price")}</span>
               <span className="font-medium text-gray-900 dark:text-white">{formatCurrency(prezzoVendita)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Prezzo di acquisto</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("Prezzo di acquisto", "Purchase price")}</span>
               <span className="font-medium text-gray-900 dark:text-white">- {formatCurrency(prezzoAcquisto)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Costi di acquisto documentati</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("Costi di acquisto documentati", "Documented buying costs")}</span>
               <span className="font-medium text-gray-900 dark:text-white">- {formatCurrency(costiAcquisto)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Costi di ristrutturazione documentati</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("Costi di ristrutturazione documentati", "Documented renovation costs")}</span>
               <span className="font-medium text-gray-900 dark:text-white">- {formatCurrency(costiRistrutturazione)}</span>
             </div>
             <div className="flex justify-between border-t border-gray-200 dark:border-gray-700 pt-3">
-              <span className="font-semibold text-gray-900 dark:text-white">Plusvalenza</span>
+              <span className="font-semibold text-gray-900 dark:text-white">{tr("Plusvalenza", "Capital gain")}</span>
               <span className="font-bold text-brand">{formatCurrency(risultato.plusvalenza)}</span>
             </div>
             {risultato.esentePer5Anni && (
               <div className="flex justify-between">
-                <span className="text-green-600 dark:text-green-400 font-medium">Esente (possesso &gt; 5 anni)</span>
-                <span className="font-semibold text-green-600 dark:text-green-400">0,00 €</span>
+                <span className="text-green-600 dark:text-green-400 font-medium">{tr("Esente (possesso > 5 anni)", "Exempt (owned more than 5 years)")}</span>
+                <span className="font-semibold text-green-600 dark:text-green-400">{tr('0,00 €', '€0.00')}</span>
               </div>
             )}
           </div>
@@ -308,14 +315,10 @@ export default function PlusvalenzaImmobiliare({ lang = 'it' }: { lang?: Lang })
               </svg>
               <div>
                 <p className="font-semibold text-blue-800 dark:text-blue-300 text-sm">
-                  Esenzione per abitazione principale
+                  {tr("Esenzione per abitazione principale", "Main-home exemption")}
                 </p>
                 <p className="mt-1 text-sm text-blue-700 dark:text-blue-400">
-                  Se l'immobile è stato adibito ad abitazione principale per la maggior parte
-                  del periodo di possesso, la plusvalenza è esente anche entro i 5 anni.
-                  Questa esenzione si applica automaticamente se hai avuto la residenza
-                  nell'immobile per oltre la metà del tempo di possesso. Il calcolatore mostra
-                  lo scenario peggiore (senza esenzione prima casa).
+                  {tr("Se l'immobile è stato adibito ad abitazione principale per la maggior parte del periodo di possesso, la plusvalenza è esente anche entro i 5 anni. Questa esenzione si applica automaticamente se hai avuto la residenza nell'immobile per oltre la metà del tempo di possesso. Il calcolatore mostra lo scenario peggiore (senza esenzione prima casa).", "If the property was your main home for most of the time you owned it, the gain is tax-free even within 5 years. This applies automatically when you were resident there for more than half the ownership period. The calculator shows the worst case (no main-home exemption).")}
                 </p>
               </div>
             </div>

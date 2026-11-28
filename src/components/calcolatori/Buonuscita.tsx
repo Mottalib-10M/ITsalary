@@ -5,9 +5,12 @@ import CampoInput from '../ui/CampoInput';
 import BarraScomposizione from '../ui/BarraScomposizione';
 import { calcolaBuonuscita } from '../../lib/irpef-engine';
 import { formatCurrency, formatRate } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { formatCurrency as formatCurrencyLocale, formatPercent as formatPercentLocale } from '../../lib/format';
 
 export default function Buonuscita({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatRate } = formatters(lang);
   const [importoLordo, setImportoLordo] = useState(20_000);
   const [anniServizio, setAnniServizio] = useState(5);
   const [ralUltimoAnno, setRalUltimoAnno] = useState(35_000);
@@ -58,37 +61,37 @@ export default function Buonuscita({ lang = 'it' }: { lang?: Lang }) {
       {/* Input Section */}
       <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-          Inserisci i tuoi dati
+          {tr("Inserisci i tuoi dati", "Your details")}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <CampoInput
             lang={lang}
-            label="Importo lordo incentivo"
+            label={tr("Importo lordo incentivo", "Gross severance offer")}
             value={importoLordo}
             onChange={setImportoLordo}
             min={0}
             max={500_000}
             suffix="&euro;"
-            helpText="L'importo lordo della buonuscita offerta"
+            helpText={tr("L'importo lordo della buonuscita offerta", "The gross amount you have been offered")}
           />
           <CampoInput
             lang={lang}
-            label="Anni di servizio"
+            label={tr("Anni di servizio", "Years of service")}
             value={anniServizio}
             onChange={(v) => setAnniServizio(Math.max(1, Math.round(v)))}
             min={1}
             max={50}
-            helpText="Anni lavorati presso l'azienda"
+            helpText={tr("Anni lavorati presso l'azienda", "Years you have worked for the company")}
           />
           <CampoInput
             lang={lang}
-            label="RAL ultimo anno"
+            label={tr("RAL ultimo anno", "RAL in your last year")}
             value={ralUltimoAnno}
             onChange={setRalUltimoAnno}
             min={0}
             max={300_000}
             suffix="&euro;"
-            helpText="Serve per calcolare l'aliquota media"
+            helpText={tr("Serve per calcolare l'aliquota media", "Used to work out your average tax rate")}
           />
         </div>
       </div>
@@ -99,20 +102,20 @@ export default function Buonuscita({ lang = 'it' }: { lang?: Lang }) {
           {/* Hero Result */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
             <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-              Netto con tassazione separata (più conveniente)
+              {tr("Netto con tassazione separata (più conveniente)", "Net with separate taxation (the better option)")}
             </p>
             <p className="text-4xl sm:text-5xl font-bold text-brand tracking-tight leading-tight">
               {formatCurrency(risultato.nettoTassazioneSeparata)}
             </p>
             <p className="mt-2 text-base text-gray-600 dark:text-gray-400">
-              Importo lordo: {formatCurrency(risultato.importoLordo)}
+              {tr("Importo lordo", "Gross amount")}: {formatCurrency(risultato.importoLordo)}
               <span className="mx-2 text-gray-300 dark:text-gray-600">|</span>
-              Aliquota media: {formatRate(risultato.aliquotaTassazioneSeparata)}
+              {tr("Aliquota media", "Average rate")}: {formatRate(risultato.aliquotaTassazioneSeparata)}
             </p>
             {risparmio > 0 && (
               <div className="mt-4">
                 <span className="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/30 px-3 py-1 text-sm font-semibold text-green-700 dark:text-green-400">
-                  Risparmio vs tassazione ordinaria: {formatCurrency(risparmio)}
+                  {tr("Risparmio vs tassazione ordinaria", "Saving vs ordinary taxation")}: {formatCurrency(risparmio)}
                 </span>
               </div>
             )}
@@ -124,27 +127,27 @@ export default function Buonuscita({ lang = 'it' }: { lang?: Lang }) {
             <div className="rounded-2xl border-2 border-green-300 dark:border-green-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-6">
                 <span className="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/30 px-2.5 py-0.5 text-xs font-semibold text-green-700 dark:text-green-400">
-                  Consigliata
+                  {tr("Consigliata", "Recommended")}
                 </span>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                  Tassazione separata
+                  {tr("Tassazione separata", "Separate taxation")}
                 </h3>
               </div>
               <div className="space-y-4">
                 <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                  <span className="text-gray-600 dark:text-gray-400">Importo lordo</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Importo lordo", "Gross amount")}</span>
                   <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(risultato.importoLordo)}</span>
                 </div>
                 <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                  <span className="text-gray-600 dark:text-gray-400">Aliquota media IRPEF</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Aliquota media IRPEF", "Average IRPEF rate")}</span>
                   <span className="font-semibold text-gray-900 dark:text-white">{formatRate(risultato.aliquotaTassazioneSeparata)}</span>
                 </div>
                 <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                  <span className="text-gray-600 dark:text-gray-400">Imposta</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Imposta", "Tax")}</span>
                   <span className="font-semibold text-red-600 dark:text-red-400">- {formatCurrency(risultato.impostaTassazioneSeparata)}</span>
                 </div>
                 <div className="flex justify-between items-center py-3 bg-green-50 dark:bg-green-900/20 -mx-6 px-6 rounded-lg">
-                  <span className="font-semibold text-gray-900 dark:text-white">Netto</span>
+                  <span className="font-semibold text-gray-900 dark:text-white">{tr("Netto", "Net")}</span>
                   <span className="text-xl font-bold text-brand">{formatCurrency(risultato.nettoTassazioneSeparata)}</span>
                 </div>
               </div>
@@ -153,23 +156,23 @@ export default function Buonuscita({ lang = 'it' }: { lang?: Lang }) {
             {/* Tassazione Ordinaria */}
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-                Tassazione ordinaria
+                {tr("Tassazione ordinaria", "Ordinary taxation")}
               </h3>
               <div className="space-y-4">
                 <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                  <span className="text-gray-600 dark:text-gray-400">Importo lordo</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Importo lordo", "Gross amount")}</span>
                   <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(risultato.importoLordo)}</span>
                 </div>
                 <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                  <span className="text-gray-600 dark:text-gray-400">Aliquota marginale IRPEF</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Aliquota marginale IRPEF", "Marginal IRPEF rate")}</span>
                   <span className="font-semibold text-gray-900 dark:text-white">{formatRate(risultato.aliquotaTassazioneOrdinaria)}</span>
                 </div>
                 <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                  <span className="text-gray-600 dark:text-gray-400">Imposta</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Imposta", "Tax")}</span>
                   <span className="font-semibold text-red-600 dark:text-red-400">- {formatCurrency(risultato.impostaTassazioneOrdinaria)}</span>
                 </div>
                 <div className="flex justify-between items-center py-3 bg-gray-50 dark:bg-gray-800 -mx-6 px-6 rounded-lg">
-                  <span className="font-semibold text-gray-900 dark:text-white">Netto</span>
+                  <span className="font-semibold text-gray-900 dark:text-white">{tr("Netto", "Net")}</span>
                   <span className="text-xl font-bold text-gray-900 dark:text-white">{formatCurrency(risultato.nettoTassazioneOrdinaria)}</span>
                 </div>
               </div>
@@ -179,14 +182,14 @@ export default function Buonuscita({ lang = 'it' }: { lang?: Lang }) {
           {/* Visual Breakdown, Tassazione Separata */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-              Composizione con tassazione separata
+              {tr("Composizione con tassazione separata", "Breakdown with separate taxation")}
             </h3>
             <BarraScomposizione
               lang={lang}
               total={risultato.importoLordo}
               items={[
-                { label: 'Netto', value: risultato.nettoTassazioneSeparata, color: '#22c55e' },
-                { label: 'Imposta', value: risultato.impostaTassazioneSeparata, color: '#E63946' },
+                { label: tr("Netto", "Net"), value: risultato.nettoTassazioneSeparata, color: '#22c55e' },
+                { label: tr("Imposta", "Tax"), value: risultato.impostaTassazioneSeparata, color: '#E63946' },
               ]}
             />
           </div>
@@ -199,13 +202,10 @@ export default function Buonuscita({ lang = 'it' }: { lang?: Lang }) {
               </svg>
               <div>
                 <p className="text-sm font-semibold text-blue-800 dark:text-blue-300">
-                  Tassazione separata vs ordinaria
+                  {tr("Tassazione separata vs ordinaria", "Separate vs ordinary taxation")}
                 </p>
                 <p className="mt-1 text-sm text-blue-700 dark:text-blue-400">
-                  La tassazione separata (art. 17 TUIR) applica l'aliquota media degli ultimi anni ed
-                  è quasi sempre più conveniente. L'Agenzia delle Entrate può successivamente
-                  riliquidare l'imposta applicando l'aliquota media effettiva degli ultimi 2 anni.
-                  Il calcolo qui presentato è una stima basata sulla RAL dell'ultimo anno.
+                  {tr("La tassazione separata (art. 17 TUIR) applica l'aliquota media degli ultimi anni ed è quasi sempre più conveniente. L'Agenzia delle Entrate può successivamente riliquidare l'imposta applicando l'aliquota media effettiva degli ultimi 2 anni. Il calcolo qui presentato è una stima basata sulla RAL dell'ultimo anno.", "Separate taxation (art. 17 TUIR) uses your average rate over recent years and almost always works out cheaper. The Agenzia delle Entrate may later recalculate the tax using your actual average rate for the last 2 years. This figure is an estimate based on your RAL for the last year.")}
                 </p>
               </div>
             </div>

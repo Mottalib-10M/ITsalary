@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { calcolaStipendio } from '../../lib/irpef-engine';
 import type { RisultatoStipendio } from '../../lib/irpef-engine';
 import { formatCurrency } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { formatCurrency as formatCurrencyLocale } from '../../lib/format';
 import { decodeState, pushState } from '../../lib/url-state';
 import type { Lang } from '../../i18n/types';
@@ -10,6 +11,8 @@ import CampoInput from '../ui/CampoInput';
 import SelettoreRegione from '../ui/SelettoreRegione';
 
 export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency } = formatters(lang);
   const [ral, setRal] = useState(30_000);
   const [regione, setRegione] = useState('LOM');
 
@@ -82,15 +85,14 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
           Simulatore Busta Paga {new Date().getFullYear()}
         </h2>
         <p className="mt-2 text-lg text-gray-600 dark:text-gray-400">
-          Inserisci la tua RAL per visualizzare un cedolino mensile dettagliato,
-          con tutte le trattenute calcolate sulla base della normativa vigente.
+          {tr("Inserisci la tua RAL per visualizzare un cedolino mensile dettagliato, con tutte le trattenute calcolate sulla base della normativa vigente.", "Enter your RAL to see a detailed monthly payslip, with every deduction worked out under the current rules.")}
         </p>
       </div>
 
       {/* Inputs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <CampoInput
-          label="RAL (Retribuzione Annua Lorda)"
+          label={tr("RAL (Retribuzione Annua Lorda)", "RAL (gross annual salary)")}
           value={ral}
           onChange={handleRalChange}
           min={0}
@@ -111,14 +113,14 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-white font-bold text-lg">
-                    Cedolino Paga
+                    {tr("Cedolino Paga", "Payslip")}
                   </h2>
                   <p className="text-gray-400 text-sm">
-                    Mese ordinario (marzo-dicembre)
+                    {tr("Mese ordinario (marzo-dicembre)", "Standard month (March to December)")}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-gray-400 text-xs">Anno fiscale</p>
+                  <p className="text-gray-400 text-xs">{tr("Anno fiscale", "Tax year")}</p>
                   <p className="text-white font-semibold">
                     {new Date().getFullYear()}
                   </p>
@@ -129,16 +131,16 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
             {/* Competenze (earnings) */}
             <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
               <h3 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
-                Competenze
+                {tr("Competenze", "Earnings")}
               </h3>
-              <PayslipRow
-                label="Retribuzione base mensile"
+              <PayslipRow lang={lang}
+                label={tr("Retribuzione base mensile", "Basic monthly pay")}
                 description="RAL / 13"
                 value={lordoMensile}
               />
-              <PayslipRow
-                label="Rateo tredicesima (1/12)"
-                description="Maturazione mensile"
+              <PayslipRow lang={lang}
+                label={tr("Rateo tredicesima (1/12)", "13th-month pay accrual (1/12)")}
+                description={tr("Maturazione mensile", "Builds up each month")}
                 value={rateoTredicesima}
                 muted
               />
@@ -147,10 +149,10 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
             {/* Trattenute previdenziali */}
             <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
               <h3 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
-                Trattenute previdenziali
+                {tr("Trattenute previdenziali", "Social security deductions")}
               </h3>
-              <PayslipRow
-                label="Contributi INPS dipendente (9,19%)"
+              <PayslipRow lang={lang}
+                label={tr("Contributi INPS dipendente (9,19%)", "Employee INPS contributions (9.19%)")}
                 value={-contributiINPSMensile}
                 negative
               />
@@ -158,8 +160,8 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
 
             {/* Imponibile fiscale */}
             <div className="px-6 py-4 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700">
-              <PayslipRow
-                label="Imponibile IRPEF mensile"
+              <PayslipRow lang={lang}
+                label={tr("Imponibile IRPEF mensile", "Monthly taxable income")}
                 value={lordoMensile - contributiINPSMensile}
                 bold
               />
@@ -168,23 +170,23 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
             {/* Trattenute fiscali */}
             <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
               <h3 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
-                Trattenute fiscali
+                {tr("Trattenute fiscali", "Tax deductions")}
               </h3>
-              <PayslipRow
-                label="IRPEF trattenuta mensile"
-                description="IRPEF netta annua / 12"
+              <PayslipRow lang={lang}
+                label={tr("IRPEF trattenuta mensile", "IRPEF withheld this month")}
+                description={tr("IRPEF netta annua / 12", "Annual net IRPEF / 12")}
                 value={-irpefMensile}
                 negative
               />
-              <PayslipRow
-                label="Addizionale regionale IRPEF"
-                description="Trattenuta in 11 rate (mar-gen)"
+              <PayslipRow lang={lang}
+                label={tr("Addizionale regionale IRPEF", "Regional IRPEF surcharge")}
+                description={tr("Trattenuta in 11 rate (mar-gen)", "Withheld in 11 instalments (Mar-Jan)")}
                 value={-addRegionaleMensile}
                 negative
               />
-              <PayslipRow
-                label="Addizionale comunale IRPEF"
-                description="Trattenuta in 11 rate (mar-gen)"
+              <PayslipRow lang={lang}
+                label={tr("Addizionale comunale IRPEF", "Municipal IRPEF surcharge")}
+                description={tr("Trattenuta in 11 rate (mar-gen)", "Withheld in 11 instalments (Mar-Jan)")}
                 value={-addComunaleMensile}
                 negative
               />
@@ -194,10 +196,10 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
             {trattamentoMensile > 0 && (
               <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
                 <h3 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
-                  Bonus e integrazioni
+                  {tr("Bonus e integrazioni", "Bonuses and top-ups")}
                 </h3>
-                <PayslipRow
-                  label="Trattamento integrativo (ex bonus Renzi)"
+                <PayslipRow lang={lang}
+                  label={tr("Trattamento integrativo (ex bonus Renzi)", "Trattamento integrativo (formerly the Renzi bonus)")}
                   description="Art. 1 D.L. 3/2020"
                   value={trattamentoMensile}
                   positive
@@ -210,10 +212,10 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-bold text-green-800 dark:text-green-300 uppercase tracking-wider">
-                    Netto in busta
+                    {tr("Netto in busta", "Take-home pay")}
                   </p>
                   <p className="text-xs text-green-600 dark:text-green-400 mt-0.5">
-                    Mese ordinario con addizionali
+                    {tr("Mese ordinario con addizionali", "Standard month, surcharges included")}
                   </p>
                 </div>
                 <p className="text-3xl font-bold text-green-700 dark:text-green-300 tabular-nums">
@@ -227,26 +229,26 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 overflow-hidden">
             <div className="bg-amber-600 dark:bg-amber-700 px-6 py-4">
               <h2 className="text-white font-bold text-lg">
-                Tredicesima Mensilità
+                {tr("Tredicesima Mensilità", "13th-Month Payment")}
               </h2>
               <p className="text-amber-100 text-sm">
-                Erogata a dicembre, senza addizionali
+                {tr("Erogata a dicembre, senza addizionali", "Paid in December, no surcharges")}
               </p>
             </div>
 
             <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-              <PayslipRow
-                label="Lordo tredicesima"
+              <PayslipRow lang={lang}
+                label={tr("Lordo tredicesima", "Gross 13th-month pay")}
                 description="RAL / 13"
                 value={lordoTredicesima}
               />
-              <PayslipRow
-                label="Contributi INPS"
+              <PayslipRow lang={lang}
+                label={tr("Contributi INPS", "INPS contributions")}
                 value={-inpsTredicesima}
                 negative
               />
-              <PayslipRow
-                label="IRPEF trattenuta"
+              <PayslipRow lang={lang}
+                label={tr("IRPEF trattenuta", "IRPEF withheld")}
                 value={-irpefTredicesima}
                 negative
               />
@@ -256,10 +258,10 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">
-                    Netto tredicesima
+                    {tr("Netto tredicesima", "Net 13th-month pay")}
                   </p>
                   <p className="text-xs text-amber-600 dark:text-amber-400 mt-0.5">
-                    Senza trattenuta addizionali
+                    {tr("Senza trattenuta addizionali", "No surcharges withheld")}
                   </p>
                 </div>
                 <p className="text-3xl font-bold text-amber-700 dark:text-amber-300 tabular-nums">
@@ -272,23 +274,23 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
           {/* Annual summary */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-              Riepilogo annuale
+              {tr("Riepilogo annuale", "Year summary")}
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <SummaryCard label="RAL" value={formatCurrency(r.ral)} />
               <SummaryCard
-                label="Netto annuo"
+                label={tr("Netto annuo", "Net per year")}
                 value={formatCurrency(r.nettoAnnuo)}
               />
               <SummaryCard
-                label="Netto mensile medio"
+                label={tr("Netto mensile medio", "Average net per month")}
                 value={formatCurrency(r.nettoMensile)}
-                sublabel="su 13 mensilità"
+                sublabel={tr("su 13 mensilità", "over 13 payments")}
               />
               <SummaryCard
-                label="TFR maturato"
+                label={tr("TFR maturato", "TFR accrued")}
                 value={formatCurrency(r.tfrAnnuo)}
-                sublabel="annuo"
+                sublabel={tr("annuo", "per year")}
               />
             </div>
           </div>
@@ -296,27 +298,20 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
           {/* Notes */}
           <div className="rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 p-5">
             <h3 className="text-sm font-semibold text-blue-800 dark:text-blue-300 mb-2">
-              Note sulla busta paga
+              {tr("Note sulla busta paga", "Payslip notes")}
             </h3>
             <ul className="text-sm text-blue-700 dark:text-blue-400 space-y-1.5 list-disc list-inside">
               <li>
-                Le addizionali regionali e comunali vengono trattenute in 11
-                rate mensili, solitamente da marzo a gennaio dell'anno
-                successivo.
+                {tr("Le addizionali regionali e comunali vengono trattenute in 11 rate mensili, solitamente da marzo a gennaio dell'anno successivo.", "Regional and municipal surcharges come off in 11 monthly instalments, usually from March to the following January.")}
               </li>
               <li>
-                Nei mesi di gennaio e febbraio la busta paga può essere
-                leggermente più alta, perché le addizionali dell'anno
-                precedente sono terminate e quelle nuove non sono ancora
-                iniziate.
+                {tr("Nei mesi di gennaio e febbraio la busta paga può essere leggermente più alta, perché le addizionali dell'anno precedente sono terminate e quelle nuove non sono ancora iniziate.", "January and February payslips can be slightly higher: last year's surcharges have finished and this year's have not started yet.")}
               </li>
               <li>
-                La tredicesima non prevede la trattenuta delle addizionali
-                regionali e comunali.
+                {tr("La tredicesima non prevede la trattenuta delle addizionali regionali e comunali.", "No regional or municipal surcharges are taken from the 13th-month payment.")}
               </li>
               <li>
-                L'addizionale comunale utilizzata è la media nazionale
-                (0,8%). Verifica il tuo comune per il valore esatto.
+                {tr("L'addizionale comunale utilizzata è la media nazionale (0,8%). Verifica il tuo comune per il valore esatto.", "The municipal surcharge used here is the national average (0.8%). Check your own comune for the exact rate.")}
               </li>
             </ul>
           </div>
@@ -329,6 +324,7 @@ export default function BustaPaga({ lang = 'it' }: { lang?: Lang }) {
 // --- Sub-components ---
 
 function PayslipRow({
+  lang = 'it',
   label,
   description,
   value,
@@ -337,6 +333,7 @@ function PayslipRow({
   bold,
   muted,
 }: {
+  lang?: Lang;
   label: string;
   description?: string;
   value: number;
@@ -378,7 +375,7 @@ function PayslipRow({
                 : 'text-gray-900 dark:text-gray-100',
         ].join(' ')}
       >
-        {formatCurrency(value)}
+        {formatters(lang).formatCurrency(value)}
       </span>
     </div>
   );

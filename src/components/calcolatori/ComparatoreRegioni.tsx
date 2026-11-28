@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { regioni } from '../../data/regioni';
 import { calcolaStipendio } from '../../lib/irpef-engine';
 import { formatCurrency, formatCurrencyRound } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { decodeState, pushState } from '../../lib/url-state';
 import CampoInput from '../ui/CampoInput';
 import type { Lang } from '../../i18n/types';
@@ -19,6 +20,8 @@ interface RegionRow {
 }
 
 export default function ComparatoreRegioni({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatCurrencyRound } = formatters(lang);
   const [ral, setRal] = useState(35_000);
   const [sortBy, setSortBy] = useState<SortKey>('netto');
   const [sortAsc, setSortAsc] = useState(false);
@@ -115,11 +118,10 @@ export default function ComparatoreRegioni({ lang = 'it' }: { lang?: Lang }) {
       {/* Header */}
       <div>
         <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">
-          Confronto Stipendio Netto per Regione
+          {tr("Confronto Stipendio Netto per Regione", "Net Salary by Region")}
         </h2>
         <p className="mt-2 text-lg text-gray-600 dark:text-gray-400">
-          Scopri come cambia il tuo stipendio netto in base alla regione di
-          residenza. Le addizionali regionali IRPEF variano significativamente.
+          {tr("Scopri come cambia il tuo stipendio netto in base alla regione di residenza. Le addizionali regionali IRPEF variano significativamente.", "See how your take-home pay changes depending on the region you live in. Regional IRPEF surcharges vary a lot.")}
         </p>
       </div>
 
@@ -127,7 +129,7 @@ export default function ComparatoreRegioni({ lang = 'it' }: { lang?: Lang }) {
       <div className="max-w-sm">
         <CampoInput
           lang={lang}
-          label="RAL (Retribuzione Annua Lorda)"
+          label={tr("RAL (Retribuzione Annua Lorda)", "RAL (gross annual salary)")}
           value={ral}
           onChange={handleRalChange}
           min={0}
@@ -143,35 +145,35 @@ export default function ComparatoreRegioni({ lang = 'it' }: { lang?: Lang }) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="rounded-xl border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 p-5">
               <p className="text-sm text-green-700 dark:text-green-400 font-medium mb-1">
-                Regione più conveniente
+                {tr("Regione più conveniente", "Best region")}
               </p>
               <p className="text-2xl font-bold text-green-700 dark:text-green-300">
                 {bestRegion?.nome}
               </p>
               <p className="text-lg font-semibold text-green-600 dark:text-green-400 mt-1">
-                {formatCurrency(maxNetto)}/mese
+                {formatCurrency(maxNetto)}{tr('/mese', '/month')}
               </p>
             </div>
             <div className="rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-5">
               <p className="text-sm text-red-700 dark:text-red-400 font-medium mb-1">
-                Regione più costosa
+                {tr("Regione più costosa", "Most expensive region")}
               </p>
               <p className="text-2xl font-bold text-red-700 dark:text-red-300">
                 {worstRegion?.nome}
               </p>
               <p className="text-lg font-semibold text-red-600 dark:text-red-400 mt-1">
-                {formatCurrency(minNetto)}/mese
+                {formatCurrency(minNetto)}{tr('/mese', '/month')}
               </p>
             </div>
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
               <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">
-                Differenza massima
+                {tr("Differenza massima", "Largest gap")}
               </p>
               <p className="text-2xl font-bold text-brand">
-                {formatCurrency(diff)}/mese
+                {formatCurrency(diff)}{tr('/mese', '/month')}
               </p>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                {formatCurrencyRound(diff * 13)}/anno
+                {formatCurrencyRound(diff * 13)}{tr('/anno', '/year')}
               </p>
             </div>
           </div>
@@ -179,7 +181,7 @@ export default function ComparatoreRegioni({ lang = 'it' }: { lang?: Lang }) {
           {/* Bar chart visualization */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-              Netto mensile per regione
+              {tr("Netto mensile per regione", "Net monthly pay by region")}
             </h2>
             <div className="space-y-2">
               {sorted.map((r) => {
@@ -243,7 +245,7 @@ export default function ComparatoreRegioni({ lang = 'it' }: { lang?: Lang }) {
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 overflow-hidden">
             <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
               <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Tabella dettagliata
+                {tr("Tabella dettagliata", "Full table")}
               </h2>
             </div>
             <div className="overflow-x-auto">
@@ -254,24 +256,24 @@ export default function ComparatoreRegioni({ lang = 'it' }: { lang?: Lang }) {
                       className="px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400 cursor-pointer select-none hover:text-brand transition-colors"
                       onClick={() => toggleSort('nome')}
                     >
-                      Regione
+                      {tr("Regione", "Region")}
                       <SortIcon active={sortBy === 'nome'} asc={sortAsc} />
                     </th>
                     <th
                       className="px-4 py-3 text-right font-medium text-gray-500 dark:text-gray-400 cursor-pointer select-none hover:text-brand transition-colors"
                       onClick={() => toggleSort('netto')}
                     >
-                      Netto mensile
+                      {tr("Netto mensile", "Net per month")}
                       <SortIcon active={sortBy === 'netto'} asc={sortAsc} />
                     </th>
                     <th className="px-4 py-3 text-right font-medium text-gray-500 dark:text-gray-400 hidden sm:table-cell">
-                      Netto annuo
+                      {tr("Netto annuo", "Net per year")}
                     </th>
                     <th className="px-4 py-3 text-right font-medium text-gray-500 dark:text-gray-400 hidden md:table-cell">
-                      Add. regionale
+                      {tr("Add. regionale", "Regional surcharge")}
                     </th>
                     <th className="px-4 py-3 text-right font-medium text-gray-500 dark:text-gray-400">
-                      Diff. dal migliore
+                      {tr("Diff. dal migliore", "Gap to best")}
                     </th>
                   </tr>
                 </thead>

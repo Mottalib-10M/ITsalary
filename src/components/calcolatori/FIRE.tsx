@@ -1,4 +1,5 @@
 import { formatNumber } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { useState, useMemo } from 'react';
 import CampoInput from '../ui/CampoInput';
 import { calcolaFIRE } from '../../lib/finanz-engine';
@@ -9,6 +10,8 @@ import type { Lang } from '../../i18n/types';
 interface Props { lang?: Lang; }
 
 export default function FIRE({ lang = 'it' }: Props) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatNumber, formatCurrency, formatPercent } = formatters(lang);
   const [speseMensili, setSpeseMensili] = useState(2000);
   const [patrimonioAttuale, setPatrimonioAttuale] = useState(50000);
   const [risparmioMensile, setRisparmioMensile] = useState(1000);

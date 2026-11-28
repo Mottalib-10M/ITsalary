@@ -2,9 +2,21 @@ import { useState, useMemo } from 'react';
 import CampoInput from '../ui/CampoInput';
 import { calcolaISEE } from '../../lib/finanz-engine';
 import { formatCurrency, formatNumber } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import type { Lang } from '../../i18n/types';
 
+const FASCE_EN: Record<string, string> = {
+  "Fascia minima: accesso a bonus sociali (elettricità, gas, acqua), carta acquisti, bonus asilo nido massimo": "Lowest band: social bonuses (electricity, gas, water), carta acquisti, the maximum nursery bonus",
+  "Accesso a sussidi sociali, agevolazioni tariffarie, contributi per affitto": "Social benefits, reduced utility tariffs, help with rent",
+  "Accesso a bonus vari, agevolazioni universitarie massime, riduzione mense scolastiche": "Various bonuses, the largest university fee reductions, cheaper school meals",
+  "Agevolazioni universitarie parziali, riduzioni tariffarie, accesso a bandi regionali": "Partial university fee reductions, lower tariffs, regional grant schemes",
+  "Agevolazioni universitarie ridotte, accesso a Fondo Garanzia Prima Casa giovani under 36": "Smaller university fee reductions, the Fondo Garanzia Prima Casa for under-36s",
+  "Nessuna agevolazione legata all'ISEE. Possibili comunque detrazioni fiscali ordinarie": "No ISEE-linked benefits. Ordinary tax credits may still apply"
+};
+
 export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatNumber } = formatters(lang);
   const [redditoComplessivo, setRedditoComplessivo] = useState(28_000);
   const [patrimonioMobiliare, setPatrimonioMobiliare] = useState(12_000);
   const [patrimonioImmobiliare, setPatrimonioImmobiliare] = useState(120_000);
@@ -61,30 +73,30 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
         {/* Redditi */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
-            Redditi del nucleo familiare
+            {tr("Redditi del nucleo familiare", "Household income")}
           </h2>
           <div className="space-y-4">
             <CampoInput
               lang={lang}
-              label="Reddito complessivo del nucleo"
+              label={tr("Reddito complessivo del nucleo", "Total household income")}
               value={redditoComplessivo}
               onChange={setRedditoComplessivo}
               min={0}
               max={500_000}
               step={500}
               prefix="€"
-              helpText="Somma di tutti i redditi dei componenti del nucleo (da lavoro, pensione, autonomo, ecc.)"
+              helpText={tr("Somma di tutti i redditi dei componenti del nucleo (da lavoro, pensione, autonomo, ecc.)", "Everyone's income added together (employment, pension, self-employment, etc.)")}
             />
             <CampoInput
               lang={lang}
-              label="Canone di affitto annuo"
+              label={tr("Canone di affitto annuo", "Annual rent")}
               value={affittoAnnuo}
               onChange={setAffittoAnnuo}
               min={0}
               max={30_000}
               step={100}
               prefix="€"
-              helpText="Solo se in locazione. Lasciare a 0 se proprietari."
+              helpText={tr("Solo se in locazione. Lasciare a 0 se proprietari.", "Only if you rent. Leave at 0 if you own your home.")}
             />
           </div>
         </div>
@@ -92,41 +104,41 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
         {/* Patrimonio */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
-            Patrimonio
+            {tr("Patrimonio", "Assets")}
           </h2>
           <div className="space-y-4">
             <CampoInput
               lang={lang}
-              label="Patrimonio mobiliare"
+              label={tr("Patrimonio mobiliare", "Financial assets")}
               value={patrimonioMobiliare}
               onChange={setPatrimonioMobiliare}
               min={0}
               max={5_000_000}
               step={500}
               prefix="€"
-              helpText="Conti correnti, depositi, titoli, fondi, azioni, obbligazioni, polizze vita, ecc."
+              helpText={tr("Conti correnti, depositi, titoli, fondi, azioni, obbligazioni, polizze vita, ecc.", "Current accounts, deposits, securities, funds, shares, bonds, life policies, etc.")}
             />
             <CampoInput
               lang={lang}
-              label="Patrimonio immobiliare (valore catastale)"
+              label={tr("Patrimonio immobiliare (valore catastale)", "Property (cadastral value)")}
               value={patrimonioImmobiliare}
               onChange={setPatrimonioImmobiliare}
               min={0}
               max={5_000_000}
               step={1000}
               prefix="€"
-              helpText="Valore catastale degli immobili di proprietà del nucleo (per la prima casa, inserire il valore catastale rivalutato)"
+              helpText={tr("Valore catastale degli immobili di proprietà del nucleo (per la prima casa, inserire il valore catastale rivalutato)", "Cadastral value of property the household owns (for your main home, use the revalued cadastral value)")}
             />
             <CampoInput
               lang={lang}
-              label="Mutuo residuo prima casa"
+              label={tr("Mutuo residuo prima casa", "Mortgage left on your main home")}
               value={mutuoResiduo}
               onChange={setMutuoResiduo}
               min={0}
               max={1_000_000}
               step={1000}
               prefix="€"
-              helpText="Debito residuo del mutuo sull'abitazione principale"
+              helpText={tr("Debito residuo del mutuo sull'abitazione principale", "What you still owe on the main-home mortgage")}
             />
           </div>
         </div>
@@ -134,22 +146,22 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
         {/* Nucleo familiare */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
-            Nucleo familiare
+            {tr("Nucleo familiare", "Household")}
           </h2>
           <div className="space-y-4">
             <CampoInput
               lang={lang}
-              label="Componenti del nucleo"
+              label={tr("Componenti del nucleo", "People in the household")}
               value={componentiFamiglia}
               onChange={(v) => setComponentiFamiglia(Math.max(1, Math.round(v)))}
               min={1}
               max={15}
               step={1}
-              helpText="Numero totale di persone nel nucleo familiare"
+              helpText={tr("Numero totale di persone nel nucleo familiare", "Total number of people in the household")}
             />
             <CampoInput
               lang={lang}
-              label="Figli minorenni"
+              label={tr("Figli minorenni", "Children under 18")}
               value={figliMinorenni}
               onChange={(v) => setFigliMinorenni(Math.max(0, Math.round(v)))}
               min={0}
@@ -158,7 +170,7 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
             />
             <CampoInput
               lang={lang}
-              label="Figli maggiorenni conviventi"
+              label={tr("Figli maggiorenni conviventi", "Adult children living at home")}
               value={figliMaggioriConviventi}
               onChange={(v) => setFigliMaggioriConviventi(Math.max(0, Math.round(v)))}
               min={0}
@@ -167,7 +179,7 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
             />
             <CampoInput
               lang={lang}
-              label="Componenti con disabilità"
+              label={tr("Componenti con disabilità", "Members with a disability")}
               value={disabili}
               onChange={(v) => setDisabili(Math.max(0, Math.round(v)))}
               min={0}
@@ -195,7 +207,7 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
                 />
               </button>
               <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Genitore unico (monogenitore)
+                {tr("Genitore unico (monogenitore)", "Single parent")}
               </span>
             </div>
           </div>
@@ -207,7 +219,7 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
         {/* ISEE prominente */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
           <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-            ISEE stimato
+            {tr("ISEE stimato", "Estimated ISEE")}
           </p>
           <p className="text-4xl sm:text-5xl font-bold text-brand tracking-tight leading-tight">
             {formatCurrency(risultato.isee)}
@@ -215,19 +227,19 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
 
           <div className="mt-4">
             <p className={`text-sm font-medium ${fasciaColor}`}>
-              {risultato.fasciaISEE}
+              {lang === 'en' ? (FASCE_EN[risultato.fasciaISEE] ?? risultato.fasciaISEE) : risultato.fasciaISEE}
             </p>
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-4 border-t border-gray-200 dark:border-gray-700 pt-5">
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">ISR (Redditi)</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("ISR (Redditi)", "ISR (income)")}</p>
               <p className="text-lg font-semibold text-gray-900 dark:text-white">
                 {formatCurrency(risultato.isr)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">ISP (Patrimonio)</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("ISP (Patrimonio)", "ISP (assets)")}</p>
               <p className="text-lg font-semibold text-gray-900 dark:text-white">
                 {formatCurrency(risultato.isp)}
               </p>
@@ -239,7 +251,7 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
               </p>
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Scala equivalenza</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("Scala equivalenza", "Equivalence scale")}</p>
               <p className="text-lg font-semibold text-gray-900 dark:text-white">
                 {formatNumber(risultato.scalaEquivalenza, 2)}
               </p>
@@ -250,53 +262,53 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
         {/* Dettaglio franchigie e patrimoni */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm p-6">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-            Dettaglio calcolo patrimoniale
+            {tr("Dettaglio calcolo patrimoniale", "How assets are counted")}
           </h3>
           <div className="space-y-3">
-            <Row label="Patrimonio mobiliare dichiarato" value={patrimonioMobiliare} />
-            <Row label="Franchigia mobiliare applicata" value={-risultato.franchigiaMobiliare} highlight />
-            <Row label="Patrimonio mobiliare netto (ISP)" value={risultato.patrimonioMobiliareNetto} bold />
+            <Row lang={lang} label={tr("Patrimonio mobiliare dichiarato", "Financial assets declared")} value={patrimonioMobiliare} />
+            <Row lang={lang} label={tr("Franchigia mobiliare applicata", "Financial assets allowance")} value={-risultato.franchigiaMobiliare} highlight />
+            <Row lang={lang} label={tr("Patrimonio mobiliare netto (ISP)", "Net financial assets (ISP)")} value={risultato.patrimonioMobiliareNetto} bold />
             <div className="border-t border-gray-200 dark:border-gray-700 pt-3" />
-            <Row label="Patrimonio immobiliare dichiarato" value={patrimonioImmobiliare} />
-            <Row label="Franchigia prima casa applicata" value={-risultato.franchigiaImmobiliare} highlight />
-            <Row label="Patrimonio immobiliare netto (2/3)" value={risultato.patrimonioImmobiliareNetto} bold />
+            <Row lang={lang} label={tr("Patrimonio immobiliare dichiarato", "Property declared")} value={patrimonioImmobiliare} />
+            <Row lang={lang} label={tr("Franchigia prima casa applicata", "Main-home allowance")} value={-risultato.franchigiaImmobiliare} highlight />
+            <Row lang={lang} label={tr("Patrimonio immobiliare netto (2/3)", "Net property (2/3)")} value={risultato.patrimonioImmobiliareNetto} bold />
           </div>
         </div>
 
         {/* Fasce ISEE reference */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm p-6">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-            Fasce ISEE e agevolazioni principali
+            {tr("Fasce ISEE e agevolazioni principali", "ISEE bands and the main benefits")}
           </h3>
           <div className="space-y-2">
-            <FasciaRow
-              fascia="Fino a 6.000 €"
-              descrizione="Bonus sociali (luce, gas, acqua), carta acquisti"
+            <FasciaRow lang={lang}
+              fascia={tr("Fino a 6.000 €", "Up to €6,000")}
+              descrizione={tr("Bonus sociali (luce, gas, acqua), carta acquisti", "Social bonuses (electricity, gas, water), carta acquisti")}
               attiva={risultato.isee <= 6_000}
             />
-            <FasciaRow
-              fascia="Fino a 9.530 €"
-              descrizione="Sussidi sociali, contributi affitto"
+            <FasciaRow lang={lang}
+              fascia={tr("Fino a 9.530 €", "Up to €9,530")}
+              descrizione={tr("Sussidi sociali, contributi affitto", "Social benefits, help with rent")}
               attiva={risultato.isee > 6_000 && risultato.isee <= 9_530}
             />
-            <FasciaRow
-              fascia="Fino a 15.000 €"
-              descrizione="Agevolazioni universitarie massime, bonus vari"
+            <FasciaRow lang={lang}
+              fascia={tr("Fino a 15.000 €", "Up to €15,000")}
+              descrizione={tr("Agevolazioni universitarie massime, bonus vari", "Largest university fee reductions, various bonuses")}
               attiva={risultato.isee > 9_530 && risultato.isee <= 15_000}
             />
-            <FasciaRow
-              fascia="Fino a 20.000 €"
-              descrizione="Agevolazioni universitarie parziali, bandi regionali"
+            <FasciaRow lang={lang}
+              fascia={tr("Fino a 20.000 €", "Up to €20,000")}
+              descrizione={tr("Agevolazioni universitarie parziali, bandi regionali", "Partial university fee reductions, regional grants")}
               attiva={risultato.isee > 15_000 && risultato.isee <= 20_000}
             />
-            <FasciaRow
-              fascia="Fino a 40.000 €"
-              descrizione="Fondo Garanzia Prima Casa under 36"
+            <FasciaRow lang={lang}
+              fascia={tr("Fino a 40.000 €", "Up to €40,000")}
+              descrizione={tr("Fondo Garanzia Prima Casa under 36", "Fondo Garanzia Prima Casa for under-36s")}
               attiva={risultato.isee > 20_000 && risultato.isee <= 40_000}
             />
-            <FasciaRow
-              fascia="Oltre 40.000 €"
-              descrizione="Nessuna agevolazione ISEE"
+            <FasciaRow lang={lang}
+              fascia={tr("Oltre 40.000 €", "Over €40,000")}
+              descrizione={tr("Nessuna agevolazione ISEE", "No ISEE benefits")}
               attiva={risultato.isee > 40_000}
             />
           </div>
@@ -305,11 +317,15 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
         {/* Disclaimer */}
         <div className="rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-4">
           <p className="text-sm text-amber-800 dark:text-amber-300">
-            <strong>Nota:</strong> Questo è un calcolo semplificato a scopo informativo.
+            {lang === 'en' ? (
+              <><strong>Note:</strong> this is a simplified estimate for guidance. The official ISEE needs a DSU (Dichiarazione Sostitutiva Unica) filed through a CAF, a patronato or directly on the INPS portal. The real figure can differ because of annuities, welfare payments, assets abroad and other factors this simulation leaves out.</>
+            ) : (
+              <><strong>Nota:</strong> Questo è un calcolo semplificato a scopo informativo.
             L'ISEE ufficiale richiede la DSU (Dichiarazione Sostitutiva Unica) presentata
             tramite CAF, patronato o direttamente sul portale INPS. Il valore effettivo
             può differire per la presenza di rendite, trattamenti assistenziali, patrimoni
-            all'estero e altre variabili non considerate in questa simulazione.
+            all'estero e altre variabili non considerate in questa simulazione.</>
+            )}
           </p>
         </div>
       </div>
@@ -320,11 +336,13 @@ export default function ISEE({ lang = 'it' }: { lang?: Lang }) {
 // --- Helper sub-components ---
 
 function Row({
+  lang = 'it',
   label,
   value,
   bold,
   highlight,
 }: {
+  lang?: Lang;
   label: string;
   value: number;
   bold?: boolean;
@@ -352,17 +370,19 @@ function Row({
               : 'text-gray-900 dark:text-gray-100',
         ].join(' ')}
       >
-        {formatCurrency(value)}
+        {formatters(lang).formatCurrency(value)}
       </span>
     </div>
   );
 }
 
 function FasciaRow({
+  lang = 'it',
   fascia,
   descrizione,
   attiva,
 }: {
+  lang?: Lang;
   fascia: string;
   descrizione: string;
   attiva: boolean;
@@ -388,7 +408,7 @@ function FasciaRow({
           {fascia}
           {attiva && (
             <span className="ml-2 inline-flex items-center rounded-full bg-brand/20 px-2 py-0.5 text-xs font-medium text-brand">
-              La tua fascia
+              {lang === 'en' ? 'Your band' : 'La tua fascia'}
             </span>
           )}
         </p>

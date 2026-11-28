@@ -58,3 +58,14 @@ export function parseNumber(str: string, lang: Lang): number {
   const num = parseFloat(cleaned.replace(/,/g, ''));
   return isNaN(num) ? 0 : num;
 }
+
+/** Same names as format-it, bound to a language: `const { formatCurrency } = formatters(lang)`. */
+export function formatters(lang: Lang) {
+  return {
+    formatNumber: (v: number, decimals?: number) => formatNumber(v, lang, decimals),
+    formatCurrency: (v: number) => formatCurrency(v, lang),
+    formatCurrencyRound: (v: number) => formatCurrencyRound(v, lang),
+    formatPercent: (v: number) => formatPercent(v, lang),
+    formatRate: (v: number) => formatRate(v, lang),
+  };
+}

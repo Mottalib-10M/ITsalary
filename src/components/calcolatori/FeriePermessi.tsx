@@ -6,9 +6,12 @@ import SelettoreMensilita from '../ui/SelettoreMensilita';
 import BarraScomposizione from '../ui/BarraScomposizione';
 import { calcolaFeriePermessi } from '../../lib/irpef-engine';
 import { formatCurrency, formatNumber, formatPercent } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { formatCurrency as formatCurrencyLocale, formatPercent as formatPercentLocale } from '../../lib/format';
 
 export default function FeriePermessi({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatNumber, formatPercent } = formatters(lang);
   const [ral, setRal] = useState(30_000);
   const [giorniFerie, setGiorniFerie] = useState(10);
   const [orePermessi, setOrePermessi] = useState(16);
@@ -67,48 +70,48 @@ export default function FeriePermessi({ lang = 'it' }: { lang?: Lang }) {
       {/* Input Section */}
       <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-          Inserisci i tuoi dati
+          {tr("Inserisci i tuoi dati", "Your details")}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <CampoInput
             lang={lang}
-            label="RAL (Retribuzione Annua Lorda)"
+            label={tr("RAL (Retribuzione Annua Lorda)", "RAL (gross annual salary)")}
             value={ral}
             onChange={setRal}
             min={0}
             max={300_000}
             suffix="€"
-            helpText="Il tuo stipendio lordo annuale"
+            helpText={tr("Il tuo stipendio lordo annuale", "Your gross salary for the year")}
           />
           <CampoInput
             lang={lang}
-            label="Giorni ferie non godute"
+            label={tr("Giorni ferie non godute", "Unused holiday days")}
             value={giorniFerie}
             onChange={(v) => setGiorniFerie(Math.max(0, Math.round(v)))}
             min={0}
             max={60}
-            helpText="Giorni lavorativi di ferie residue"
+            helpText={tr("Giorni lavorativi di ferie residue", "Working days of holiday still owed to you")}
           />
           <CampoInput
             lang={lang}
-            label="Ore permessi non goduti"
+            label={tr("Ore permessi non goduti", "Unused leave hours")}
             value={orePermessi}
             onChange={(v) => setOrePermessi(Math.max(0, Math.round(v)))}
             min={0}
             max={200}
             suffix="h"
-            helpText="Ore di ROL/ex festività residue"
+            helpText={tr("Ore di ROL/ex festività residue", "Remaining ROL / ex-festività hours")}
           />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
           <CampoInput
             lang={lang}
-            label="Ore settimanali"
+            label={tr("Ore settimanali", "Hours per week")}
             value={oreSettimanali}
             onChange={(v) => setOreSettimanali(Math.max(1, Math.round(v)))}
             min={1}
             max={48}
-            helpText="Default: 40 ore (full-time)"
+            helpText={tr("Default: 40 ore (full-time)", "Default: 40 hours (full time)")}
           />
           <SelettoreMensilita lang={lang} value={mensilita} onChange={setMensilita} />
         </div>
@@ -121,24 +124,24 @@ export default function FeriePermessi({ lang = 'it' }: { lang?: Lang }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-                Importo lordo totale
+                {tr("Importo lordo totale", "Total gross amount")}
               </p>
               <p className="text-3xl sm:text-4xl font-bold text-brand tracking-tight leading-tight">
                 {formatCurrency(risultato.lordoTotale)}
               </p>
               <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                Ferie: {formatCurrency(risultato.lordoFerie)} + Permessi: {formatCurrency(risultato.lordoPermessi)}
+                {tr('Ferie', 'Holiday')}: {formatCurrency(risultato.lordoFerie)} + {tr('Permessi', 'Leave')}: {formatCurrency(risultato.lordoPermessi)}
               </p>
             </div>
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-                Netto stimato in busta
+                {tr("Netto stimato in busta", "Estimated take-home")}
               </p>
               <p className="text-3xl sm:text-4xl font-bold text-green-600 dark:text-green-400 tracking-tight leading-tight">
                 {formatCurrency(risultato.nettoStimato)}
               </p>
               <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                Al netto di INPS e IRPEF (stima)
+                {tr("Al netto di INPS e IRPEF (stima)", "After INPS and IRPEF (estimate)")}
               </p>
             </div>
           </div>
@@ -146,24 +149,24 @@ export default function FeriePermessi({ lang = 'it' }: { lang?: Lang }) {
           {/* Rate Reference */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Retribuzione giornaliera</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{tr("Retribuzione giornaliera", "Daily pay")}</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(risultato.retribuzioneGiornaliera)}</p>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">RAL / {mensilita} / 26</p>
             </div>
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Retribuzione oraria</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{tr("Retribuzione oraria", "Hourly pay")}</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(risultato.retribuzioneOraria)}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Giornaliera / {formatNumber(oreSettimanali / 5)} ore</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{tr('Giornaliera', 'Daily')} / {formatNumber(oreSettimanali / 5)} {tr('ore', 'hours')}</p>
             </div>
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Lordo ferie</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{tr("Lordo ferie", "Holiday pay (gross)")}</p>
               <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{formatCurrency(risultato.lordoFerie)}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{giorniFerie} giorni</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{giorniFerie} {tr('giorni', 'days')}</p>
             </div>
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Lordo permessi</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{tr("Lordo permessi", "Leave pay (gross)")}</p>
               <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">{formatCurrency(risultato.lordoPermessi)}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{orePermessi} ore</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{orePermessi} {tr('ore', 'hours')}</p>
             </div>
           </div>
 
@@ -171,15 +174,15 @@ export default function FeriePermessi({ lang = 'it' }: { lang?: Lang }) {
           {risultato.lordoTotale > 0 && (
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-                Composizione dell'importo lordo
+                {tr("Composizione dell'importo lordo", "What the gross amount is made of")}
               </h3>
               <BarraScomposizione
                 lang={lang}
                 total={risultato.lordoTotale}
                 items={[
-                  { label: 'Netto stimato', value: risultato.nettoStimato, color: '#22c55e' },
-                  { label: 'INPS (9,19%)', value: risultato.inpsDipendente, color: '#E63946' },
-                  { label: 'IRPEF stimata', value: risultato.irpefStimata, color: '#f59e0b' },
+                  { label: tr("Netto stimato", "Estimated net"), value: risultato.nettoStimato, color: '#22c55e' },
+                  { label: tr('INPS (9,19%)', 'INPS (9.19%)'), value: risultato.inpsDipendente, color: '#E63946' },
+                  { label: tr("IRPEF stimata", "Estimated IRPEF"), value: risultato.irpefStimata, color: '#f59e0b' },
                 ]}
               />
             </div>
@@ -188,53 +191,53 @@ export default function FeriePermessi({ lang = 'it' }: { lang?: Lang }) {
           {/* Detail Table */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-              Calcolo dettagliato
+              {tr("Calcolo dettagliato", "Step by step")}
             </h3>
             <div className="space-y-1">
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
                 <div>
-                  <span className="text-gray-900 dark:text-white font-medium">indennità ferie non godute</span>
+                  <span className="text-gray-900 dark:text-white font-medium">{tr("indennità ferie non godute", "Pay for unused holiday")}</span>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {formatCurrency(risultato.retribuzioneGiornaliera)} x {giorniFerie} giorni
+                    {formatCurrency(risultato.retribuzioneGiornaliera)} x {giorniFerie} {tr('giorni', 'days')}
                   </p>
                 </div>
                 <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(risultato.lordoFerie)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
                 <div>
-                  <span className="text-gray-900 dark:text-white font-medium">indennità permessi non goduti</span>
+                  <span className="text-gray-900 dark:text-white font-medium">{tr("indennità permessi non goduti", "Pay for unused leave")}</span>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {formatCurrency(risultato.retribuzioneOraria)} x {orePermessi} ore
+                    {formatCurrency(risultato.retribuzioneOraria)} x {orePermessi} {tr('ore', 'hours')}
                   </p>
                 </div>
                 <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(risultato.lordoPermessi)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-gray-200 dark:border-gray-700 font-medium">
-                <span className="text-gray-900 dark:text-white">Totale lordo</span>
+                <span className="text-gray-900 dark:text-white">{tr("Totale lordo", "Total gross")}</span>
                 <span className="text-lg font-bold text-gray-900 dark:text-white">{formatCurrency(risultato.lordoTotale)}</span>
               </div>
 
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
                 <div>
-                  <span className="text-gray-600 dark:text-gray-400">Contributi INPS dipendente (9,19%)</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("Contributi INPS dipendente (9,19%)", "Employee INPS contributions (9.19%)")}</span>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {formatCurrency(risultato.lordoTotale)} x 9,19%
+                    {formatCurrency(risultato.lordoTotale)} x {tr('9,19%', '9.19%')}
                   </p>
                 </div>
                 <span className="font-semibold text-red-600 dark:text-red-400">- {formatCurrency(risultato.inpsDipendente)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
                 <div>
-                  <span className="text-gray-600 dark:text-gray-400">IRPEF stimata (aliquota marginale)</span>
+                  <span className="text-gray-600 dark:text-gray-400">{tr("IRPEF stimata (aliquota marginale)", "Estimated IRPEF (marginal rate)")}</span>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Tassazione ordinaria sull'imponibile
+                    {tr("Tassazione ordinaria sull'imponibile", "Taxed as ordinary income")}
                   </p>
                 </div>
                 <span className="font-semibold text-red-600 dark:text-red-400">- {formatCurrency(risultato.irpefStimata)}</span>
               </div>
 
               <div className="flex justify-between items-center py-4 bg-green-50 dark:bg-green-900/20 -mx-6 px-6 rounded-lg mt-2">
-                <span className="font-bold text-gray-900 dark:text-white">Netto stimato in busta</span>
+                <span className="font-bold text-gray-900 dark:text-white">{tr("Netto stimato in busta", "Estimated take-home")}</span>
                 <span className="text-xl font-bold text-green-600 dark:text-green-400">{formatCurrency(risultato.nettoStimato)}</span>
               </div>
             </div>
@@ -248,13 +251,17 @@ export default function FeriePermessi({ lang = 'it' }: { lang?: Lang }) {
               </svg>
               <div>
                 <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
-                  Nota importante sulla tassazione
+                  {tr("Nota importante sulla tassazione", "How this payment is taxed")}
                 </p>
                 <p className="mt-1 text-sm text-amber-700 dark:text-amber-400">
-                  L'indennità per ferie e permessi non goduti è soggetta a <strong>tassazione ordinaria</strong> (non
+                  {lang === 'en' ? (
+                    <>Pay for unused holiday and leave is taxed as <strong>ordinary income</strong> (not separately), under art. 51 of the TUIR. It is added to that month's income and IRPEF is charged at your marginal rate. The final net amount can change with the year-end tax adjustment.</>
+                  ) : (
+                    <>L'indennità per ferie e permessi non goduti è soggetta a <strong>tassazione ordinaria</strong> (non
                   separata), come stabilito dall'art. 51 del TUIR. Viene quindi cumulata con il reddito del mese in
                   cui viene erogata, e l'IRPEF viene calcolata sulla base dell'aliquota marginale del lavoratore.
-                  L'importo netto effettivo può variare in base al conguaglio fiscale di fine anno.
+                  L'importo netto effettivo può variare in base al conguaglio fiscale di fine anno.</>
+                  )}
                 </p>
               </div>
             </div>

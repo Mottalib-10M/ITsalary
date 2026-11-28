@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import CampoInput from '../ui/CampoInput';
 import { calcolaPagaOraria, calcolaStipendio } from '../../lib/irpef-engine';
 import { formatCurrency, formatNumber } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { formatCurrency as formatCurrencyLocale } from '../../lib/format';
 import type { Lang } from '../../i18n/types';
 import { t } from '../../i18n/index';
@@ -9,6 +10,8 @@ import { t } from '../../i18n/index';
 const RAL_CONFRONTO = [20_000, 25_000, 30_000, 35_000, 40_000, 45_000, 50_000, 60_000, 70_000, 80_000];
 
 export default function PagaOraria({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatNumber } = formatters(lang);
   const [ral, setRal] = useState(30_000);
   const [oreSettimanali, setOreSettimanali] = useState(40);
   const [settimaneAnno, setSettimaneAnno] = useState(52);
@@ -100,7 +103,7 @@ export default function PagaOraria({ lang = 'it' }: { lang?: Lang }) {
       {/* Mode Selector */}
       <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-          Scegli la modalità di calcolo
+          {tr("Scegli la modalità di calcolo", "What do you want to work out?")}
         </h2>
 
         <div className="flex gap-4 mb-6">
@@ -118,10 +121,10 @@ export default function PagaOraria({ lang = 'it' }: { lang?: Lang }) {
               'text-sm font-semibold',
               modalita === 'da-ral' ? 'text-brand' : 'text-gray-900 dark:text-white',
             ].join(' ')}>
-              Da RAL a paga oraria
+              {tr("Da RAL a paga oraria", "From RAL to hourly pay")}
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-              Inserisci la RAL per calcolare la tariffa oraria
+              {tr("Inserisci la RAL per calcolare la tariffa oraria", "Enter the RAL to get the hourly rate")}
             </p>
           </button>
           <button
@@ -138,10 +141,10 @@ export default function PagaOraria({ lang = 'it' }: { lang?: Lang }) {
               'text-sm font-semibold',
               modalita === 'da-oraria' ? 'text-brand' : 'text-gray-900 dark:text-white',
             ].join(' ')}>
-              Da paga oraria a RAL
+              {tr("Da paga oraria a RAL", "From hourly pay to RAL")}
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-              Inserisci la tariffa oraria per calcolare la RAL equivalente
+              {tr("Inserisci la tariffa oraria per calcolare la RAL equivalente", "Enter an hourly rate to get the equivalent RAL")}
             </p>
           </button>
         </div>
@@ -149,43 +152,43 @@ export default function PagaOraria({ lang = 'it' }: { lang?: Lang }) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {modalita === 'da-ral' ? (
             <CampoInput
-              label="RAL (Retribuzione Annua Lorda)"
+              label={tr("RAL (Retribuzione Annua Lorda)", "RAL (gross annual salary)")}
               value={ral}
               onChange={setRal}
               min={0}
               max={300_000}
               suffix="€"
-              helpText="Il tuo stipendio lordo annuale"
+              helpText={tr("Il tuo stipendio lordo annuale", "Your gross salary for the year")}
               lang={lang}
             />
           ) : (
             <CampoInput
-              label="Tariffa oraria lorda"
+              label={tr("Tariffa oraria lorda", "Gross hourly rate")}
               value={tariffa}
               onChange={setTariffa}
               min={0}
               max={500}
               suffix="€/h"
-              helpText="La tua paga oraria lorda"
+              helpText={tr("La tua paga oraria lorda", "Your gross pay per hour")}
               lang={lang}
             />
           )}
           <CampoInput
-            label="Ore settimanali"
+            label={tr("Ore settimanali", "Hours per week")}
             value={oreSettimanali}
             onChange={(v) => setOreSettimanali(Math.max(1, Math.round(v)))}
             min={1}
             max={60}
-            helpText="Default: 40 ore (full-time)"
+            helpText={tr("Default: 40 ore (full-time)", "Default: 40 hours (full time)")}
             lang={lang}
           />
           <CampoInput
-            label="Settimane lavorative/anno"
+            label={tr("Settimane lavorative/anno", "Working weeks per year")}
             value={settimaneAnno}
             onChange={(v) => setSettimaneAnno(Math.max(1, Math.round(v)))}
             min={1}
             max={52}
-            helpText="Default: 52 settimane"
+            helpText={tr("Default: 52 settimane", "Default: 52 weeks")}
             lang={lang}
           />
         </div>
@@ -196,43 +199,43 @@ export default function PagaOraria({ lang = 'it' }: { lang?: Lang }) {
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Lordo orario</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{tr("Lordo orario", "Gross per hour")}</p>
               <p className="text-2xl font-bold text-brand">{formatCurrency(risultato.lordoOrario)}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">per ora lavorata</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{tr("per ora lavorata", "per hour worked")}</p>
             </div>
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Netto orario</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{tr("Netto orario", "Net per hour")}</p>
               <p className="text-2xl font-bold text-green-600 dark:text-green-400">{formatCurrency(risultato.nettoOrario)}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">stima (rif. Lombardia)</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{tr("stima (rif. Lombardia)", "estimate (Lombardy as reference)")}</p>
             </div>
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Ore annue totali</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{tr("Ore annue totali", "Total hours per year")}</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatNumber(risultato.oreAnnue)}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{oreSettimanali}h/sett x {settimaneAnno} sett</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{oreSettimanali}{tr('h/sett', ' h/week')} x {settimaneAnno} {tr('sett', 'weeks')}</p>
             </div>
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
-              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">RAL equivalente</p>
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">{tr("RAL equivalente", "Equivalent RAL")}</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(risultato.ral)}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">netto: {formatCurrency(risultato.nettoMensile)}/mese</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{tr('netto', 'net')}: {formatCurrency(risultato.nettoMensile)}{tr('/mese', '/month')}</p>
             </div>
           </div>
 
           {/* Comparison Table */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-              Tabella di confronto per livelli RAL
+              {tr("Tabella di confronto per livelli RAL", "Comparison across RAL levels")}
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-              Basata su {oreSettimanali} ore/settimana e {settimaneAnno} settimane/anno ({formatNumber(oreSettimanali * settimaneAnno)} ore totali)
+              {lang === 'en' ? <>Based on {oreSettimanali} hours a week and {settimaneAnno} weeks a year ({formatNumber(oreSettimanali * settimaneAnno)} hours in total)</> : <>Basata su {oreSettimanali} ore/settimana e {settimaneAnno} settimane/anno ({formatNumber(oreSettimanali * settimaneAnno)} ore totali)</>}
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-gray-200 dark:border-gray-700">
                     <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white">RAL</th>
-                    <th className="text-right py-3 px-4 font-semibold text-gray-900 dark:text-white">Lordo/ora</th>
-                    <th className="text-right py-3 px-4 font-semibold text-gray-900 dark:text-white">Netto/ora</th>
-                    <th className="text-right py-3 px-4 font-semibold text-gray-900 dark:text-white hidden sm:table-cell">Ore/anno</th>
+                    <th className="text-right py-3 px-4 font-semibold text-gray-900 dark:text-white">{tr("Lordo/ora", "Gross/hour")}</th>
+                    <th className="text-right py-3 px-4 font-semibold text-gray-900 dark:text-white">{tr("Netto/ora", "Net/hour")}</th>
+                    <th className="text-right py-3 px-4 font-semibold text-gray-900 dark:text-white hidden sm:table-cell">{tr("Ore/anno", "Hours/year")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -251,7 +254,7 @@ export default function PagaOraria({ lang = 'it' }: { lang?: Lang }) {
                           isCurrentRal ? 'font-bold text-brand' : 'font-medium text-gray-900 dark:text-white',
                         ].join(' ')}>
                           {formatCurrency(riga.ral)}
-                          {isCurrentRal && <span className="ml-2 text-xs">← tu</span>}
+                          {isCurrentRal && <span className="ml-2 text-xs">{tr("← tu", "← you")}</span>}
                         </td>
                         <td className="py-3 px-4 text-right font-medium text-gray-900 dark:text-white">
                           {formatCurrency(riga.lordoOrario)}
@@ -280,12 +283,10 @@ export default function PagaOraria({ lang = 'it' }: { lang?: Lang }) {
           </svg>
           <div>
             <p className="text-sm font-semibold text-blue-800 dark:text-blue-300">
-              Come si calcola la paga oraria?
+              {tr("Come si calcola la paga oraria?", "How is hourly pay worked out?")}
             </p>
             <p className="mt-1 text-sm text-blue-700 dark:text-blue-400">
-              La paga oraria lorda si ottiene dividendo la RAL per le ore lavorate nell'anno.
-              Il netto orario è una stima che tiene conto di INPS, IRPEF e addizionali (riferimento: Lombardia).
-              Il valore effettivo può variare in base alla regione, alle detrazioni e ad altri fattori.
+              {tr("La paga oraria lorda si ottiene dividendo la RAL per le ore lavorate nell'anno. Il netto orario è una stima che tiene conto di INPS, IRPEF e addizionali (riferimento: Lombardia). Il valore effettivo può variare in base alla regione, alle detrazioni e ad altri fattori.", "Gross hourly pay is the RAL divided by the hours worked in the year. Net hourly pay is an estimate after INPS, IRPEF and surcharges (using Lombardy as the reference). The real figure depends on your region, tax credits and other factors.")}
             </p>
           </div>
         </div>

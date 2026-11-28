@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { calcolaLordoDaNetto } from '../../lib/irpef-engine';
 import { formatCurrency, formatRate } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { formatCurrency as formatCurrencyLocale, formatPercent as formatPercentLocale } from '../../lib/format';
 import type { Lang } from '../../i18n/types';
 import { t } from '../../i18n/index';
@@ -9,6 +10,8 @@ import SelettoreRegione from '../ui/SelettoreRegione';
 import BarraScomposizione from '../ui/BarraScomposizione';
 
 export default function StipendioLordo({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatRate } = formatters(lang);
   const [nettoTarget, setNettoTarget] = useState(2_000);
   const [regione, setRegione] = useState('LOM');
   const [mensilita, setMensilita] = useState<12 | 13 | 14>(13);
@@ -82,31 +85,30 @@ export default function StipendioLordo({ lang = 'it' }: { lang?: Lang }) {
       {/* Header */}
       <div>
         <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">
-          Calcolo Stipendio Lordo da Netto
+          {tr("Calcolo Stipendio Lordo da Netto", "Work Out Your Gross Salary from Net")}
         </h2>
         <p className="mt-2 text-lg text-gray-600 dark:text-gray-400">
-          Inserisci lo stipendio netto mensile che desideri e scopri quale RAL
-          richiedere al tuo datore di lavoro.
+          {tr("Inserisci lo stipendio netto mensile che desideri e scopri quale RAL richiedere al tuo datore di lavoro.", "Enter the monthly take-home pay you want and see what RAL (gross annual salary) to ask your employer for.")}
         </p>
       </div>
 
       {/* Inputs */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <CampoInput
-          label="Netto mensile desiderato"
+          label={tr("Netto mensile desiderato", "Monthly take-home pay you want")}
           value={nettoTarget}
           onChange={handleNettoChange}
           min={0}
           max={50_000}
           step={50}
           suffix="€"
-          helpText="Lo stipendio netto che vorresti in busta paga"
+          helpText={tr("Lo stipendio netto che vorresti in busta paga", "The net figure you'd like on your payslip")}
           lang={lang}
         />
         <SelettoreRegione value={regione} onChange={handleRegioneChange} lang={lang} />
         <div className="flex flex-col gap-1.5">
           <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Mensilita
+            {tr('Mensilità', 'Payments per year')}
           </span>
           <div className="flex rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden">
             {([12, 13, 14] as const).map((m) => (
@@ -134,17 +136,17 @@ export default function StipendioLordo({ lang = 'it' }: { lang?: Lang }) {
           {/* Main result card */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
             <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-              RAL necessaria
+              {tr("RAL necessaria", "RAL you need")}
             </p>
             <p className="text-4xl sm:text-5xl font-bold text-brand tracking-tight">
               {formatCurrency(r.ral)}
             </p>
             <p className="mt-2 text-base text-gray-600 dark:text-gray-400">
-              Per ottenere circa{' '}
+              {tr('Per ottenere circa', 'To take home about')}{' '}
               <span className="font-semibold text-gray-900 dark:text-white">
-                {formatCurrency(nettoTarget)}/mese
+                {formatCurrency(nettoTarget)}{tr('/mese', '/month')}
               </span>{' '}
-              netti su {mensilita} mensilità
+              {lang === 'en' ? <>net, paid in {mensilita} instalments</> : <>netti su {mensilita} mensilità</>}
             </p>
 
             {/* Accuracy note */}
@@ -157,7 +159,7 @@ export default function StipendioLordo({ lang = 'it' }: { lang?: Lang }) {
                     : 'bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 ring-1 ring-yellow-200 dark:ring-yellow-800',
                 ].join(' ')}
               >
-                Netto effettivo: {formatCurrency(r.nettoMensile)}/mese
+                {tr('Netto effettivo', 'Actual net')}: {formatCurrency(r.nettoMensile)}{tr('/mese', '/month')}
                 {Math.abs(differenza) > 0 && (
                   <span className="ml-1 text-xs">
                     ({differenza > 0 ? '+' : ''}
@@ -171,56 +173,56 @@ export default function StipendioLordo({ lang = 'it' }: { lang?: Lang }) {
           {/* Full breakdown */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-              Dettaglio completo
+              {tr("Dettaglio completo", "Full breakdown")}
             </h2>
             <div className="space-y-3">
-              <BreakdownRow label="RAL (lordo annuo)" value={r.ral} bold />
-              <BreakdownRow
-                label="Contributi INPS dipendente (9,19%)"
+              <BreakdownRow lang={lang} label={tr("RAL (lordo annuo)", "RAL (gross annual)")} value={r.ral} bold />
+              <BreakdownRow lang={lang}
+                label={tr("Contributi INPS dipendente (9,19%)", "Employee INPS contributions (9.19%)")}
                 value={-r.contributiINPS}
               />
               <div className="border-t border-gray-100 dark:border-gray-800 pt-3">
-                <BreakdownRow
-                  label="Imponibile fiscale"
+                <BreakdownRow lang={lang}
+                  label={tr("Imponibile fiscale", "Taxable income")}
                   value={r.imponibileFiscale}
                 />
               </div>
-              <BreakdownRow label="IRPEF lorda" value={-r.irpefLorda} />
-              <BreakdownRow
-                label="Detrazioni lavoro dipendente"
+              <BreakdownRow lang={lang} label={tr("IRPEF lorda", "Gross IRPEF")} value={-r.irpefLorda} />
+              <BreakdownRow lang={lang}
+                label={tr("Detrazioni lavoro dipendente", "Employee tax credit")}
                 value={r.detrazioneLavoroDipendente}
                 highlight
               />
               {r.cuneoFiscaleDetrazione > 0 && (
-                <BreakdownRow
-                  label="Detrazione cuneo fiscale"
+                <BreakdownRow lang={lang}
+                  label={tr("Detrazione cuneo fiscale", "Cuneo fiscale tax credit")}
                   value={r.cuneoFiscaleDetrazione}
                   highlight
                 />
               )}
               <div className="border-t border-gray-100 dark:border-gray-800 pt-3">
-                <BreakdownRow label="IRPEF netta" value={-r.irpefNetta} />
+                <BreakdownRow lang={lang} label={tr("IRPEF netta", "Net IRPEF")} value={-r.irpefNetta} />
               </div>
-              <BreakdownRow
-                label="Addizionale regionale"
+              <BreakdownRow lang={lang}
+                label={tr("Addizionale regionale", "Regional surcharge")}
                 value={-r.addizionaleRegionale}
               />
-              <BreakdownRow
-                label="Addizionale comunale"
+              <BreakdownRow lang={lang}
+                label={tr("Addizionale comunale", "Municipal surcharge")}
                 value={-r.addizionaleComunale}
               />
               {r.trattamentoIntegrativo > 0 && (
-                <BreakdownRow
-                  label="Trattamento integrativo"
+                <BreakdownRow lang={lang}
+                  label={tr("Trattamento integrativo", "Trattamento integrativo (top-up bonus)")}
                   value={r.trattamentoIntegrativo}
                   highlight
                 />
               )}
               <div className="border-t-2 border-gray-200 dark:border-gray-700 pt-3">
-                <BreakdownRow label="Netto annuo" value={r.nettoAnnuo} bold />
+                <BreakdownRow lang={lang} label={tr("Netto annuo", "Net per year")} value={r.nettoAnnuo} bold />
                 <div className="mt-2">
-                  <BreakdownRow
-                    label={`Netto mensile (su ${mensilita} mensilità)`}
+                  <BreakdownRow lang={lang}
+                    label={lang === 'en' ? `Net per month (${mensilita} payments)` : `Netto mensile (su ${mensilita} mensilità)`}
                     value={r.nettoMensile}
                     bold
                   />
@@ -232,46 +234,46 @@ export default function StipendioLordo({ lang = 'it' }: { lang?: Lang }) {
           {/* Tax rates */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <StatCard
-              label="Aliquota media"
+              label={tr("Aliquota media", "Average tax rate")}
               value={formatRate(r.aliquotaMedia)}
             />
             <StatCard
-              label="Aliquota marginale"
+              label={tr("Aliquota marginale", "Marginal tax rate")}
               value={formatRate(r.aliquotaMarginale)}
             />
             <StatCard
-              label="Costo azienda"
+              label={tr("Costo azienda", "Cost to employer")}
               value={formatCurrency(r.costoAzienda)}
-              sublabel="Inclusi contributi datore"
+              sublabel={tr("Inclusi contributi datore", "Including employer contributions")}
             />
           </div>
 
           {/* Visual breakdown */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-              Scomposizione della RAL
+              {tr("Scomposizione della RAL", "How the RAL breaks down")}
             </h2>
             <BarraScomposizione
               lang={lang}
               total={r.ral}
               items={[
                 {
-                  label: 'Netto',
+                  label: tr("Netto", "Net"),
                   value: r.nettoAnnuo,
                   color: '#22C55E',
                 },
                 {
-                  label: 'INPS dipendente',
+                  label: tr("INPS dipendente", "Employee INPS"),
                   value: r.contributiINPS,
                   color: '#3B82F6',
                 },
                 {
-                  label: 'IRPEF netta',
+                  label: tr("IRPEF netta", "Net IRPEF"),
                   value: r.irpefNetta,
                   color: '#E63946',
                 },
                 {
-                  label: 'Addizionali',
+                  label: tr("Addizionali", "Surcharges"),
                   value: r.totaleAddizionali,
                   color: '#F97316',
                 },
@@ -287,11 +289,13 @@ export default function StipendioLordo({ lang = 'it' }: { lang?: Lang }) {
 // --- Sub-components ---
 
 function BreakdownRow({
+  lang = 'it',
   label,
   value,
   bold,
   highlight,
 }: {
+  lang?: Lang;
   label: string;
   value: number;
   bold?: boolean;
@@ -322,7 +326,7 @@ function BreakdownRow({
         ].join(' ')}
       >
         {value > 0 && !bold ? '+' : ''}
-        {formatCurrency(value)}
+        {formatters(lang).formatCurrency(value)}
       </span>
     </div>
   );

@@ -3,12 +3,15 @@ import CampoInput from '../ui/CampoInput';
 import SelettoreRegione from '../ui/SelettoreRegione';
 import { calcolaRegimeImpatriati } from '../../lib/irpef-engine';
 import { formatCurrency, formatRate } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { t } from '../../i18n';
 import type { Lang } from '../../i18n/types';
 
 interface Props { lang?: Lang; }
 
 export default function RegimeImpatriati({ lang = 'it' }: Props) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatRate } = formatters(lang);
   const [ral, setRal] = useState(50_000);
   const [regione, setRegione] = useState('LOM');
   const [percentualeEsenzione, setPercentualeEsenzione] = useState(50);

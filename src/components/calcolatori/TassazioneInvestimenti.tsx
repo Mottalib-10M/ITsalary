@@ -3,6 +3,7 @@ import CampoInput from '../ui/CampoInput';
 import { calcolaTassazioneInvestimenti } from '../../lib/finanz-engine';
 import type { InputTassazioneInvestimenti } from '../../lib/finanz-engine';
 import { formatCurrency, formatPercent } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { t } from '../../i18n';
 import type { Lang } from '../../i18n/types';
 
@@ -27,6 +28,8 @@ const STRUMENTI_EN: { value: InputTassazioneInvestimenti['tipoStrumento']; label
 interface Props { lang?: Lang; }
 
 export default function TassazioneInvestimenti({ lang = 'it' }: Props) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatPercent } = formatters(lang);
   const [capitaleInvestito, setCapitaleInvestito] = useState(50_000);
   const [valoreAttuale, setValoreAttuale] = useState(65_000);
   const [tipoStrumento, setTipoStrumento] = useState<InputTassazioneInvestimenti['tipoStrumento']>('azioni_etf');

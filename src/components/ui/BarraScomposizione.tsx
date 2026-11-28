@@ -1,4 +1,5 @@
 import { formatNumber } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { useState } from 'react';
 import { formatCurrency as formatCurrencyIt, formatPercent as formatPercentIt } from '../../lib/format-it';
 import { formatCurrency as formatCurrencyLocale, formatPercent as formatPercentLocale } from '../../lib/format';
@@ -22,6 +23,7 @@ export default function BarraScomposizione({
   lang = 'it',
 }: BarraScomposizioneProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const { formatNumber } = formatters(lang);
   const fmtCurrency = (v: number) => lang === 'it' ? formatCurrencyIt(v) : formatCurrencyLocale(v, 'en');
   const fmtPercent = (v: number) => lang === 'it' ? formatPercentIt(v) : formatPercentLocale(v, 'en');
 

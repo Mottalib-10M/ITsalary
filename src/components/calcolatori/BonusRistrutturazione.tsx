@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import CampoInput from '../ui/CampoInput';
 import { calcolaBonusRistrutturazione } from '../../lib/finanz-engine';
 import { formatCurrency, formatPercent } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import type { Lang } from '../../i18n/types';
 
 /** Bonus types with their deduction %, ceiling, and duration */
@@ -32,7 +33,32 @@ function stimaIRPEFAnnua(ral: number): number {
   return irpef;
 }
 
+const LABEL_EN: Record<string, string> = {
+  "Ristrutturazione 50%": "Renovation 50%",
+  "Ristrutturazione 36%": "Renovation 36%",
+  "Ecobonus 50%": "Ecobonus 50%",
+  "Ecobonus 65%": "Ecobonus 65%",
+  "Sismabonus 70%": "Sismabonus 70%",
+  "Sismabonus 80%": "Sismabonus 80%",
+  "Sismabonus 85%": "Sismabonus 85%",
+  "Bonus mobili 50%": "Furniture bonus 50%",
+  "Bonus verde 36%": "Green bonus 36%"
+};
+const DETT_EN: Record<string, string> = {
+  "prima casa": "main home",
+  "altri immobili": "other properties",
+  "infissi, caldaie, schermature": "windows, boilers, shading",
+  "cappotto, pompa di calore": "external insulation, heat pump",
+  "riduzione di 1 classe di rischio": "lowers the risk class by 1",
+  "riduzione di 2 classi di rischio": "lowers the risk class by 2",
+  "parti comuni, 2 classi di rischio": "shared parts, 2 risk classes",
+  "con ristrutturazione in corso": "alongside an ongoing renovation",
+  "giardini, terrazze": "gardens, terraces"
+};
+
 export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatPercent } = formatters(lang);
   const [costoLavori, setCostoLavori] = useState(40_000);
   const [tipoBonusIdx, setTipoBonusIdx] = useState(0);
   const [ral, setRal] = useState(35_000);
@@ -64,7 +90,7 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
       <div className="space-y-6 colonna-parametri">
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
-            Parametri del bonus
+            {tr("Parametri del bonus", "Bonus details")}
           </h2>
 
           <div className="space-y-4">
@@ -74,7 +100,7 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
                 htmlFor="tipo-bonus"
                 className="text-sm font-medium text-gray-700 dark:text-gray-300"
               >
-                Tipo di bonus edilizio
+                {tr("Tipo di bonus edilizio", "Type of building bonus")}
               </label>
               <select
                 id="tipo-bonus"
@@ -84,19 +110,19 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
               >
                 {TIPI_BONUS.map((b, i) => (
                   <option key={b.id} value={i}>
-                    {b.label}
+                    {lang === 'en' ? LABEL_EN[b.label] ?? b.label : b.label}
                   </option>
                 ))}
               </select>
               {/* Libellé court dans la liste (entier même à 320 px), détail sous la liste */}
               <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
-                {tipoSelezionato.dettaglio}
+                {lang === 'en' ? DETT_EN[tipoSelezionato.dettaglio] ?? tipoSelezionato.dettaglio : tipoSelezionato.dettaglio}
               </p>
             </div>
 
             <CampoInput
               lang={lang}
-              label="Costo totale dei lavori"
+              label={tr("Costo totale dei lavori", "Total cost of the work")}
               value={costoLavori}
               onChange={setCostoLavori}
               min={0}
@@ -108,26 +134,26 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
             {/* Tetto massimo (auto-filled, read-only display) */}
             <div className="flex flex-col gap-1.5">
               <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Tetto massimo di spesa
+                {tr("Tetto massimo di spesa", "Spending cap")}
               </span>
               <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 py-2.5 px-3 text-sm font-medium text-gray-700 dark:text-gray-300 text-right">
                 {formatCurrency(tipoSelezionato.tetto)}
               </div>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                Detrazione in {tipoSelezionato.anni} quote annuali
+                {lang === 'en' ? <>Credit spread over {tipoSelezionato.anni} yearly instalments</> : <>Detrazione in {tipoSelezionato.anni} quote annuali</>}
               </p>
             </div>
 
             <CampoInput
               lang={lang}
-              label="RAL (Reddito Annuo Lordo)"
+              label={tr("RAL (Reddito Annuo Lordo)", "RAL (gross annual income)")}
               value={ral}
               onChange={setRal}
               min={0}
               max={500_000}
               step={1000}
               prefix="€"
-              helpText="Serve per stimare la capienza IRPEF annua"
+              helpText={tr("Serve per stimare la capienza IRPEF annua", "Used to check you have enough IRPEF each year to use the credit")}
             />
           </div>
         </div>
@@ -138,7 +164,7 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
         {/* Detrazione totale prominente */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
           <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-            Detrazione totale
+            {tr("Detrazione totale", "Total tax credit")}
           </p>
           <p className="text-4xl sm:text-5xl font-bold text-brand tracking-tight leading-tight">
             {formatCurrency(risultato.importoDetraibile)}
@@ -146,16 +172,16 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
 
           <div className="mt-6 grid grid-cols-2 gap-4 border-t border-gray-200 dark:border-gray-700 pt-5">
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Detrazione annua</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("Detrazione annua", "Credit per year")}</p>
               <p className="text-lg font-semibold text-gray-900 dark:text-white">
                 {formatCurrency(risultato.detrazioneAnnua)}
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                per {tipoSelezionato.anni} anni
+                {lang === 'en' ? <>for {tipoSelezionato.anni} years</> : <>per {tipoSelezionato.anni} anni</>}
               </p>
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Risparmio annuo effettivo</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("Risparmio annuo effettivo", "Actual saving per year")}</p>
               <p className="text-lg font-semibold text-green-600 dark:text-green-400">
                 {formatCurrency(risultato.risparmiAnnuoEffettivo)}
               </p>
@@ -170,24 +196,24 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
                 style={{
                   width: `${costoLavori > 0 ? (risultato.risparmiTotale / costoLavori) * 100 : 0}%`,
                 }}
-                title="Risparmio fiscale"
+                title={tr("Risparmio fiscale", "Tax saving")}
               />
               <div
                 className="bg-brand transition-all duration-500"
                 style={{
                   width: `${costoLavori > 0 ? (risultato.costoEffettivo / costoLavori) * 100 : 0}%`,
                 }}
-                title="Costo effettivo"
+                title={tr("Costo effettivo", "Real cost")}
               />
             </div>
             <div className="mt-2 flex justify-between text-xs text-gray-500 dark:text-gray-400">
               <span className="flex items-center gap-1.5">
                 <span className="inline-block h-2.5 w-2.5 rounded-sm bg-green-500 dark:bg-green-400" />
-                Risparmio: {formatCurrency(risultato.risparmiTotale)}
+                {tr("Risparmio", "Saving")}: {formatCurrency(risultato.risparmiTotale)}
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="inline-block h-2.5 w-2.5 rounded-sm bg-brand" />
-                Costo reale: {formatCurrency(Math.max(0, risultato.costoEffettivo))}
+                {tr("Costo reale", "Real cost")}: {formatCurrency(Math.max(0, risultato.costoEffettivo))}
               </span>
             </div>
           </div>
@@ -196,39 +222,39 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
         {/* Riepilogo dettagliato */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-            Riepilogo dettagliato
+            {tr("Riepilogo dettagliato", "Breakdown")}
           </h3>
           <div className="space-y-3 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Costo totale lavori</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("Costo totale lavori", "Total cost of the work")}</span>
               <span className="font-medium text-gray-900 dark:text-white">{formatCurrency(costoLavori)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Spese ammesse (entro il tetto)</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("Spese ammesse (entro il tetto)", "Eligible spending (within the cap)")}</span>
               <span className="font-medium text-gray-900 dark:text-white">{formatCurrency(speseAmmesse)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Aliquota detrazione</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("Aliquota detrazione", "Credit rate")}</span>
               <span className="font-medium text-gray-900 dark:text-white">{formatPercent(risultato.percentualeDetrazione)}</span>
             </div>
             <div className="flex justify-between border-t border-gray-200 dark:border-gray-700 pt-3">
-              <span className="text-gray-600 dark:text-gray-400">Detrazione totale</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("Detrazione totale", "Total tax credit")}</span>
               <span className="font-semibold text-green-600 dark:text-green-400">{formatCurrency(risultato.importoDetraibile)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Quota annua ({tipoSelezionato.anni} anni)</span>
+              <span className="text-gray-600 dark:text-gray-400">{lang === 'en' ? <>Yearly instalment ({tipoSelezionato.anni} years)</> : <>Quota annua ({tipoSelezionato.anni} anni)</>}</span>
               <span className="font-medium text-gray-900 dark:text-white">{formatCurrency(risultato.detrazioneAnnua)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">IRPEF annua stimata</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("IRPEF annua stimata", "Estimated IRPEF per year")}</span>
               <span className="font-medium text-gray-900 dark:text-white">{formatCurrency(irpefAnnua)}</span>
             </div>
             <div className="flex justify-between border-t border-gray-200 dark:border-gray-700 pt-3">
-              <span className="text-gray-600 dark:text-gray-400">Risparmio totale effettivo</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("Risparmio totale effettivo", "Actual total saving")}</span>
               <span className="font-semibold text-green-600 dark:text-green-400">{formatCurrency(risultato.risparmiTotale)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Costo effettivo al netto del bonus</span>
+              <span className="text-gray-600 dark:text-gray-400">{tr("Costo effettivo al netto del bonus", "Real cost after the bonus")}</span>
               <span className="font-semibold text-brand">{formatCurrency(Math.max(0, risultato.costoEffettivo))}</span>
             </div>
           </div>
@@ -243,13 +269,17 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
               </svg>
               <div>
                 <p className="font-semibold text-amber-800 dark:text-amber-300 text-sm">
-                  Attenzione: capienza IRPEF insufficiente
+                  {tr("Attenzione: capienza IRPEF insufficiente", "Careful: not enough IRPEF to absorb the credit")}
                 </p>
                 <p className="mt-1 text-sm text-amber-700 dark:text-amber-400">
-                  La detrazione annua ({formatCurrency(risultato.detrazioneAnnua)}) supera la tua IRPEF annua stimata
+                  {lang === 'en' ? (
+                    <>The yearly credit ({formatCurrency(risultato.detrazioneAnnua)}) is more than your estimated yearly IRPEF ({formatCurrency(irpefAnnua)}). Each year you lose {formatCurrency(risultato.quotaPersa)} of credit that cannot be carried forward. The excess is neither refundable nor transferable.</>
+                  ) : (
+                    <>La detrazione annua ({formatCurrency(risultato.detrazioneAnnua)}) supera la tua IRPEF annua stimata
                   ({formatCurrency(irpefAnnua)}). Ogni anno perdi {formatCurrency(risultato.quotaPersa)} di
                   detrazione che non puoi recuperare negli anni successivi. La quota eccedente non è rimborsabile
-                  né trasferibile.
+                  né trasferibile.</>
+                  )}
                 </p>
               </div>
             </div>
@@ -265,13 +295,17 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
               </svg>
               <div>
                 <p className="font-semibold text-blue-800 dark:text-blue-300 text-sm">
-                  Tetto massimo superato
+                  {tr("Tetto massimo superato", "Spending cap exceeded")}
                 </p>
                 <p className="mt-1 text-sm text-blue-700 dark:text-blue-400">
-                  Il costo dei lavori ({formatCurrency(costoLavori)}) supera il tetto massimo
+                  {lang === 'en' ? (
+                    <>The cost of the work ({formatCurrency(costoLavori)}) is above the {formatCurrency(tipoSelezionato.tetto)} cap. The credit only covers spending up to the legal limit, so the excess ({formatCurrency(costoLavori - tipoSelezionato.tetto)}) is entirely yours to pay.</>
+                  ) : (
+                    <>Il costo dei lavori ({formatCurrency(costoLavori)}) supera il tetto massimo
                   di {formatCurrency(tipoSelezionato.tetto)}. La detrazione si applica solo
                   fino al limite previsto dalla normativa. La parte eccedente
-                  ({formatCurrency(costoLavori - tipoSelezionato.tetto)}) resta interamente a tuo carico.
+                  ({formatCurrency(costoLavori - tipoSelezionato.tetto)}) resta interamente a tuo carico.</>
+                  )}
                 </p>
               </div>
             </div>
@@ -281,16 +315,16 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
         {/* Piano detrazioni annuali */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-            Piano delle detrazioni annuali
+            {tr("Piano delle detrazioni annuali", "Year-by-year credits")}
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-gray-200 dark:border-gray-700 text-left text-gray-500 dark:text-gray-400">
-                  <th className="pb-2 pr-3 font-medium">Anno</th>
-                  <th className="pb-2 pr-3 font-medium text-right">Detrazione</th>
-                  <th className="pb-2 pr-3 font-medium text-right">Effettivo</th>
-                  <th className="pb-2 font-medium text-right">Cumulato</th>
+                  <th className="pb-2 pr-3 font-medium">{tr("Anno", "Year")}</th>
+                  <th className="pb-2 pr-3 font-medium text-right">{tr("Detrazione", "Credit")}</th>
+                  <th className="pb-2 pr-3 font-medium text-right">{tr("Effettivo", "Actually used")}</th>
+                  <th className="pb-2 font-medium text-right">{tr("Cumulato", "Running total")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -300,7 +334,7 @@ export default function BonusRistrutturazione({ lang = 'it' }: { lang?: Lang }) 
                   const cumulato = effettivo * anno;
                   return (
                     <tr key={anno} className="text-gray-700 dark:text-gray-300">
-                      <td className="py-1.5 pr-3">Anno {anno}</td>
+                      <td className="py-1.5 pr-3">{tr('Anno', 'Year')} {anno}</td>
                       <td className="py-1.5 pr-3 text-right">{formatCurrency(risultato.detrazioneAnnua)}</td>
                       <td className="py-1.5 pr-3 text-right text-green-600 dark:text-green-400">
                         {formatCurrency(effettivo)}

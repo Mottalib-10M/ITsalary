@@ -2,9 +2,12 @@ import { useState, useMemo } from 'react';
 import CampoInput from '../ui/CampoInput';
 import { calcolaMutuo } from '../../lib/finanz-engine';
 import { formatCurrency, formatNumber, formatPercent } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import type { Lang } from '../../i18n/types';
 
 export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatNumber, formatPercent } = formatters(lang);
   const [importo, setImporto] = useState(200_000);
   const [tassoPercent, setTassoPercent] = useState(3.5);
   const [durataAnni, setDurataAnni] = useState(25);
@@ -68,13 +71,13 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
       <div className="space-y-6">
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
-            Parametri del mutuo
+            {tr("Parametri del mutuo", "Mortgage details")}
           </h2>
 
           <div className="space-y-4">
             <CampoInput
               lang={lang}
-              label="Importo del prestito"
+              label={tr("Importo del prestito", "Loan amount")}
               value={importo}
               onChange={setImporto}
               min={1000}
@@ -85,7 +88,7 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
 
             <CampoInput
               lang={lang}
-              label="Tasso di interesse annuo"
+              label={tr("Tasso di interesse annuo", "Annual interest rate")}
               value={tassoPercent}
               onChange={setTassoPercent}
               min={0}
@@ -96,19 +99,19 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
 
             <CampoInput
               lang={lang}
-              label="Durata in anni"
+              label={tr("Durata in anni", "Term")}
               value={durataAnni}
               onChange={(v) => setDurataAnni(Math.round(v))}
               min={1}
               max={40}
               step={1}
-              suffix="anni"
+              suffix={tr("anni", "years")}
             />
 
             {/* Tipo tasso toggle */}
             <div className="flex flex-col gap-1.5">
               <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Tipo di tasso
+                {tr("Tipo di tasso", "Rate type")}
               </span>
               <div className="flex rounded-lg border border-gray-300 dark:border-gray-600 overflow-hidden">
                 <button
@@ -121,7 +124,7 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
                       : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800',
                   ].join(' ')}
                 >
-                  Fisso
+                  {tr("Fisso", "Fixed")}
                 </button>
                 <button
                   type="button"
@@ -133,13 +136,12 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
                       : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800',
                   ].join(' ')}
                 >
-                  Variabile
+                  {tr("Variabile", "Variable")}
                 </button>
               </div>
               {tipoTasso === 'variabile' && (
                 <p className="text-xs text-amber-600 dark:text-amber-400">
-                  Con tasso variabile la rata potrebbe cambiare nel tempo. Il calcolo
-                  mostra la rata iniziale.
+                  {tr('Con tasso variabile la rata potrebbe cambiare nel tempo. Il calcolo mostra la rata iniziale.', 'With a variable rate the payment can change over time. This shows the starting payment.')}
                 </p>
               )}
             </div>
@@ -152,7 +154,7 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
         {/* Rata mensile prominente */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
           <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-            Rata mensile
+            {tr("Rata mensile", "Monthly payment")}
           </p>
           <p className="text-4xl sm:text-5xl font-bold text-brand tracking-tight leading-tight">
             {formatCurrency(risultato.rataMensile)}
@@ -160,13 +162,13 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
 
           <div className="mt-6 grid grid-cols-2 gap-4 border-t border-gray-200 dark:border-gray-700 pt-5">
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Totale interessi</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("Totale interessi", "Total interest")}</p>
               <p className="text-lg font-semibold text-gray-900 dark:text-white">
                 {formatCurrency(risultato.totaleInteressi)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Totale pagato</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("Totale pagato", "Total repaid")}</p>
               <p className="text-lg font-semibold text-gray-900 dark:text-white">
                 {formatCurrency(risultato.totalePagato)}
               </p>
@@ -181,24 +183,24 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
                 style={{
                   width: `${(importo / risultato.totalePagato) * 100}%`,
                 }}
-                title="Capitale"
+                title={tr("Capitale", "Principal")}
               />
               <div
                 className="bg-amber-400 dark:bg-amber-500 transition-all duration-500"
                 style={{
                   width: `${(risultato.totaleInteressi / risultato.totalePagato) * 100}%`,
                 }}
-                title="Interessi"
+                title={tr("Interessi", "Interest")}
               />
             </div>
             <div className="mt-2 flex justify-between text-xs text-gray-500 dark:text-gray-400">
               <span className="flex items-center gap-1.5">
                 <span className="inline-block h-2.5 w-2.5 rounded-sm bg-brand" />
-                Capitale: {formatPercent(importo / risultato.totalePagato)}
+                {tr('Capitale', 'Principal')}: {formatPercent(importo / risultato.totalePagato)}
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="inline-block h-2.5 w-2.5 rounded-sm bg-amber-400 dark:bg-amber-500" />
-                Interessi: {formatPercent(risultato.totaleInteressi / risultato.totalePagato)}
+                {tr('Interessi', 'Interest')}: {formatPercent(risultato.totaleInteressi / risultato.totalePagato)}
               </span>
             </div>
           </div>
@@ -207,7 +209,7 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
         {/* Chart: quota capitale vs quota interessi per anno */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-            Evoluzione quota capitale e interessi
+            {tr("Evoluzione quota capitale e interessi", "Principal and interest by year")}
           </h3>
           <div className="space-y-1.5 max-h-80 overflow-y-auto pr-1">
             {annuali.map((a) => {
@@ -216,18 +218,18 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
               return (
                 <div key={a.anno} className="flex items-center gap-2 text-xs">
                   <span className="w-10 text-right text-gray-500 dark:text-gray-400 shrink-0">
-                    A{a.anno}
+                    {tr('A', 'Y')}{a.anno}
                   </span>
                   <div className="flex flex-1 h-4 rounded overflow-hidden bg-gray-100 dark:bg-gray-800">
                     <div
                       className="bg-brand transition-all duration-300"
                       style={{ width: capPct + '%' }}
-                      title={`Capitale: ${formatCurrency(a.quotaCapitale)}`}
+                      title={`${tr('Capitale', 'Principal')}: ${formatCurrency(a.quotaCapitale)}`}
                     />
                     <div
                       className="bg-amber-400 dark:bg-amber-500 transition-all duration-300"
                       style={{ width: intPct + '%' }}
-                      title={`Interessi: ${formatCurrency(a.quotaInteressi)}`}
+                      title={`${tr('Interessi', 'Interest')}: ${formatCurrency(a.quotaInteressi)}`}
                     />
                   </div>
                 </div>
@@ -237,11 +239,11 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
           <div className="mt-3 flex gap-4 text-xs text-gray-500 dark:text-gray-400">
             <span className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-sm bg-brand" />
-              Quota capitale
+              {tr("Quota capitale", "Principal")}
             </span>
             <span className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-sm bg-amber-400 dark:bg-amber-500" />
-              Quota interessi
+              {tr("Quota interessi", "Interest")}
             </span>
           </div>
         </div>
@@ -253,7 +255,7 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
             onClick={() => setPianoAperto(!pianoAperto)}
             className="flex w-full items-center justify-between text-sm font-semibold text-gray-900 dark:text-white"
           >
-            Piano di ammortamento
+            {tr("Piano di ammortamento", "Amortisation schedule")}
             <svg
               className={`h-5 w-5 transition-transform ${pianoAperto ? 'rotate-180' : ''}`}
               viewBox="0 0 20 20"
@@ -272,11 +274,11 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-gray-200 dark:border-gray-700 text-left text-gray-500 dark:text-gray-400">
-                    <th className="pb-2 pr-3 font-medium">Mese</th>
-                    <th className="pb-2 pr-3 font-medium text-right">Rata</th>
-                    <th className="pb-2 pr-3 font-medium text-right">Capitale</th>
-                    <th className="pb-2 pr-3 font-medium text-right">Interessi</th>
-                    <th className="pb-2 font-medium text-right">Debito residuo</th>
+                    <th className="pb-2 pr-3 font-medium">{tr("Mese", "Month")}</th>
+                    <th className="pb-2 pr-3 font-medium text-right">{tr("Rata", "Payment")}</th>
+                    <th className="pb-2 pr-3 font-medium text-right">{tr("Capitale", "Principal")}</th>
+                    <th className="pb-2 pr-3 font-medium text-right">{tr("Interessi", "Interest")}</th>
+                    <th className="pb-2 font-medium text-right">{tr("Debito residuo", "Balance")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -299,7 +301,7 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
                           colSpan={5}
                           className="py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
                         >
-                          Riepilogo annuale
+                          {tr("Riepilogo annuale", "Year-by-year summary")}
                         </td>
                       </tr>
                       {annuali.map((a) => (
@@ -307,7 +309,7 @@ export default function Mutuo({ lang = 'it' }: { lang?: Lang }) {
                           key={`anno-${a.anno}`}
                           className="text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50"
                         >
-                          <td className="py-1.5 pr-3 font-medium">Anno {a.anno}</td>
+                          <td className="py-1.5 pr-3 font-medium">{tr('Anno', 'Year')} {a.anno}</td>
                           <td className="py-1.5 pr-3 text-right">
                             {formatCurrency(a.quotaCapitale + a.quotaInteressi)}
                           </td>

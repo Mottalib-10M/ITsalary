@@ -1,4 +1,5 @@
 import { formatNumber } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { useState, useMemo } from 'react';
 import CampoInput from '../ui/CampoInput';
 import { calcolaInteresseComposto } from '../../lib/finanz-engine';
@@ -13,6 +14,8 @@ const FREQUENZE: { value: 1 | 2 | 4 | 12; label: string }[] = [
 ];
 
 export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatNumber, formatCurrency, formatPercent } = formatters(lang);
   const [capitaleIniziale, setCapitaleIniziale] = useState(10_000);
   const [tassoPercent, setTassoPercent] = useState(5);
   const [durataAnni, setDurataAnni] = useState(20);
@@ -45,13 +48,13 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
       <div className="space-y-6">
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
-            Parametri dell'investimento
+            {tr("Parametri dell'investimento", "Investment details")}
           </h2>
 
           <div className="space-y-4">
             <CampoInput
               lang={lang}
-              label="Capitale iniziale"
+              label={tr("Capitale iniziale", "Starting amount")}
               value={capitaleIniziale}
               onChange={setCapitaleIniziale}
               min={0}
@@ -62,7 +65,7 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
 
             <CampoInput
               lang={lang}
-              label="Tasso di interesse annuo"
+              label={tr("Tasso di interesse annuo", "Annual interest rate")}
               value={tassoPercent}
               onChange={setTassoPercent}
               min={0}
@@ -73,25 +76,25 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
 
             <CampoInput
               lang={lang}
-              label="Durata in anni"
+              label={tr("Durata in anni", "Number of years")}
               value={durataAnni}
               onChange={(v) => setDurataAnni(Math.round(v))}
               min={1}
               max={50}
               step={1}
-              suffix="anni"
+              suffix={tr("anni", "years")}
             />
 
             <CampoInput
               lang={lang}
-              label="Versamento periodico mensile"
+              label={tr("Versamento periodico mensile", "Monthly contribution")}
               value={versamentoMensile}
               onChange={setVersamentoMensile}
               min={0}
               max={50_000}
               step={50}
               prefix="€"
-              helpText="Importo aggiuntivo versato ogni mese"
+              helpText={tr("Importo aggiuntivo versato ogni mese", "Extra amount added every month")}
             />
 
             {/* Frequenza composta dropdown */}
@@ -100,7 +103,7 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
                 htmlFor="frequenza-composta"
                 className="text-sm font-medium text-gray-700 dark:text-gray-300"
               >
-                Frequenza di capitalizzazione
+                {tr("Frequenza di capitalizzazione", "Compounding frequency")}
               </label>
               <select
                 id="frequenza-composta"
@@ -112,7 +115,7 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
               >
                 {FREQUENZE.map((f) => (
                   <option key={f.value} value={f.value}>
-                    {f.label}
+                    {tr(f.label, ({ Annuale: 'Yearly', Semestrale: 'Every six months', Trimestrale: 'Quarterly', Mensile: 'Monthly' } as Record<string, string>)[f.label])}
                   </option>
                 ))}
               </select>
@@ -126,7 +129,7 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
         {/* Capitale finale prominente */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
           <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-            Capitale finale
+            {tr("Capitale finale", "Final balance")}
           </p>
           <p className="text-4xl sm:text-5xl font-bold text-brand tracking-tight leading-tight">
             {formatCurrency(risultato.capitaleFinale)}
@@ -134,13 +137,13 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
 
           <div className="mt-6 grid grid-cols-2 gap-4 border-t border-gray-200 dark:border-gray-700 pt-5">
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Totale versato</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("Totale versato", "Total paid in")}</p>
               <p className="text-lg font-semibold text-gray-900 dark:text-white">
                 {formatCurrency(risultato.totaleVersato)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Totale interessi</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("Totale interessi", "Total interest")}</p>
               <p className="text-lg font-semibold text-green-600 dark:text-green-400">
                 {formatCurrency(risultato.totaleInteressi)}
               </p>
@@ -166,11 +169,11 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
             <div className="mt-2 flex justify-between text-xs text-gray-500 dark:text-gray-400">
               <span className="flex items-center gap-1.5">
                 <span className="inline-block h-2.5 w-2.5 rounded-sm bg-brand" />
-                Versato: {formatPercent(risultato.totaleVersato / risultato.capitaleFinale)}
+                {tr("Versato", "Paid in")}: {formatPercent(risultato.totaleVersato / risultato.capitaleFinale)}
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="inline-block h-2.5 w-2.5 rounded-sm bg-green-500 dark:bg-green-400" />
-                Interessi: {formatPercent(risultato.totaleInteressi / risultato.capitaleFinale)}
+                {tr("Interessi", "Interest")}: {formatPercent(risultato.totaleInteressi / risultato.capitaleFinale)}
               </span>
             </div>
           </div>
@@ -179,7 +182,7 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
         {/* Chart: evoluzione nel tempo */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-            Evoluzione del capitale nel tempo
+            {tr("Evoluzione del capitale nel tempo", "How your balance grows")}
           </h3>
           <div className="space-y-1.5 max-h-80 overflow-y-auto pr-1">
             {risultato.evoluzione.map((e) => {
@@ -194,12 +197,12 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
                     <div
                       className="bg-brand transition-all duration-300"
                       style={{ width: versatoPct + '%' }}
-                      title={`Versato: ${formatCurrency(e.versato)}`}
+                      title={`${tr("Versato", "Paid in")}: ${formatCurrency(e.versato)}`}
                     />
                     <div
                       className="bg-green-500 dark:bg-green-400 transition-all duration-300"
                       style={{ width: interessiPct + '%' }}
-                      title={`Interessi: ${formatCurrency(e.interessi)}`}
+                      title={`${tr("Interessi", "Interest")}: ${formatCurrency(e.interessi)}`}
                     />
                   </div>
                   <span className="w-20 text-right text-gray-700 dark:text-gray-300 shrink-0">
@@ -212,11 +215,11 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
           <div className="mt-3 flex gap-4 text-xs text-gray-500 dark:text-gray-400">
             <span className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-sm bg-brand" />
-              Versato
+              {tr("Versato", "Paid in")}
             </span>
             <span className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-sm bg-green-500 dark:bg-green-400" />
-              Interessi maturati
+              {tr("Interessi maturati", "Interest earned")}
             </span>
           </div>
         </div>
@@ -228,7 +231,7 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
             onClick={() => setTabellaAperta(!tabellaAperta)}
             className="flex w-full items-center justify-between text-sm font-semibold text-gray-900 dark:text-white"
           >
-            Tabella evoluzione annuale
+            {tr("Tabella evoluzione annuale", "Year-by-year table")}
             <svg
               className={`h-5 w-5 transition-transform ${tabellaAperta ? 'rotate-180' : ''}`}
               viewBox="0 0 20 20"
@@ -247,10 +250,10 @@ export default function InteresseComposto({ lang = 'it' }: { lang?: Lang }) {
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-gray-200 dark:border-gray-700 text-left text-gray-500 dark:text-gray-400">
-                    <th className="pb-2 pr-3 font-medium">Anno</th>
-                    <th className="pb-2 pr-3 font-medium text-right">Totale versato</th>
-                    <th className="pb-2 pr-3 font-medium text-right">Interessi maturati</th>
-                    <th className="pb-2 font-medium text-right">Capitale totale</th>
+                    <th className="pb-2 pr-3 font-medium">{tr("Anno", "Year")}</th>
+                    <th className="pb-2 pr-3 font-medium text-right">{tr("Totale versato", "Total paid in")}</th>
+                    <th className="pb-2 pr-3 font-medium text-right">{tr("Interessi maturati", "Interest earned")}</th>
+                    <th className="pb-2 font-medium text-right">{tr("Capitale totale", "Balance")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-800">

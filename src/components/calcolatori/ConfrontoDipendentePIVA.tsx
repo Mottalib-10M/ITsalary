@@ -4,6 +4,7 @@ import SelettoreRegione from '../ui/SelettoreRegione';
 import BarraScomposizione from '../ui/BarraScomposizione';
 import { calcolaStipendio, calcolaForfettario, calcolaTFRAnnuo } from '../../lib/irpef-engine';
 import { formatCurrency, formatRate } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { t } from '../../i18n';
 import type { Lang } from '../../i18n/types';
 
@@ -30,6 +31,8 @@ const COEFFICIENTI_EN = [
 interface Props { lang?: Lang; }
 
 export default function ConfrontoDipendentePIVA({ lang = 'it' }: Props) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatRate } = formatters(lang);
   const [ral, setRal] = useState(35_000);
   const [fatturato, setFatturato] = useState(35_000);
   const [coefficienteIndex, setCoefficienteIndex] = useState(0);
@@ -229,7 +232,7 @@ export default function ConfrontoDipendentePIVA({ lang = 'it' }: Props) {
                 {formatCurrency(risultati.dipendente.nettoAnnuo)}
               </p>
               <p className="mt-2 text-base text-gray-600 dark:text-gray-400">
-                {formatCurrency(risultati.dipendente.nettoMensile)}/mese &times; 13
+                {formatCurrency(risultati.dipendente.nettoMensile)}{tr('/mese', '/month')} &times; 13
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <span className="inline-flex items-center rounded-full bg-blue-100 dark:bg-blue-900/30 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:text-blue-400">
@@ -258,7 +261,7 @@ export default function ConfrontoDipendentePIVA({ lang = 'it' }: Props) {
                 {formatCurrency(risultati.piva.nettoAnnuo)}
               </p>
               <p className="mt-2 text-base text-gray-600 dark:text-gray-400">
-                {formatCurrency(risultati.piva.nettoMensile)}/mese &times; 12
+                {formatCurrency(risultati.piva.nettoMensile)}{tr('/mese', '/month')} &times; 12
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <span className="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/30 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:text-green-400">

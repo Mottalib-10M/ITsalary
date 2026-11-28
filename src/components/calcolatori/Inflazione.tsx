@@ -2,9 +2,12 @@ import { useState, useMemo } from 'react';
 import CampoInput from '../ui/CampoInput';
 import { calcolaInflazione } from '../../lib/finanz-engine';
 import { formatCurrency, formatPercent } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import type { Lang } from '../../i18n/types';
 
 export default function Inflazione({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatPercent } = formatters(lang);
   const [importo, setImporto] = useState(1_000);
   const [tassoPercent, setTassoPercent] = useState(2);
   const [durataAnni, setDurataAnni] = useState(10);
@@ -25,43 +28,43 @@ export default function Inflazione({ lang = 'it' }: { lang?: Lang }) {
       <div className="space-y-6">
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-5">
-            Parametri dell'inflazione
+            {tr("Parametri dell'inflazione", "Inflation inputs")}
           </h2>
 
           <div className="space-y-4">
             <CampoInput
               lang={lang}
-              label="Importo odierno"
+              label={tr("Importo odierno", "Amount today")}
               value={importo}
               onChange={setImporto}
               min={1}
               max={10_000_000}
               step={100}
               prefix="€"
-              helpText="Il valore in euro che vuoi proiettare nel futuro"
+              helpText={tr("Il valore in euro che vuoi proiettare nel futuro", "The sum in euros you want to project forward")}
             />
 
             <CampoInput
               lang={lang}
-              label="Tasso di inflazione annuo"
+              label={tr("Tasso di inflazione annuo", "Annual inflation rate")}
               value={tassoPercent}
               onChange={setTassoPercent}
               min={0}
               max={30}
               step={0.1}
               suffix="%"
-              helpText="In Italia il tasso medio e intorno al 2% annuo"
+              helpText={tr("In Italia il tasso medio e intorno al 2% annuo", "In Italy the long-run average is around 2% a year")}
             />
 
             <CampoInput
               lang={lang}
-              label="Durata in anni"
+              label={tr("Durata in anni", "Number of years")}
               value={durataAnni}
               onChange={(v) => setDurataAnni(Math.round(v))}
               min={1}
               max={50}
               step={1}
-              suffix="anni"
+              suffix={tr("anni", "years")}
             />
           </div>
         </div>
@@ -72,29 +75,39 @@ export default function Inflazione({ lang = 'it' }: { lang?: Lang }) {
         {/* Valore reale prominente */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
           <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-            Potere d'acquisto tra {durataAnni} anni
+            {lang === 'en' ? <>Purchasing power in {durataAnni} years</> : <>Potere d'acquisto tra {durataAnni} anni</>}
           </p>
           <p className="text-4xl sm:text-5xl font-bold text-brand tracking-tight leading-tight">
             {formatCurrency(risultato.valoreReale)}
           </p>
 
           <p className="mt-3 text-base text-gray-600 dark:text-gray-400">
-            {formatCurrency(importo)} di oggi varranno come{' '}
-            <span className="font-semibold text-gray-900 dark:text-white">
-              {formatCurrency(risultato.valoreReale)}
-            </span>{' '}
-            tra {durataAnni} anni
+            {lang === 'en' ? (
+              <>
+                In {durataAnni} years, {formatCurrency(importo)} will only buy what{' '}
+                <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(risultato.valoreReale)}</span>{' '}
+                buys today
+              </>
+            ) : (
+              <>
+                {formatCurrency(importo)} di oggi varranno come{' '}
+                <span className="font-semibold text-gray-900 dark:text-white">
+                  {formatCurrency(risultato.valoreReale)}
+                </span>{' '}
+                tra {durataAnni} anni
+              </>
+            )}
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-4 border-t border-gray-200 dark:border-gray-700 pt-5">
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Perdita potere d'acquisto</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("Perdita potere d'acquisto", "Purchasing power lost")}</p>
               <p className="text-lg font-semibold text-red-600 dark:text-red-400">
                 -{formatCurrency(risultato.perditaPotereAcquisto)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Percentuale perdita</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{tr("Percentuale perdita", "Loss in percent")}</p>
               <p className="text-lg font-semibold text-red-600 dark:text-red-400">
                 -{formatPercent(risultato.percentualePerdita)}
               </p>
@@ -105,7 +118,7 @@ export default function Inflazione({ lang = 'it' }: { lang?: Lang }) {
         {/* Visual bar: valore reale vs perdita */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
-            Composizione del valore
+            {tr("Composizione del valore", "What your money is worth")}
           </h3>
           <div className="flex h-3 w-full overflow-hidden rounded-full">
             <div
@@ -120,11 +133,11 @@ export default function Inflazione({ lang = 'it' }: { lang?: Lang }) {
           <div className="mt-2 flex justify-between text-xs text-gray-500 dark:text-gray-400">
             <span className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-sm bg-brand" />
-              Potere d'acquisto residuo
+              {tr("Potere d'acquisto residuo", "Purchasing power left")}
             </span>
             <span className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5 rounded-sm bg-red-400 dark:bg-red-500" />
-              Perso per inflazione
+              {tr("Perso per inflazione", "Lost to inflation")}
             </span>
           </div>
         </div>
@@ -132,16 +145,16 @@ export default function Inflazione({ lang = 'it' }: { lang?: Lang }) {
         {/* Tabella evoluzione */}
         <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-            Evoluzione anno per anno
+            {tr("Evoluzione anno per anno", "Year by year")}
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-gray-200 dark:border-gray-700 text-left text-gray-500 dark:text-gray-400">
-                  <th className="pb-2 pr-3 font-medium">Anno</th>
-                  <th className="pb-2 pr-3 font-medium text-right">Valore nominale</th>
-                  <th className="pb-2 pr-3 font-medium text-right">Valore reale</th>
-                  <th className="pb-2 font-medium text-right">Perdita</th>
+                  <th className="pb-2 pr-3 font-medium">{tr("Anno", "Year")}</th>
+                  <th className="pb-2 pr-3 font-medium text-right">{tr("Valore nominale", "Face value")}</th>
+                  <th className="pb-2 pr-3 font-medium text-right">{tr("Valore reale", "Real value")}</th>
+                  <th className="pb-2 font-medium text-right">{tr("Perdita", "Loss")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800">

@@ -3,6 +3,7 @@ import CampoInput from '../ui/CampoInput';
 import BarraScomposizione from '../ui/BarraScomposizione';
 import { calcolaForfettario } from '../../lib/irpef-engine';
 import { formatCurrency, formatRate, formatNumber } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { t } from '../../i18n';
 import type { Lang } from '../../i18n/types';
 
@@ -35,6 +36,8 @@ const COEFFICIENTI_EN = [
 interface Props { lang?: Lang; }
 
 export default function Forfettari({ lang = 'it' }: Props) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatRate, formatNumber } = formatters(lang);
   const [ricavi, setRicavi] = useState(40_000);
   const [coefficienteIndex, setCoefficienteIndex] = useState(0);
   const [primiCinqueAnni, setPrimiCinqueAnni] = useState(false);
@@ -192,7 +195,7 @@ export default function Forfettari({ lang = 'it' }: Props) {
               {formatCurrency(risultato.nettoAnnuo)}
             </p>
             <p className="mt-2 text-base text-gray-600 dark:text-gray-400">
-              {formatCurrency(risultato.nettoMensile)}/mese
+              {formatCurrency(risultato.nettoMensile)}{tr('/mese', '/month')}
               <span className="mx-2 text-gray-300 dark:text-gray-600">|</span>
               {lang === 'en' ? 'Effective tax rate:' : 'Tassazione effettiva:'} {formatRate(risultato.percentualeTassazione)}
             </p>

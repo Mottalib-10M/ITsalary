@@ -3,6 +3,7 @@ import CampoInput from '../ui/CampoInput';
 import BarraScomposizione from '../ui/BarraScomposizione';
 import { calcolaIRPEF, aliquotaMarginale, calcolaContributiINPS } from '../../lib/irpef-engine';
 import { formatCurrency, formatRate } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { formatCurrency as formatCurrencyLocale, formatPercent as formatPercentLocale } from '../../lib/format';
 import type { Lang } from '../../i18n/types';
 import { t } from '../../i18n/index';
@@ -18,7 +19,20 @@ const CCNL_CON_QUATTORDICESIMA = [
   { nome: 'Chimico-farmaceutico', descrizione: 'Industria chimica e farmaceutica' },
 ];
 
+const CCNL_EN: Record<string, [string, string]> = {
+  'Commercio (Terziario)': ['Retail and services', 'Confcommercio, CCNL Commercio e Terziario'],
+  Turismo: ['Tourism', 'Hotels, bars and restaurants, travel agencies'],
+  'Banche e Credito': ['Banking and credit', 'ABI, cooperative banks'],
+  Assicurazioni: ['Insurance', 'ANIA'],
+  'Alimentari (Industria)': ['Food manufacturing', 'Food industry'],
+  'Autotrasporto e Logistica': ['Road haulage and logistics', 'Transport and shipping'],
+  'Studi professionali': ['Professional practices', 'Confprofessioni'],
+  'Chimico-farmaceutico': ['Chemicals and pharmaceuticals', 'Chemical and pharmaceutical industry'],
+};
+
 export default function Quattordicesima({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatRate } = formatters(lang);
   const [ral, setRal] = useState(30_000);
   const [mesiLavorati, setMesiLavorati] = useState(12);
   const isInitialMount = useRef(true);
@@ -84,26 +98,26 @@ export default function Quattordicesima({ lang = 'it' }: { lang?: Lang }) {
       {/* Input Section */}
       <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-          Inserisci i tuoi dati
+          {tr("Inserisci i tuoi dati", "Your details")}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <CampoInput
-            label="RAL (Retribuzione Annua Lorda)"
+            label={tr("RAL (Retribuzione Annua Lorda)", "RAL (gross annual salary)")}
             value={ral}
             onChange={setRal}
             min={0}
             max={300_000}
             suffix="€"
-            helpText="Il tuo stipendio lordo annuale"
+            helpText={tr("Il tuo stipendio lordo annuale", "Your gross salary for the year")}
             lang={lang}
           />
           <CampoInput
-            label="Mesi lavorati nell'anno"
+            label={tr("Mesi lavorati nell'anno", "Months worked this year")}
             value={mesiLavorati}
             onChange={useCallback((v: number) => setMesiLavorati(Math.min(12, Math.max(1, Math.round(v)))), [])}
             min={1}
             max={12}
-            helpText="Per la quattordicesima pro-rata (1-12)"
+            helpText={tr("Per la quattordicesima pro-rata (1-12)", "For a pro-rata 14th-month payment (1-12)")}
             lang={lang}
           />
         </div>
@@ -115,22 +129,22 @@ export default function Quattordicesima({ lang = 'it' }: { lang?: Lang }) {
           {/* Hero Result */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
             <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-              Quattordicesima netta
+              {tr("Quattordicesima netta", "Net 14th-month pay")}
             </p>
             <p className="text-4xl sm:text-5xl font-bold text-brand tracking-tight leading-tight">
               {formatCurrency(risultato.nettoQuattordicesima)}
             </p>
             <p className="mt-2 text-base text-gray-600 dark:text-gray-400">
-              Quattordicesima lorda: {formatCurrency(risultato.quattordicesimaLorda)}
+              {tr("Quattordicesima lorda", "Gross 14th-month pay")}: {formatCurrency(risultato.quattordicesimaLorda)}
               {mesiLavorati < 12 && (
                 <span className="ml-2 text-sm text-gray-500 dark:text-gray-500">
-                  (pro-rata {mesiLavorati}/12 mesi)
+                  {lang === 'en' ? <>(pro rata, {mesiLavorati} of 12 months)</> : <>(pro-rata {mesiLavorati}/12 mesi)</>}
                 </span>
               )}
             </p>
             <div className="mt-4">
               <span className="inline-flex items-center rounded-full bg-brand/10 dark:bg-brand/20 px-3 py-1 text-sm font-semibold text-brand">
-                Aliquota marginale: {formatRate(risultato.aliquotaMarginale)}
+                {tr("Aliquota marginale", "Marginal rate")}: {formatRate(risultato.aliquotaMarginale)}
               </span>
             </div>
           </div>
@@ -138,19 +152,19 @@ export default function Quattordicesima({ lang = 'it' }: { lang?: Lang }) {
           {/* Breakdown */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-              Dettaglio calcolo
+              {tr("Dettaglio calcolo", "How it's worked out")}
             </h3>
             <div className="space-y-4">
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                <span className="text-gray-600 dark:text-gray-400">Quattordicesima lorda</span>
+                <span className="text-gray-600 dark:text-gray-400">{tr("Quattordicesima lorda", "Gross 14th-month pay")}</span>
                 <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(risultato.quattordicesimaLorda)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                <span className="text-gray-600 dark:text-gray-400">Contributi INPS (9,19%)</span>
+                <span className="text-gray-600 dark:text-gray-400">{tr("Contributi INPS (9,19%)", "INPS contributions (9.19%)")}</span>
                 <span className="font-semibold text-red-600 dark:text-red-400">- {formatCurrency(risultato.inpsQuattordicesima)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                <span className="text-gray-600 dark:text-gray-400">Imponibile quattordicesima</span>
+                <span className="text-gray-600 dark:text-gray-400">{tr("Imponibile quattordicesima", "Taxable amount")}</span>
                 <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(risultato.imponibileQuattordicesima)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
@@ -158,7 +172,7 @@ export default function Quattordicesima({ lang = 'it' }: { lang?: Lang }) {
                 <span className="font-semibold text-red-600 dark:text-red-400">- {formatCurrency(risultato.irpefQuattordicesima)}</span>
               </div>
               <div className="flex justify-between items-center py-3 bg-green-50 dark:bg-green-900/20 -mx-6 px-6 rounded-lg">
-                <span className="font-semibold text-gray-900 dark:text-white">Quattordicesima netta</span>
+                <span className="font-semibold text-gray-900 dark:text-white">{tr("Quattordicesima netta", "Net 14th-month pay")}</span>
                 <span className="text-xl font-bold text-brand">{formatCurrency(risultato.nettoQuattordicesima)}</span>
               </div>
             </div>
@@ -167,13 +181,13 @@ export default function Quattordicesima({ lang = 'it' }: { lang?: Lang }) {
           {/* Visual Breakdown */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-              Composizione della quattordicesima
+              {tr("Composizione della quattordicesima", "Where your 14th-month pay goes")}
             </h3>
             <BarraScomposizione
               lang={lang}
               total={risultato.quattordicesimaLorda}
               items={[
-                { label: 'Netto', value: risultato.nettoQuattordicesima, color: '#22c55e' },
+                { label: tr("Netto", "Net"), value: risultato.nettoQuattordicesima, color: '#22c55e' },
                 { label: 'INPS', value: risultato.inpsQuattordicesima, color: '#3b82f6' },
                 { label: 'IRPEF', value: risultato.irpefQuattordicesima, color: '#E63946' },
               ]}
@@ -185,25 +199,24 @@ export default function Quattordicesima({ lang = 'it' }: { lang?: Lang }) {
       {/* CCNL Table */}
       <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-          Quali CCNL prevedono la quattordicesima?
+          {tr("Quali CCNL prevedono la quattordicesima?", "Which national contracts (CCNL) include a 14th-month payment?")}
         </h3>
         <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-          La quattordicesima non è prevista per legge ma è stabilita da alcuni contratti collettivi nazionali di lavoro (CCNL).
-          Verifica il tuo contratto per sapere se ne hai diritto.
+          {tr("La quattordicesima non è prevista per legge ma è stabilita da alcuni contratti collettivi nazionali di lavoro (CCNL). Verifica il tuo contratto per sapere se ne hai diritto.", "The law does not require a 14th-month payment; some national collective agreements (CCNL) do. Check your contract to see whether you are entitled to it.")}
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-gray-200 dark:border-gray-700">
                 <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white">CCNL</th>
-                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white">Settore</th>
+                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white">{tr("Settore", "Sector")}</th>
               </tr>
             </thead>
             <tbody>
               {CCNL_CON_QUATTORDICESIMA.map((ccnl) => (
-                <tr key={ccnl.nome} className="border-b border-gray-100 dark:border-gray-800">
-                  <td className="py-3 px-4 font-medium text-gray-900 dark:text-white">{ccnl.nome}</td>
-                  <td className="py-3 px-4 text-gray-600 dark:text-gray-400">{ccnl.descrizione}</td>
+                <tr key={lang === 'en' ? CCNL_EN[ccnl.nome]?.[0] ?? ccnl.nome : ccnl.nome} className="border-b border-gray-100 dark:border-gray-800">
+                  <td className="py-3 px-4 font-medium text-gray-900 dark:text-white">{lang === 'en' ? CCNL_EN[ccnl.nome]?.[0] ?? ccnl.nome : ccnl.nome}</td>
+                  <td className="py-3 px-4 text-gray-600 dark:text-gray-400">{lang === 'en' ? CCNL_EN[ccnl.nome]?.[1] ?? ccnl.descrizione : ccnl.descrizione}</td>
                 </tr>
               ))}
             </tbody>
@@ -219,11 +232,10 @@ export default function Quattordicesima({ lang = 'it' }: { lang?: Lang }) {
           </svg>
           <div>
             <p className="text-sm font-semibold text-blue-800 dark:text-blue-300">
-              Quando viene pagata la quattordicesima?
+              {tr("Quando viene pagata la quattordicesima?", "When is the 14th-month payment made?")}
             </p>
             <p className="mt-1 text-sm text-blue-700 dark:text-blue-400">
-              La quattordicesima viene generalmente erogata a giugno o luglio, in corrispondenza delle ferie estive.
-              Come la tredicesima, viene tassata all'aliquota marginale IRPEF senza le detrazioni da lavoro dipendente.
+              {tr("La quattordicesima viene generalmente erogata a giugno o luglio, in corrispondenza delle ferie estive. Come la tredicesima, viene tassata all'aliquota marginale IRPEF senza le detrazioni da lavoro dipendente.", "It is usually paid in June or July, ahead of the summer holidays. Like the 13th-month payment, it is taxed at your marginal IRPEF rate with no employee tax credits.")}
             </p>
           </div>
         </div>

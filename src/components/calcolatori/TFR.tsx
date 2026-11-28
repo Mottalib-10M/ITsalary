@@ -3,6 +3,7 @@ import CampoInput from '../ui/CampoInput';
 import BarraScomposizione from '../ui/BarraScomposizione';
 import { calcolaTFRAnnuo, calcolaTFRAccumulato } from '../../lib/irpef-engine';
 import { formatCurrency, formatRate, formatNumber } from '../../lib/format-it';
+import { formatters } from '../../lib/format';
 import { formatCurrency as formatCurrencyLocale, formatPercent as formatPercentLocale } from '../../lib/format';
 import type { Lang } from '../../i18n/types';
 import { t } from '../../i18n/index';
@@ -46,6 +47,8 @@ function calcolaTassazioneSeparataTFR(tfrLordo: number, anni: number): {
 }
 
 export default function TFR({ lang = 'it' }: { lang?: Lang }) {
+  const tr = (it: string, en: string) => (lang === 'en' ? en : it);
+  const { formatCurrency, formatRate, formatNumber } = formatters(lang);
   const [ral, setRal] = useState(30_000);
   const [anni, setAnni] = useState(5);
   const [tassoRivalutazione, setTassoRivalutazione] = useState(3);
@@ -121,37 +124,37 @@ export default function TFR({ lang = 'it' }: { lang?: Lang }) {
       {/* Input Section */}
       <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-          Inserisci i tuoi dati
+          {tr("Inserisci i tuoi dati", "Your details")}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <CampoInput
-            label="RAL (Retribuzione Annua Lorda)"
+            label={tr("RAL (Retribuzione Annua Lorda)", "RAL (gross annual salary)")}
             value={ral}
             onChange={setRal}
             min={0}
             max={300_000}
             suffix="€"
-            helpText="Il tuo stipendio lordo annuale"
+            helpText={tr("Il tuo stipendio lordo annuale", "Your gross salary for the year")}
             lang={lang}
           />
           <CampoInput
-            label="Anni di servizio"
+            label={tr("Anni di servizio", "Years of service")}
             value={anni}
             onChange={(v) => setAnni(Math.max(1, Math.round(v)))}
             min={1}
             max={50}
-            helpText="Numero di anni lavorati"
+            helpText={tr("Numero di anni lavorati", "How many years you have worked there")}
             lang={lang}
           />
           <CampoInput
-            label="Tasso di rivalutazione (%)"
+            label={tr("Tasso di rivalutazione (%)", "Revaluation rate (%)")}
             value={tassoRivalutazione}
             onChange={setTassoRivalutazione}
             min={0}
             max={10}
             step={0.1}
             suffix="%"
-            helpText="Default: 1,5% + 75% inflazione ISTAT"
+            helpText={tr("Default: 1,5% + 75% inflazione ISTAT", "Default: 1.5% + 75% of ISTAT inflation")}
             lang={lang}
           />
         </div>
@@ -164,24 +167,24 @@ export default function TFR({ lang = 'it' }: { lang?: Lang }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-                TFR annuo maturato
+                {tr("TFR annuo maturato", "TFR built up per year")}
               </p>
               <p className="text-3xl sm:text-4xl font-bold text-brand tracking-tight leading-tight">
                 {formatCurrency(risultato.tfrAnnuo)}
               </p>
               <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                {formatCurrency(risultato.tfrAnnuo / 12)}/mese
+                {formatCurrency(risultato.tfrAnnuo / 12)}{tr('/mese', '/month')}
               </p>
             </div>
             <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg shadow-gray-200/50 dark:shadow-black/20 p-6 sm:p-8">
               <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
-                TFR accumulato dopo {anni} ann{anni === 1 ? 'o' : 'i'}
+                {lang === 'en' ? <>TFR built up after {anni} year{anni === 1 ? '' : 's'}</> : <>TFR accumulato dopo {anni} ann{anni === 1 ? 'o' : 'i'}</>}
               </p>
               <p className="text-3xl sm:text-4xl font-bold text-brand tracking-tight leading-tight">
                 {formatCurrency(risultato.tfrAccumulato)}
               </p>
               <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                di cui rivalutazione: {formatCurrency(risultato.rivalutazioneTotale)}
+                {tr('di cui rivalutazione', 'of which revaluation')}: {formatCurrency(risultato.rivalutazioneTotale)}
               </p>
             </div>
           </div>
@@ -189,23 +192,23 @@ export default function TFR({ lang = 'it' }: { lang?: Lang }) {
           {/* Breakdown */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-              Tassazione del TFR (tassazione separata)
+              {tr("Tassazione del TFR (tassazione separata)", "How the TFR is taxed (separate taxation)")}
             </h3>
             <div className="space-y-4">
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                <span className="text-gray-600 dark:text-gray-400">TFR lordo accumulato</span>
+                <span className="text-gray-600 dark:text-gray-400">{tr("TFR lordo accumulato", "Gross TFR built up")}</span>
                 <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(risultato.tfrAccumulato)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                <span className="text-gray-600 dark:text-gray-400">Aliquota media (tassazione separata)</span>
+                <span className="text-gray-600 dark:text-gray-400">{tr("Aliquota media (tassazione separata)", "Average rate (separate taxation)")}</span>
                 <span className="font-semibold text-gray-900 dark:text-white">{formatRate(risultato.aliquotaMedia)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-gray-100 dark:border-gray-800">
-                <span className="text-gray-600 dark:text-gray-400">Imposta sul TFR</span>
+                <span className="text-gray-600 dark:text-gray-400">{tr("Imposta sul TFR", "Tax on the TFR")}</span>
                 <span className="font-semibold text-red-600 dark:text-red-400">- {formatCurrency(risultato.impostaTFR)}</span>
               </div>
               <div className="flex justify-between items-center py-3 bg-green-50 dark:bg-green-900/20 -mx-6 px-6 rounded-lg">
-                <span className="font-semibold text-gray-900 dark:text-white">TFR netto</span>
+                <span className="font-semibold text-gray-900 dark:text-white">{tr("TFR netto", "Net TFR")}</span>
                 <span className="text-xl font-bold text-brand">{formatCurrency(risultato.tfrNetto)}</span>
               </div>
             </div>
@@ -214,10 +217,10 @@ export default function TFR({ lang = 'it' }: { lang?: Lang }) {
           {/* Comparison: Azienda vs Fondo Pensione */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-              Confronto: TFR in azienda vs fondo pensione
+              {tr("Confronto: TFR in azienda vs fondo pensione", "TFR left with the employer vs a pension fund")}
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-              Stima con rendimento fondo pensione al 4% annuo (media storica bilanciato)
+              {tr("Stima con rendimento fondo pensione al 4% annuo (media storica bilanciato)", "Assumes the pension fund returns 4% a year (long-run average for a balanced fund)")}
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -225,24 +228,24 @@ export default function TFR({ lang = 'it' }: { lang?: Lang }) {
               <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-5">
                 <div className="flex items-center gap-2 mb-4">
                   <span className="inline-flex items-center rounded-full bg-gray-100 dark:bg-gray-800 px-3 py-1 text-xs font-semibold text-gray-600 dark:text-gray-400">
-                    TFR in azienda
+                    {tr("TFR in azienda", "TFR with the employer")}
                   </span>
                 </div>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Lordo accumulato</span>
+                    <span className="text-gray-600 dark:text-gray-400">{tr("Lordo accumulato", "Gross built up")}</span>
                     <span className="font-medium text-gray-900 dark:text-white">{formatCurrency(risultato.tfrAccumulato)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Rivalutazione ({formatNumber(tassoRivalutazione, 1)}%/anno)</span>
+                    <span className="text-gray-600 dark:text-gray-400">{tr('Rivalutazione', 'Revaluation')} ({formatNumber(tassoRivalutazione, 1)}%{tr('/anno', '/year')})</span>
                     <span className="font-medium text-green-600 dark:text-green-400">+{formatCurrency(risultato.rivalutazioneTotale)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Imposta ({formatRate(risultato.aliquotaMedia)})</span>
+                    <span className="text-gray-600 dark:text-gray-400">{tr('Imposta', 'Tax')} ({formatRate(risultato.aliquotaMedia)})</span>
                     <span className="font-medium text-red-600 dark:text-red-400">-{formatCurrency(risultato.impostaTFR)}</span>
                   </div>
                   <div className="flex justify-between pt-3 border-t border-gray-200 dark:border-gray-700">
-                    <span className="font-semibold text-gray-900 dark:text-white">Netto</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{tr("Netto", "Net")}</span>
                     <span className="font-bold text-gray-900 dark:text-white">{formatCurrency(risultato.tfrNetto)}</span>
                   </div>
                 </div>
@@ -252,24 +255,24 @@ export default function TFR({ lang = 'it' }: { lang?: Lang }) {
               <div className="rounded-xl border-2 border-brand p-5">
                 <div className="flex items-center gap-2 mb-4">
                   <span className="inline-flex items-center rounded-full bg-brand/10 dark:bg-brand/20 px-3 py-1 text-xs font-semibold text-brand">
-                    TFR nel fondo pensione
+                    {tr("TFR nel fondo pensione", "TFR in a pension fund")}
                   </span>
                 </div>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Lordo accumulato</span>
+                    <span className="text-gray-600 dark:text-gray-400">{tr("Lordo accumulato", "Gross built up")}</span>
                     <span className="font-medium text-gray-900 dark:text-white">{formatCurrency(risultato.tfrFondoPensione)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Rendimento (4%/anno stima)</span>
+                    <span className="text-gray-600 dark:text-gray-400">{tr("Rendimento (4%/anno stima)", "Return (estimated 4%/year)")}</span>
                     <span className="font-medium text-green-600 dark:text-green-400">+{formatCurrency(risultato.tfrFondoPensione - risultato.tfrSenzaRivalutazione)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600 dark:text-gray-400">Imposta ({formatRate(risultato.aliquotaFondoPensione)})</span>
+                    <span className="text-gray-600 dark:text-gray-400">{tr('Imposta', 'Tax')} ({formatRate(risultato.aliquotaFondoPensione)})</span>
                     <span className="font-medium text-red-600 dark:text-red-400">-{formatCurrency(risultato.impostaFP)}</span>
                   </div>
                   <div className="flex justify-between pt-3 border-t border-gray-200 dark:border-gray-700">
-                    <span className="font-semibold text-gray-900 dark:text-white">Netto</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{tr("Netto", "Net")}</span>
                     <span className="font-bold text-brand">{formatCurrency(risultato.nettoFP)}</span>
                   </div>
                 </div>
@@ -279,9 +282,13 @@ export default function TFR({ lang = 'it' }: { lang?: Lang }) {
             {risultato.nettoFP > risultato.tfrNetto && (
               <div className="mt-4 rounded-lg bg-green-50 dark:bg-green-900/20 p-4">
                 <p className="text-sm font-medium text-green-700 dark:text-green-400">
-                  Con il fondo pensione guadagneresti circa{' '}
+                  {lang === 'en' ? (
+                    <>With a pension fund you would end up about <strong>{formatCurrency(risultato.nettoFP - risultato.tfrNetto)}</strong> better off after {anni} year{anni === 1 ? '' : 's'}, thanks to the higher return and lighter tax.</>
+                  ) : (
+                    <>Con il fondo pensione guadagneresti circa{' '}
                   <strong>{formatCurrency(risultato.nettoFP - risultato.tfrNetto)}</strong> in più
-                  dopo {anni} ann{anni === 1 ? 'o' : 'i'}, grazie al maggiore rendimento e alla tassazione agevolata.
+                  dopo {anni} ann{anni === 1 ? 'o' : 'i'}, grazie al maggiore rendimento e alla tassazione agevolata.</>
+                  )}
                 </p>
               </div>
             )}
@@ -290,14 +297,14 @@ export default function TFR({ lang = 'it' }: { lang?: Lang }) {
           {/* Visual Breakdown */}
           <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">
-              Composizione del TFR in azienda
+              {tr("Composizione del TFR in azienda", "What the employer-held TFR is made of")}
             </h3>
             <BarraScomposizione
               lang={lang}
               total={risultato.tfrAccumulato}
               items={[
-                { label: 'TFR netto', value: risultato.tfrNetto, color: '#22c55e' },
-                { label: 'Imposta', value: risultato.impostaTFR, color: '#E63946' },
+                { label: tr("TFR netto", "Net TFR"), value: risultato.tfrNetto, color: '#22c55e' },
+                { label: tr("Imposta", "Tax"), value: risultato.impostaTFR, color: '#E63946' },
               ]}
             />
           </div>
