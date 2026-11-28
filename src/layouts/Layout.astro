@@ -33,6 +33,7 @@ const {
 } = Astro.props;
 
 // §21 : il paragrafo si trova dal percorso quando la pagina non lo fornisce.
+// I gabarit interni (Calcolatore, Guida, RalImporto) lo mostrano loro e passano resume="" : mai due volte.
 const resumeAffiche = resume ?? RESUMES[Astro.url.pathname]
   ?? RESUMES[Astro.url.pathname.replace(/\/$/, '') + '/'];
 

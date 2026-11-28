@@ -56,6 +56,7 @@ const schemaString = JSON.stringify(schemas);
   ogImage={ogImage}
   schema={schemaString}
   lang={lang}
+  resume=""
 >
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <!-- Breadcrumb navigation -->
@@ -101,11 +102,12 @@ const schemaString = JSON.stringify(schemas);
 
     <!-- Calculator slot -->
     <section>
-      {resumeAffiche && (
-        <p class="mb-8 leading-relaxed text-gray-700">{resumeAffiche}</p>
-      )}
-
       <slot />
+
+      {/* Dopo titolo e simulatore, non prima : il simulatore resta nel primo schermo (§5) e il paragrafo resta nel primo terzo (§21) */}
+      {resumeAffiche && (
+        <p class="mt-8 mb-8 leading-relaxed text-gray-700">{resumeAffiche}</p>
+      )}
     </section>
 
     <!-- Come si calcola explanation -->
