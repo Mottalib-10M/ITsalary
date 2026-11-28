@@ -1079,6 +1079,14 @@ export interface RisultatoAffittoVsAcquisto {
  *
  * A positive `risparmiAcquisto` means buying is cheaper.
  */
+/** Capitale ancora dovuto dopo `pagate` rate di un mutuo alla francese. */
+function debitoResiduo(capitale: number, tassoMensile: number, numRate: number, rata: number, pagate: number): number {
+  if (capitale <= 0 || pagate >= numRate) return 0;
+  if (tassoMensile === 0) return capitale - rata * pagate;
+  const f = Math.pow(1 + tassoMensile, pagate);
+  return capitale * f - (rata * (f - 1)) / tassoMensile;
+}
+
 export function calcolaAffittoVsAcquisto(
   input: InputAffittoVsAcquisto,
 ): RisultatoAffittoVsAcquisto {
@@ -1143,8 +1151,9 @@ export function calcolaAffittoVsAcquisto(
     // Net cost comparison:
     // Renting: what you spent - what you'd have if you invested the down payment
     const nettoAffitto = costoAffittoCumulato - (capitaleInvestito - (anticipoAcquisto + valoreImmobile * costiAcquisto));
-    // Buying: what you spent - current property value
-    const nettoAcquisto = costoAcquistoCumulato - valoreImmobileCorrente;
+    // Buying: what you spent - what you own (property value minus the mortgage still owed).
+    // Le rate pagate sono già nei costi : senza togliere il debito residuo l'acquisto risultava conveniente dal primo anno.
+    const nettoAcquisto = costoAcquistoCumulato - (valoreImmobileCorrente - debitoResiduo(importoMutuo, tassoMutuo / 12, durataMutuo * 12, rataMutuo, anno * 12));
 
     evoluzione.push({
       anno,
