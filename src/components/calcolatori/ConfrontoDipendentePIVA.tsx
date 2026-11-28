@@ -125,7 +125,7 @@ export default function ConfrontoDipendentePIVA({ lang = 'it' }: Props) {
             min={0}
             max={85_000}
             suffix="&euro;"
-            helpText={lang === 'en' ? 'Annual revenue as freelancer (max €85,000)' : 'Ricavi annui come partita IVA (max 85.000 &euro;)'}
+            helpText={lang === 'en' ? 'Annual revenue as freelancer (max €85,000)' : 'Ricavi annui come partita IVA (max 85.000 €)'}
             lang={lang}
           />
         </div>
@@ -444,7 +444,7 @@ export default function ConfrontoDipendentePIVA({ lang = 'it' }: Props) {
                 </p>
                 <p className="mt-1 text-sm text-amber-700 dark:text-amber-400">
                   {lang === 'en'
-                    ? <>An employee with a RAL of 40,000 &euro; and a freelancer with a turnover of 40,000 &euro; are not equivalent. The employee also receives TFR (severance), 13th-month bonus, paid vacation, sick leave, and employer contributions. For a fair comparison, the freelancer&apos;s turnover should be at least 30&ndash;50% higher than the RAL.</>
+                    ? <>An employee on a €40,000 RAL and a freelancer turning over €40,000 are not in the same position. The employee also receives TFR (severance), 13th-month bonus, paid vacation, sick leave, and employer contributions. For a fair comparison, the freelancer&apos;s turnover should be at least 30&ndash;50% higher than the RAL.</>
                     : <>Un dipendente con RAL 40.000 &euro; e un freelancer con fatturato 40.000 &euro; non sono equivalenti. Il dipendente riceve anche TFR, tredicesima, ferie pagate, malattia e contributi del datore. Per un confronto equo, il fatturato P.IVA dovrebbe essere almeno il 30&ndash;50% superiore alla RAL.</>}
                 </p>
               </div>
