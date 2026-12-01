@@ -13,8 +13,8 @@ const COEFFICIENTI_IT = [
   { label: 'Professionisti (78%)', value: 0.78 },
   { label: 'Attività dei servizi (67%)', value: 0.67 },
   { label: 'Intermediari del commercio (62%)', value: 0.62 },
-  { label: 'Commercio ambulante non alimentari (54%)', value: 0.54 },
-  { label: 'Commercio ingrosso e dettaglio (40%)', value: 0.40 },
+  { label: 'Ambulanti non alimentari (54%)', value: 0.54 },
+  { label: 'Ingrosso e dettaglio (40%)', value: 0.40 },
   { label: 'Alloggio e ristorazione (40%)', value: 0.40 },
 ];
 
@@ -25,7 +25,7 @@ const COEFFICIENTI_EN = [
   { label: 'Trade intermediaries (62%)', value: 0.62 },
   { label: 'Non-food street vendors (54%)', value: 0.54 },
   { label: 'Wholesale & retail (40%)', value: 0.40 },
-  { label: 'Accommodation & restaurants (40%)', value: 0.40 },
+  { label: 'Hotels & restaurants (40%)', value: 0.40 },
 ];
 
 interface Props { lang?: Lang; }

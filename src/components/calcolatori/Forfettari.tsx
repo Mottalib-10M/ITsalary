@@ -10,14 +10,14 @@ import type { Lang } from '../../i18n/types';
 const COEFFICIENTI_IT = [
   { label: 'IT, consulenza, ingegneria (86%)', value: 0.86, codice: '62, 63, 69, 70, 71, 73, 74' },
   { label: 'Professionisti (78%)', value: 0.78, codice: '69, 71, 74, 75, 85, 86' },
-  { label: 'Commercio all\'ingrosso e dettaglio (40%)', value: 0.40, codice: '45, 46, 47' },
-  { label: 'Commercio ambulante alimentari (40%)', value: 0.40, codice: '47.81, 47.82, 47.89' },
-  { label: 'Commercio ambulante non alimentari (54%)', value: 0.54, codice: '47.82, 47.89' },
+  { label: 'Ingrosso e dettaglio (40%)', value: 0.40, codice: '45, 46, 47' },
+  { label: 'Ambulanti alimentari (40%)', value: 0.40, codice: '47.81, 47.82, 47.89' },
+  { label: 'Ambulanti non alimentari (54%)', value: 0.54, codice: '47.82, 47.89' },
   { label: 'Costruzioni e immobiliare (86%)', value: 0.86, codice: '41, 42, 43, 68' },
   { label: 'Intermediari del commercio (62%)', value: 0.62, codice: '46.1' },
   { label: 'Alloggio e ristorazione (40%)', value: 0.40, codice: '55, 56' },
   { label: 'Attività dei servizi (67%)', value: 0.67, codice: '64-66, 77, 78, 79, 80, 81, 82' },
-  { label: 'Industrie alimentari e bevande (40%)', value: 0.40, codice: '10, 11' },
+  { label: 'Industria alimentare (40%)', value: 0.40, codice: '10, 11' },
 ];
 
 const COEFFICIENTI_EN = [
@@ -28,7 +28,7 @@ const COEFFICIENTI_EN = [
   { label: 'Non-food street vendors (54%)', value: 0.54, codice: '47.82, 47.89' },
   { label: 'Construction & real estate (86%)', value: 0.86, codice: '41, 42, 43, 68' },
   { label: 'Trade intermediaries (62%)', value: 0.62, codice: '46.1' },
-  { label: 'Accommodation & restaurants (40%)', value: 0.40, codice: '55, 56' },
+  { label: 'Hotels & restaurants (40%)', value: 0.40, codice: '55, 56' },
   { label: 'Service activities (67%)', value: 0.67, codice: '64-66, 77, 78, 79, 80, 81, 82' },
   { label: 'Food & beverage industry (40%)', value: 0.40, codice: '10, 11' },
 ];
